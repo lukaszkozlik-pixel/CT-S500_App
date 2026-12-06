@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Wyszukiwarka Akordów &amp; Tryby Akordowe Casio CT-S500</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            studio: {
+              950: '#070b14',
+              900: '#0d1322',
+              850: '#131b2e',
+              800: '#19233a',
+              700: '#243252',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 252, 0.98) 100%);
+      --bg-card-subtle: rgba(241, 245, 249, 0.85);
+      --bg-well: #f8fafc;
+      --border-card: rgba(99, 102, 241, 0.22);
+      --border-subtle: rgba(100, 116, 139, 0.24);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --shadow-card: 0 10px 26px -12px rgba(15, 23, 42, 0.14);
+    }
+
+    html.dark {
+      --bg-page: #070b14;
+      --bg-header: rgba(13, 19, 34, 0.92);
+      --bg-card: linear-gradient(160deg, rgba(19, 27, 46, 0.92) 0%, rgba(13, 19, 34, 0.96) 100%);
+      --bg-card-subtle: rgba(15, 23, 42, 0.65);
+      --bg-well: #070b14;
+      --border-card: rgba(99, 102, 241, 0.18);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .studio-header {
+      background-color: var(--bg-header);
+      border-color: var(--border-subtle);
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .glass-card-subtle {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .well-surface {
+      background-color: var(--bg-well);
+    }
+
+    .tab-active {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 20px -4px rgba(99, 102, 241, 0.55);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-well);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-500/30">
+
+  <header class="studio-header border-b backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        
+
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <a href="./index.html"
+          class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 hover:border-indigo-500 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 shrink-0 transition"
+          title="Wróć do Centrum modułów">
+          <span>←</span>
+          <span>Centrum modułów</span>
+        </a>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Wyszukiwarka Akordów &amp; Tryby CT-S500
+            </h1>
+            <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">
+              Casio CT-S500 Guide
+            </span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            Interaktywny generator akordów, notacja H/B, przewroty, odsłuch audio oraz pełny przewodnik po 6 trybach akordowych
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+        <nav class="flex items-center gap-1.5 well-surface p-1 rounded-xl border border-slate-300/80 dark:border-slate-800" aria-label="Nawigacja główna">
+          <button id="tab-finder" type="button" onclick="switchMainTab('finder')"
+            class="tab-active px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span>Wyszukiwarka</span>
+          </button>
+          <button id="tab-modes" type="button" onclick="switchMainTab('modes')"
+            class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/60 transition-all flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M6 12v8"></path>
+              <path d="M10 12v8"></path>
+              <path d="M14 12v8"></path>
+              <path d="M18 12v8"></path>
+            </svg>
+            <span>Tryby CT-S500</span>
+          </button>
+        </nav>
+
+        <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-pressed="true"
+          class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 hover:border-indigo-500 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
+          <span id="theme-icon" aria-hidden="true">☀️</span>
+          <span id="theme-label">Tryb jasny</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+    <section class="glass-card rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">
+            <span class="inline-block w-2 h-2 rounded-full bg-indigo-500 dark:bg-indigo-400"></span>
+            Konwencja nazewnictwa: H = B naturalne, B = B♭ (B obniżone)
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            W polskiej i środkowoeuropejskiej teorii muzyki <strong class="text-slate-950 dark:text-white font-semibold">H</strong> oznacza dźwięk <span class="font-mono text-indigo-700 dark:text-indigo-300">B</span> (ang./międzynar.), natomiast <strong class="text-slate-950 dark:text-white font-semibold">B</strong> oznacza dźwięk <span class="font-mono text-amber-700 dark:text-amber-300">B♭ (Bb)</span>.
+            Wyszukiwarka obsługuje oba zapisy jednocześnie — np. wpisując <span class="font-mono bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-900 dark:text-white">H7</span> lub <span class="font-mono bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-900 dark:text-white">B7</span> (ang.) otrzymasz pełny opis: <span class="text-emerald-700 dark:text-emerald-300 font-medium">H (B), Dis (D♯), Fis (F♯), A</span>.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 well-surface p-1.5 rounded-xl border border-slate-300/80 dark:border-slate-800 self-start lg:self-auto">
+          <span class="text-[11px] text-slate-600 dark:text-slate-400 pl-2 pr-1 font-medium">Priorytet etykiet:</span>
+          <button id="notation-pl-btn" type="button" onclick="setNotationMode('PL')"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer">
+            Polski (H / B♭)
+          </button>
+          <button id="notation-intl-btn" type="button" onclick="setNotationMode('INTL')"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition cursor-pointer">
+            Międzynar. (B / Bb)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div id="view-finder" class="space-y-6">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <label for="chord-symbol-input" class="block text-sm font-semibold text-slate-900 dark:text-white">
+              Wpisz symbol akordu bezpośrednio
+            </label>
+            <div class="relative flex items-center">
+              <input id="chord-symbol-input" type="text" autocomplete="off" spellcheck="false"
+                placeholder="np. H7, B7, Cm, Am7, Fmaj7, Dsus4, Gdim, Caug, E6, A9, F#m7b5, C/G..."
+                class="w-full rounded-xl well-surface border border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 px-4 py-3 pr-24 text-base font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none transition" />
+              <button id="apply-symbol-btn" type="button" onclick="handleSymbolSubmit()"
+                class="absolute right-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer">
+                Szukaj
+              </button>
+            </div>
+
+            <div id="parser-feedback" class="min-h-[22px] text-xs flex items-center justify-between gap-2 text-slate-600 dark:text-slate-400">
+              <span id="parser-status-text">Wpisz dowolny akord lub wybierz dźwięk podstawowy i rodzaj akordu obok.</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-medium text-slate-600 dark:text-slate-400">Szybkie przykłady:</div>
+            <div id="preset-chips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Wybierz dźwięk podstawowy (Pryma) i rodzaj akordu</h2>
+            <span id="active-chord-badge" class="font-mono text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+              Aktywny: H7
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-medium text-slate-600 dark:text-slate-400">Dźwięk podstawowy:</div>
+            <div id="root-buttons" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-1.5"></div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-medium text-slate-600 dark:text-slate-400">Rodzaj / budowa akordu:</span>
+              <span class="text-[11px] text-slate-500">Trójdźwięki, sekstowe, septymowe, nonowe, sus, dim, aug</span>
+            </div>
+            <div id="quality-buttons" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+              <span class="font-medium text-slate-600 dark:text-slate-400">Bas ułamkowy (opcjonalnie):</span>
+              <select id="bass-override-select" onchange="handleBassOverrideChange()"
+                class="rounded-lg well-surface border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-mono text-slate-900 dark:text-white focus:border-indigo-500 outline-none cursor-pointer"></select>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="play-chord-btn" type="button" onclick="playCurrentChord(false)"
+                class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-emerald-600/20 transition cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+                <span>Zagraj akord</span>
+              </button>
+              <button id="play-arp-btn" type="button" onclick="playCurrentChord(true)"
+                class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-indigo-600/20 transition cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 18V6l14 6-14 6z"></path>
+                  <path d="M18 6v12"></path>
+                </svg>
+                <span>Arpeggio</span>
+              </button>
+              <button type="button" onclick="stopAllAudio()" title="Zatrzymaj dźwięk"
+                class="p-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-300 transition cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="6" width="12" height="12" rx="1"></rect>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-slate-200 dark:border-slate-800/80 pb-4">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Analiza akordu</div>
+              <h3 id="detail-chord-title" class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white mt-0.5">
+                H7 (B7)
+              </h3>
+              <p id="detail-chord-subtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
+            </div>
+            <button id="copy-chord-btn" type="button" onclick="copyChordSummary()"
+              class="self-start px-3 py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copy-btn-label">Kopiuj skład</span>
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              Nuty składowe i interwały (od prymy)
+            </div>
+            <div id="chord-tones-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+          </div>
+
+          <div id="enharmonic-box" class="glass-card-subtle rounded-xl p-3.5 text-xs text-slate-700 dark:text-slate-300 space-y-1"></div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Przewroty akordu</h3>
+              <span class="text-[11px] text-indigo-600 dark:text-indigo-300 font-mono">Kliknij, aby odsłuchać</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+              Wybierz przewrót, aby zmienić najniższy dźwięk (bas) i zobaczyć układ na klawiaturze.
+            </p>
+            <div id="inversions-list" class="space-y-2"></div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800/80 text-[11px] text-slate-600 dark:text-slate-400">
+            Wskazówka: Kliknięcie dowolnego klawisza na grafice poniżej także odgrywa dźwięk.
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-950 dark:text-white flex items-center gap-2 flex-wrap">
+              <span>Grafika na klawiaturze</span>
+              <span class="text-xs font-mono font-normal px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">
+                C2 – C7 (zakres 61 klawiszy CT-S500)
+              </span>
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+              Domyślny punkt podziału (Split Point) akompaniamentu w Casio CT-S500 to <strong class="text-amber-700 dark:text-amber-300">F#3</strong> (klawisze od C2 do F#3 należą do sekcji akompaniamentu przy wyłączonym Full Range Chord).
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="inline-flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
+              <span class="w-3.5 h-3.5 rounded-full bg-rose-500 inline-block ring-2 ring-rose-300/50"></span>
+              Pryma (Root)
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
+              <span class="w-3.5 h-3.5 rounded-full bg-indigo-500 inline-block ring-2 ring-indigo-300/50"></span>
+              Składnik akordu
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
+              <span class="w-3.5 h-3.5 rounded-full bg-amber-400 inline-block"></span>
+              Bas ułamkowy / przewrót
+            </span>
+            <label class="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300 cursor-pointer select-none well-surface px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700">
+              <input id="show-split-marker" type="checkbox" checked onchange="renderKeyboard()"
+                class="rounded border-slate-400 dark:border-slate-600 text-indigo-500 focus:ring-0 cursor-pointer" />
+              <span>Zaznacz Split F#3</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto pb-2">
+          <div id="keyboard-svg-wrapper" class="min-w-[780px] w-full select-none"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-modes" class="hidden space-y-6">
+      <section class="glass-card rounded-2xl p-5 sm:p-7 space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800/80 pb-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            Instrukcja obsługi Casio CT-S500 (sekcje: Akompaniament, Split Point, Chord Mode, Auto Harmonize, MY SETUP)
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white mt-1">
+            Tryby akordowe (Chord Modes) w Casio CT-S500
+          </h2>
+          <p class="text-sm text-slate-700 dark:text-slate-300 mt-2 max-w-4xl leading-relaxed">
+            W instrumentach Casio CT-S500 akordy grane lewą ręką (lub w zadanym zakresie klawiatury) sterują automatycznym akompaniamentem (bas, perkusja, partie towarzyszące), a także wpływają na funkcje takie jak <strong class="text-slate-950 dark:text-white">Auto Harmonize (AH)</strong>. Poniżej znajdziesz kompletny przewodnik po uruchomieniu akompaniamentu, zmianie trybu oraz charakterystyce wszystkich <strong class="text-indigo-700 dark:text-indigo-300">6 trybów palcowania akordów</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card-subtle rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">KROK 1</span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">RHYTHM → ACCMP</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-950 dark:text-white">Włączenie akompaniamentu („AC”)</h3>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Naciśnij przycisk <span class="font-mono font-semibold text-slate-900 dark:text-white">RHYTHM</span>, a następnie wybierz <span class="font-mono text-emerald-700 dark:text-emerald-300">ACCMP</span>, aby na wyświetlaczu pojawiło się <strong class="text-emerald-700 dark:text-emerald-300">„AC”</strong> (zamiast „No Chord”).
+            </p>
+          </div>
+
+          <div class="glass-card-subtle rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-800 dark:text-amber-300">ZAKRES / SPLIT</span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Domyślnie F#3</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-950 dark:text-white">Punkt podziału (Split Point)</h3>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Sekcja akompaniamentu obejmuje klawisze od najniższego <span class="font-mono font-semibold text-slate-900 dark:text-white">C2</span> do punktu podziału — domyślnie <strong class="text-amber-700 dark:text-amber-300">F#3</strong> (regulowany w zakresie <span class="font-mono font-semibold text-slate-900 dark:text-white">C2–C7</span>).
+            </p>
+          </div>
+
+          <div class="glass-card-subtle rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-800 dark:text-cyan-300">START / STOP</span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">SYN.ST / SYN.SP</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-950 dark:text-white">Synchro Start i Synchro Stop</h3>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              <strong class="text-cyan-700 dark:text-cyan-300">Synchro Start (SYN.ST)</strong> uruchamia rytm przy zagraniu pierwszego akordu, a <strong class="text-cyan-700 dark:text-cyan-300">Synchro Stop (SYN.SP)</strong> zatrzymuje go po zwolnieniu klawiszy.
+            </p>
+          </div>
+
+          <div class="glass-card-subtle rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-800 dark:text-purple-300">MENU</span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">SETTING → Chord Mode</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-950 dark:text-white">Zmiana trybu akordowego</h3>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Wejdź do <span class="font-mono font-semibold text-slate-900 dark:text-white">MENU → SETTING → Chord Mode</span>, aby wybrać jeden z 6 trybów palcowania (domyślnie <strong class="text-indigo-700 dark:text-indigo-300">Fingered 1</strong>).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-950 dark:text-white">
+            Szczegółowy opis 6 trybów palcowania (Chord Modes)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Kliknij dowolny tryb na liście lub w tabeli, aby podświetlić jego szczegółowe zasady i przykłady palcowania.
+          </p>
+        </div>
+
+        <div id="ct-mode-selector" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+        <div id="ct-mode-detail-card" class="rounded-2xl well-surface border border-indigo-500/30 p-5 sm:p-6 space-y-4"></div>
+      </section>
+
+      <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <h3 class="text-base sm:text-lg font-bold text-slate-950 dark:text-white">
+          Tabela porównawcza wszystkich 6 trybów akordowych CT-S500
+        </h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="well-surface text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                <th class="py-3 px-4 font-semibold">Tryb (Chord Mode)</th>
+                <th class="py-3 px-4 font-semibold">Zakres klawiatury</th>
+                <th class="py-3 px-4 font-semibold">Zasady palcowania i rozpoznawania</th>
+                <th class="py-3 px-4 font-semibold">Cechy szczególne</th>
+              </tr>
+            </thead>
+            <tbody id="ct-modes-table-body" class="divide-y divide-slate-200 dark:divide-slate-800/80 text-slate-700 dark:text-slate-300"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 mt-12 py-6 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4">
+      Wyszukiwarka Akordów &amp; Przewodnik po Trybach Akordowych Casio CT-S500 • Notacja H/B obsługiwana dwukierunkowo • Web Audio API
+    </div>
+  </footer>
+
+  <script>
+    const THEME_STORAGE_KEY = 'cts500_hub_theme_preference';
+
+    const PITCH_CLASSES = [
+      { pc: 0,  pl: 'C',   intl: 'C',  altPl: 'His',  altIntl: 'B#' },
+      { pc: 1,  pl: 'Cis', intl: 'C#', altPl: 'Des',  altIntl: 'Db' },
+      { pc: 2,  pl: 'D',   intl: 'D',  altPl: null,   altIntl: null },
+      { pc: 3,  pl: 'Dis', intl: 'D#', altPl: 'Es',   altIntl: 'Eb' },
+      { pc: 4,  pl: 'E',   intl: 'E',  altPl: 'Fes',  altIntl: 'Fb' },
+      { pc: 5,  pl: 'F',   intl: 'F',  altPl: 'Eis',  altIntl: 'E#' },
+      { pc: 6,  pl: 'Fis', intl: 'F#', altPl: 'Ges',  altIntl: 'Gb' },
+      { pc: 7,  pl: 'G',   intl: 'G',  altPl: null,   altIntl: null },
+      { pc: 8,  pl: 'Gis', intl: 'G#', altPl: 'As',   altIntl: 'Ab' },
+      { pc: 9,  pl: 'A',   intl: 'A',  altPl: null,   altIntl: null },
+      { pc: 10, pl: 'B',   intl: 'Bb', altPl: 'Ais',  altIntl: 'A#' },
+      { pc: 11, pl: 'H',   intl: 'B',  altPl: 'Ces',  altIntl: 'Cb' }
+    ];
+
+    const CHORD_QUALITIES = [
+      { id: 'maj', symbolPl: '', symbolIntl: '', namePl: 'Durowy (maj)', descPl: 'Trójdźwięk durowy — jasne, pełne brzmienie', intervals: [0, 4, 7], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)'] },
+      { id: 'min', symbolPl: 'm', symbolIntl: 'm', namePl: 'Molowy (m)', descPl: 'Trójdźwięk molowy — łagodne, melancholijne brzmienie', intervals: [0, 3, 7], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5cz (kwinta czysta)'] },
+      { id: '7', symbolPl: '7', symbolIntl: '7', namePl: 'Septymowy dominujący (7)', descPl: 'Czterodźwięk z septymą małą — napięcie prowadzące do toniki', intervals: [0, 4, 7, 10], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '7m (septyma mała)'] },
+      { id: 'm7', symbolPl: 'm7', symbolIntl: 'm7', namePl: 'Molowy septymowy (m7)', descPl: 'Akord molowy z septymą małą — ciepłe brzmienie jazzowe i pop', intervals: [0, 3, 7, 10], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5cz (kwinta czysta)', '7m (septyma mała)'] },
+      { id: 'maj7', symbolPl: 'maj7', symbolIntl: 'maj7', namePl: 'Wielki septymowy (maj7)', descPl: 'Akord durowy z septymą wielką — przestrzenne, marzycielskie brzmienie', intervals: [0, 4, 7, 11], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '7w (septyma wielka)'] },
+      { id: 'sus4', symbolPl: 'sus4', symbolIntl: 'sus4', namePl: 'Zawieszony kwartą (sus4)', descPl: 'Zamiast tercji występuje kwarta czysta — otwarte napięcie', intervals: [0, 5, 7], intervalNames: ['1 (pryma)', '4cz (kwarta czysta)', '5cz (kwinta czysta)'] },
+      { id: 'sus2', symbolPl: 'sus2', symbolIntl: 'sus2', namePl: 'Zawieszony sekundą (sus2)', descPl: 'Zamiast tercji występuje sekunda wielka — lekka, współczesna barwa', intervals: [0, 2, 7], intervalNames: ['1 (pryma)', '2w (sekunda wielka)', '5cz (kwinta czysta)'] },
+      { id: 'dim', symbolPl: 'dim', symbolIntl: 'dim', namePl: 'Zmniejszony (dim / °)', descPl: 'Dwie tercje małe — silne napięcie harmoniczne', intervals: [0, 3, 6], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5zm (kwinta zmniejszona)'] },
+      { id: 'm7b5', symbolPl: 'm7b5', symbolIntl: 'm7b5', namePl: 'Półzmniejszony (m7♭5 / ø7)', descPl: 'Akord molowy zmniejszony z septymą małą', intervals: [0, 3, 6, 10], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5zm (kwinta zmniejszona)', '7m (septyma mała)'] },
+      { id: 'dim7', symbolPl: 'dim7', symbolIntl: 'dim7', namePl: 'Zmniejszony septymowy (dim7 / °7)', descPl: 'Symetryczny czterodźwięk złożony z tercji małych', intervals: [0, 3, 6, 9], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5zm (kwinta zmniejszona)', '7zm (septyma zmniejszona)'] },
+      { id: 'aug', symbolPl: 'aug', symbolIntl: 'aug', namePl: 'Zwiększony (aug / +)', descPl: 'Trójdźwięk z kwintą zwiększoną — symetryczne napięcie', intervals: [0, 4, 8], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5zw (kwinta zwiększona)'] },
+      { id: '6', symbolPl: '6', symbolIntl: '6', namePl: 'Sekstowy durowy (6)', descPl: 'Trójdźwięk durowy wzbogacony o sekstę wielką', intervals: [0, 4, 7, 9], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '6w (seksta wielka)'] },
+      { id: 'm6', symbolPl: 'm6', symbolIntl: 'm6', namePl: 'Sekstowy molowy (m6)', descPl: 'Trójdźwięk molowy z sekstą wielką', intervals: [0, 3, 7, 9], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5cz (kwinta czysta)', '6w (seksta wielka)'] },
+      { id: '9', symbolPl: '9', symbolIntl: '9', namePl: 'Nonowy dominujący (9)', descPl: 'Akord septymowy dominujący z noną wielką', intervals: [0, 4, 7, 10, 14], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '7m (septyma mała)', '9w (nona wielka)'] },
+      { id: 'm9', symbolPl: 'm9', symbolIntl: 'm9', namePl: 'Nonowy molowy (m9)', descPl: 'Akord m7 wzbogacony o nonę wielką', intervals: [0, 3, 7, 10, 14], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5cz (kwinta czysta)', '7m (septyma mała)', '9w (nona wielka)'] },
+      { id: 'add9', symbolPl: 'add9', symbolIntl: 'add9', namePl: 'Durowy z dodaną noną (add9)', descPl: 'Trójdźwięk durowy z noną (bez septymy)', intervals: [0, 4, 7, 14], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '9w (nona wielka)'] }
+    ];
+
+    const CT_S500_CHORD_MODES = [
+      {
+        id: 'casio-chord',
+        name: 'CASIO CHORD',
+        badge: 'Uproszczone palcowanie (4 typy)',
+        summary: 'Pozwala grać 4 główne typy akordów na obszarze akompaniamentu z użyciem prymy oraz dodatkowych klawiszy na prawo od niej.',
+        howToPlay: [
+          'Akord durowy (np. C): naciśnij dźwięk podstawowy (np. C).',
+          'Akord molowy (np. Cm): naciśnij dźwięk podstawowy + najbliższy czarny klawisz na prawo od niego.',
+          'Akord septymowy (np. C7): naciśnij dźwięk podstawowy + najbliższy biały klawisz na prawo od niego.',
+          'Akord molowy septymowy (np. Cm7): naciśnij dźwięk podstawowy + najbliższe czarny i biały klawisz na prawo od niego.'
+        ],
+        notes: [
+          'Działa w obrębie sekcji akompaniamentu (od C2 do punktu podziału Split Point, domyślnie F#3).',
+          'Dobry na start dla szybkiego sterowania akompaniamentem.'
+        ]
+      },
+      {
+        id: 'fingered-1',
+        name: 'FINGERED 1',
+        badge: 'Tryb domyślny',
+        summary: 'Standardowy tryb palcowania akordów w sekcji akompaniamentu z obsługą skróconych palcowań 1- i 2-dźwiękowych oraz akordów sekstowych.',
+        howToPlay: [
+          'Graj pełne akordy (np. C, Cm, C7, Cm7, Cmaj7, C6, Cm6, Csus4, Cdim) w sekcji akompaniamentu.',
+          'Rozpoznaje także wybrane skrócone palcowania oraz akordy sekstowe (6 / m6).'
+        ],
+        notes: [
+          'Fabryczny tryb domyślny w Casio CT-S500.',
+          'Obsługuje rozpoznawanie akordów sekstowych (6th input).'
+        ]
+      },
+      {
+        id: 'fingered-2',
+        name: 'FINGERED 2',
+        badge: 'Bez wejścia akordów 6-tych',
+        summary: 'Działa podobnie do Fingered 1, ale nie obsługuje rozpoznawania akordów sekstowych (6th input).',
+        howToPlay: [
+          'Graj akordy w sekcji akompaniamentu jak w Fingered 1.',
+          'Układy z sekstą nie są interpretowane jako osobne akordy 6-te.'
+        ],
+        notes: [
+          'Pomocny przy gęstym prowadzeniu głosów bez przypadkowego wykrywania akordów sekstowych.'
+        ]
+      },
+      {
+        id: 'fingered-on-bass',
+        name: 'FINGERED ON BASS',
+        badge: 'Najniższy dźwięk = bas',
+        summary: 'Rozpoznaje akordy na podstawie najniższego zagranych dźwięków jako dźwięku basowego (wsparcie akordów ułamkowych / slash chords).',
+        howToPlay: [
+          'Najniższy klawisz w sekcji akompaniamentu wyznacza dźwięk basu (np. G na dole przy akordzie C daje C/G).',
+          'Pozwala prowadzić linię basu niezależnie od prymy akordu.'
+        ],
+        notes: [
+          'Przydatny przy przewrotach i liniach basowych z własnym dźwiękiem w basie.'
+        ]
+      },
+      {
+        id: 'fingered-assist',
+        name: 'FINGERED ASSIST',
+        badge: 'Pełne palcowanie + skróty m / 7 / m7',
+        summary: 'Łączy tryb Fingered 1 z prostymi skrótami palcowymi na lewo od dźwięku podstawowego dla akordów m, 7 oraz m7.',
+        howToPlay: [
+          'Pełne palcowanie akordów działa jak w Fingered 1.',
+          'Skróty na lewo od dźwięku podstawowego ułatwiają szybkie granie odmian m, 7 i m7.'
+        ],
+        notes: [
+          'Wygodne połączenie tradycyjnych akordów i uproszczonych skrótów.'
+        ]
+      },
+      {
+        id: 'full-range-chord',
+        name: 'FULL RANGE CHORD',
+        badge: 'Cała klawiatura (C2–C7)',
+        summary: 'Umożliwia rozpoznawanie akordów w pełnym zakresie klawiatury instrumentu (bez ograniczenia do punktu podziału Split Point).',
+        howToPlay: [
+          'Akordy mogą być rozpoznawane w dowolnym miejscu klawiatury, nie tylko poniżej domyślnego F#3.',
+          'Pozwala łączyć grę akordową z melodią na całym instrumencie.'
+        ],
+        notes: [
+          'Nie ogranicza rozpoznawania akordów wyłącznie do dolnej strefy Split.'
+        ]
+      }
+    ];
+
+    const PRESET_CHORDS = [
+      { label: 'H7', symbol: 'H7' },
+      { label: 'B7 (ang.)', symbol: 'B7' },
+      { label: 'Cm', symbol: 'Cm' },
+      { label: 'Am7', symbol: 'Am7' },
+      { label: 'Fmaj7', symbol: 'Fmaj7' },
+      { label: 'Dsus4', symbol: 'Dsus4' },
+      { label: 'Gdim', symbol: 'Gdim' },
+      { label: 'Caug', symbol: 'Caug' },
+      { label: 'E6', symbol: 'E6' },
+      { label: 'A9', symbol: 'A9' },
+      { label: 'F#m7b5', symbol: 'F#m7b5' },
+      { label: 'C/G', symbol: 'C/G' }
+    ];
+
+    const state = {
+      notationMode: 'PL',
+      rootPc: 11,
+      qualityId: '7',
+      inversion: 0,
+      bassOverridePc: null,
+      activeCtModeId: 'fingered-1',
+      showSplitF3: true
+    };
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const btn = document.getElementById('theme-toggle-btn');
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+      if (btn) btn.setAttribute('aria-pressed', String(isDark));
+      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+      if (label) label.textContent = isDark ? 'Tryb jasny' : 'Tryb ciemny';
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#070b14' : '#f1f5f9');
+    }
+
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem(THEME_STORAGE_KEY);
+      } catch (e) {
+        saved = null;
+      }
+      if (saved === 'dark' || saved === 'light') {
+        applyTheme(saved);
+        return;
+      }
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(prefersDark ? 'dark' : 'light');
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const next = isDark ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch (e) {}
+    }
+
+    let audioCtx = null;
+    let activeOscNodes = [];
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function stopAllAudio() {
+      activeOscNodes.forEach(({ osc, gain }) => {
+        try {
+          gain.gain.cancelScheduledValues(0);
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          osc.stop(audioCtx.currentTime + 0.02);
+        } catch (_) {}
+      });
+      activeOscNodes = [];
+    }
+
+    function midiToFreq(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    function playMidiNote(midi, startOffsetSec = 0, durationSec = 1.35, volume = 0.14) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime + startOffsetSec;
+      const freq = midiToFreq(midi);
+
+      const oscMain = ctx.createOscillator();
+      const oscHarmonic = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      const harmGain = ctx.createGain();
+
+      oscMain.type = 'triangle';
+      oscMain.frequency.setValueAtTime(freq, now);
+
+      oscHarmonic.type = 'sine';
+      oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+      harmGain.gain.setValueAtTime(0.18, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(Math.min(4500, freq * 5), now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(450, freq * 1.6), now + durationSec);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
+
+      oscMain.connect(filter);
+      oscHarmonic.connect(harmGain);
+      harmGain.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      oscMain.start(now);
+      oscHarmonic.start(now);
+      oscMain.stop(now + durationSec + 0.05);
+      oscHarmonic.stop(now + durationSec + 0.05);
+
+      activeOscNodes.push({ osc: oscMain, gain });
+      activeOscNodes.push({ osc: oscHarmonic, gain });
+    }
+
+    function formatPitchClass(pc, mode = state.notationMode) {
+      const item = PITCH_CLASSES[((pc % 12) + 12) % 12];
+      return mode === 'PL' ? item.pl : item.intl;
+    }
+
+    function formatDualPitchClass(pc) {
+      const item = PITCH_CLASSES[((pc % 12) + 12) % 12];
+      if (item.pl === item.intl) return item.pl;
+      return `${item.pl} (${item.intl})`;
+    }
+
+    function getQualityObj(id = state.qualityId) {
+      return CHORD_QUALITIES.find(q => q.id === id) || CHORD_QUALITIES[0];
+    }
+
+    function buildChordSymbol(rootPc = state.rootPc, qualityId = state.qualityId, bassPc = state.bassOverridePc, mode = state.notationMode) {
+      const rootLabel = formatPitchClass(rootPc, mode);
+      const q = getQualityObj(qualityId);
+      const suffix = mode === 'PL' ? q.symbolPl : q.symbolIntl;
+      let sym = `${rootLabel}${suffix}`;
+      if (bassPc !== null && bassPc !== undefined) {
+        sym += `/${formatPitchClass(bassPc, mode)}`;
+      }
+      return sym;
+    }
+
+    function computeChordVoicing() {
+      const q = getQualityObj(state.qualityId);
+      const baseRootMidi = 48 + state.rootPc;
+      let rawMidis = q.intervals.map(semi => baseRootMidi + semi);
+      const maxInv = Math.max(0, rawMidis.length - 1);
+      const safeInv = Math.min(state.inversion, maxInv);
+
+      for (let i = 0; i < safeInv; i++) {
+        rawMidis[i] += 12;
+      }
+      rawMidis.sort((a, b) => a - b);
+
+      let bassMidi = null;
+      if (state.bassOverridePc !== null && state.bassOverridePc !== undefined) {
+        let candidateBass = 36 + state.bassOverridePc;
+        while (candidateBass >= rawMidis[0]) candidateBass -= 12;
+        if (candidateBass < 36) candidateBass += 12;
+        bassMidi = candidateBass;
+      }
+
+      return {
+        quality: q,
+        safeInv,
+        chordMidis: rawMidis,
+        bassMidi,
+        allMidis: bassMidi !== null ? [bassMidi, ...rawMidis] : [...rawMidis]
+      };
+    }
+
+    function parseChordInput(rawInput) {
+      if (!rawInput || !rawInput.trim()) return null;
+      let text = rawInput.trim();
+      let bassPart = null;
+      const slashIdx = text.indexOf('/');
+      if (slashIdx !== -1) {
+        bassPart = text.slice(slashIdx + 1).trim();
+        text = text.slice(0, slashIdx).trim();
+      }
+
+      const parseNoteToken = (str) => {
+        if (!str) return null;
+        const s = str.replace(/♯/g, '#').replace(/♭/g, 'b').replace(/°/g, 'dim');
+
+        const threeMatch = s.match(/^(cis|dis|fis|gis|ais|his|des|ges|fes|ces)/i);
+        if (threeMatch) {
+          const map3 = { cis: 1, des: 1, dis: 3, fes: 4, fis: 6, ges: 6, gis: 8, ais: 10, his: 0, ces: 11 };
+          return { pc: map3[threeMatch[1].toLowerCase()], rest: s.slice(threeMatch[0].length) };
+        }
+
+        const esMatch = s.match(/^(es)(?![a-z])/i);
+        if (esMatch) return { pc: 3, rest: s.slice(2) };
+
+        const letterAccMatch = s.match(/^([cdefgahb])([#b])?/i);
+        if (letterAccMatch) {
+          const baseMap = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 10, h: 11 };
+          let pc = baseMap[letterAccMatch[1].toLowerCase()];
+          const acc = letterAccMatch[2] || '';
+          if (acc === '#') pc = (pc + 1) % 12;
+          if (acc === 'b') pc = (pc + 11) % 12;
+          return { pc, rest: s.slice(letterAccMatch[0].length) };
+        }
+        return null;
+      };
+
+      const rootParsed = parseNoteToken(text);
+      if (!rootParsed) return null;
+
+      const suffixRaw = rootParsed.rest.trim()
+        .replace(/♯/g, '#')
+        .replace(/♭/g, 'b')
+        .replace(/°/g, 'dim')
+        .replace(/ø/g, 'm7b5');
+      const normalizedSuffix = suffixRaw.replace(/\s+/g, '');
+
+      let matchedQualityId = null;
+      if (normalizedSuffix === '' || normalizedSuffix.toLowerCase() === 'dur') matchedQualityId = 'maj';
+      else if (normalizedSuffix === 'm' || ['min', 'mol'].includes(normalizedSuffix.toLowerCase()) || normalizedSuffix === '-') matchedQualityId = 'min';
+      else if (normalizedSuffix === 'maj7' || normalizedSuffix === 'M7' || normalizedSuffix.toLowerCase() === 'ma7') matchedQualityId = 'maj7';
+      else if (['m7b5', 'm7-5'].includes(normalizedSuffix) || normalizedSuffix.toLowerCase() === 'halfdim7') matchedQualityId = 'm7b5';
+      else if (['dim7', 'o7'].includes(normalizedSuffix)) matchedQualityId = 'dim7';
+      else if (['dim', 'o'].includes(normalizedSuffix) || normalizedSuffix.toLowerCase() === 'mb5') matchedQualityId = 'dim';
+      else if (['aug', '+'].includes(normalizedSuffix)) matchedQualityId = 'aug';
+      else if (normalizedSuffix === 'm7' || ['min7', '-7'].includes(normalizedSuffix.toLowerCase())) matchedQualityId = 'm7';
+      else if (normalizedSuffix === 'm6' || ['min6', '-6'].includes(normalizedSuffix.toLowerCase())) matchedQualityId = 'm6';
+      else if (normalizedSuffix === 'm9' || ['min9', '-9'].includes(normalizedSuffix.toLowerCase())) matchedQualityId = 'm9';
+      else if (['sus4', 'sus'].includes(normalizedSuffix.toLowerCase())) matchedQualityId = 'sus4';
+      else if (normalizedSuffix.toLowerCase() === 'sus2') matchedQualityId = 'sus2';
+      else if (normalizedSuffix === '7' || normalizedSuffix.toLowerCase() === 'dom7') matchedQualityId = '7';
+      else if (normalizedSuffix === '6' || ['maj6', 'add6'].includes(normalizedSuffix.toLowerCase())) matchedQualityId = '6';
+      else if (normalizedSuffix === '9' || normalizedSuffix.toLowerCase() === 'dom9') matchedQualityId = '9';
+      else if (normalizedSuffix.toLowerCase() === 'add9' || normalizedSuffix === '2') matchedQualityId = 'add9';
+      else if (normalizedSuffix === 'M') matchedQualityId = 'maj';
+
+      if (!matchedQualityId) return null;
+
+      let parsedBassPc = null;
+      if (bassPart) {
+        const bassParsed = parseNoteToken(bassPart);
+        if (!bassParsed || bassParsed.rest.trim() !== '') return null;
+        parsedBassPc = bassParsed.pc;
+      }
+
+      return { rootPc: rootParsed.pc, qualityId: matchedQualityId, bassPc: parsedBassPc };
+    }
+
+    function handleSymbolSubmit(explicitValue = null) {
+      const inputEl = document.getElementById('chord-symbol-input');
+      const statusEl = document.getElementById('parser-status-text');
+      const val = explicitValue !== null ? explicitValue : inputEl.value;
+      if (explicitValue !== null) inputEl.value = explicitValue;
+
+      const parsed = parseChordInput(val);
+      if (!parsed) {
+        statusEl.className = 'text-rose-600 dark:text-rose-400 font-medium';
+        statusEl.textContent = `Nie rozpoznano symbolu "${val}". Spróbuj np. H7, B7, Cm, Am7, Fmaj7, Dsus4, Gdim, Caug, E6, A9, F#m7b5 lub C/G.`;
+        return;
+      }
+
+      state.rootPc = parsed.rootPc;
+      state.qualityId = parsed.qualityId;
+      state.bassOverridePc = parsed.bassPc;
+      state.inversion = 0;
+
+      statusEl.className = 'text-emerald-700 dark:text-emerald-400';
+      const plName = buildChordSymbol(parsed.rootPc, parsed.qualityId, parsed.bassPc, 'PL');
+      const intlName = buildChordSymbol(parsed.rootPc, parsed.qualityId, parsed.bassPc, 'INTL');
+      statusEl.textContent = plName === intlName
+        ? `Rozpoznano akord: ${plName}`
+        : `Rozpoznano akord: ${plName} (notacja międzynar.: ${intlName})`;
+
+      renderAllChordUI();
+    }
+
+    function selectRootPc(pc) {
+      state.rootPc = pc;
+      state.inversion = 0;
+      document.getElementById('chord-symbol-input').value = buildChordSymbol(state.rootPc, state.qualityId, state.bassOverridePc);
+      renderAllChordUI();
+    }
+
+    function selectQuality(qId) {
+      state.qualityId = qId;
+      state.inversion = 0;
+      document.getElementById('chord-symbol-input').value = buildChordSymbol(state.rootPc, state.qualityId, state.bassOverridePc);
+      renderAllChordUI();
+    }
+
+    function handleBassOverrideChange() {
+      const val = document.getElementById('bass-override-select').value;
+      state.bassOverridePc = val === '' ? null : parseInt(val, 10);
+      document.getElementById('chord-symbol-input').value = buildChordSymbol(state.rootPc, state.qualityId, state.bassOverridePc);
+      renderAllChordUI();
+    }
+
+    function selectInversion(invIndex, shouldPlay = true) {
+      state.inversion = invIndex;
+      renderAllChordUI();
+      if (shouldPlay) playCurrentChord(false);
+    }
+
+    function setNotationMode(mode) {
+      state.notationMode = mode;
+      const plBtn = document.getElementById('notation-pl-btn');
+      const intlBtn = document.getElementById('notation-intl-btn');
+      const activeCls = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer';
+      const idleCls = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition cursor-pointer';
+      plBtn.className = mode === 'PL' ? activeCls : idleCls;
+      intlBtn.className = mode === 'INTL' ? activeCls : idleCls;
+
+      document.getElementById('chord-symbol-input').value = buildChordSymbol(state.rootPc, state.qualityId, state.bassOverridePc, mode);
+      renderPresetChips();
+      renderAllChordUI();
+    }
+
+    function playCurrentChord(asArpeggio = false) {
+      stopAllAudio();
+      const { allMidis } = computeChordVoicing();
+      allMidis.forEach((midi, idx) => {
+        playMidiNote(midi, asArpeggio ? idx * 0.16 : 0, asArpeggio ? 1.25 : 1.5, idx === 0 && state.bassOverridePc !== null ? 0.17 : 0.13);
+      });
+    }
+
+    function copyChordSummary() {
+      const q = getQualityObj();
+      const symPl = buildChordSymbol(state.rootPc, state.qualityId, state.bassOverridePc, 'PL');
+      const symIntl = buildChordSymbol(state.rootPc, state.qualityId, state.bassOverridePc, 'INTL');
+      const tonesText = q.intervals.map((semi, idx) => `${formatDualPitchClass((state.rootPc + semi) % 12)} (${q.intervalNames[idx]})`).join(', ');
+      const textToCopy = `${symPl}${symPl !== symIntl ? ` [${symIntl}]` : ''} — ${q.namePl} | Nuty: ${tonesText}`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = textToCopy;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'absolute';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copy-btn-label');
+        label.textContent = 'Skopiowano!';
+        setTimeout(() => { label.textContent = 'Kopiuj skład'; }, 1800);
+      } catch (_) {}
+      document.body.removeChild(tempInput);
+    }
+
+    function renderPresetChips() {
+      const container = document.getElementById('preset-chips');
+      container.innerHTML = '';
+      PRESET_CHORDS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-2.5 py-1 rounded-lg text-xs font-mono well-surface hover:bg-indigo-600/20 text-slate-800 dark:text-slate-300 hover:text-indigo-900 dark:hover:text-white border border-slate-300 dark:border-slate-700/80 hover:border-indigo-500/60 transition cursor-pointer';
+        btn.textContent = item.label;
+        btn.onclick = () => handleSymbolSubmit(item.symbol);
+        container.appendChild(btn);
+      });
+    }
+
+    function renderRootButtons() {
+      const container = document.getElementById('root-buttons');
+      container.innerHTML = '';
+      PITCH_CLASSES.forEach(p => {
+        const isSelected = p.pc === state.rootPc;
+        const primaryLabel = state.notationMode === 'PL' ? p.pl : p.intl;
+        const secondaryLabel = state.notationMode === 'PL' ? p.intl : p.pl;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectRootPc(p.pc);
+        btn.className = isSelected
+          ? 'py-2 px-1.5 rounded-xl bg-indigo-600 text-white font-mono text-xs font-bold shadow-md shadow-indigo-600/30 border border-indigo-400/50 flex flex-col items-center justify-center transition cursor-pointer'
+          : 'py-2 px-1.5 rounded-xl well-surface hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-xs font-semibold border border-slate-300 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 flex flex-col items-center justify-center transition cursor-pointer';
+
+        btn.innerHTML = `<span>${primaryLabel}</span>${primaryLabel !== secondaryLabel ? `<span class="text-[9px] opacity-65">${secondaryLabel}</span>` : `<span class="text-[9px] opacity-0">-</span>`}`;
+        container.appendChild(btn);
+      });
+    }
+
+    function renderQualityButtons() {
+      const container = document.getElementById('quality-buttons');
+      container.innerHTML = '';
+      const rootLabel = formatPitchClass(state.rootPc);
+
+      CHORD_QUALITIES.forEach(q => {
+        const isSelected = q.id === state.qualityId;
+        const suffix = state.notationMode === 'PL' ? q.symbolPl : q.symbolIntl;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectQuality(q.id);
+        btn.className = isSelected
+          ? 'p-2.5 rounded-xl bg-indigo-600 text-white border border-indigo-400/60 text-left shadow-md shadow-indigo-600/20 transition cursor-pointer'
+          : 'p-2.5 rounded-xl well-surface hover:bg-slate-200/80 dark:hover:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700 text-left transition cursor-pointer';
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-mono text-xs sm:text-sm font-bold">${rootLabel}${suffix}</span>
+            <span class="text-[10px] opacity-75 font-mono">${q.intervals.length} dźw.</span>
+          </div>
+          <div class="text-[11px] ${isSelected ? 'text-indigo-100' : 'text-slate-600 dark:text-slate-400'} truncate mt-0.5">${q.namePl}</div>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function renderBassSelect() {
+      const select = document.getElementById('bass-override-select');
+      const currentVal = state.bassOverridePc === null ? '' : String(state.bassOverridePc);
+      select.innerHTML = `<option value="">Brak (pryma / przewrót)</option>`;
+      PITCH_CLASSES.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = String(p.pc);
+        opt.textContent = formatDualPitchClass(p.pc);
+        if (String(p.pc) === currentVal) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderChordAnalysis() {
+      const q = getQualityObj();
+      const symPl = buildChordSymbol(state.rootPc, state.qualityId, state.bassOverridePc, 'PL');
+      const symIntl = buildChordSymbol(state.rootPc, state.qualityId, state.bassOverridePc, 'INTL');
+      const activeSym = buildChordSymbol(state.rootPc, state.qualityId, state.bassOverridePc, state.notationMode);
+
+      document.getElementById('active-chord-badge').textContent = `Aktywny: ${activeSym}`;
+      document.getElementById('detail-chord-title').textContent = symPl === symIntl ? symPl : `${symPl} (${symIntl})`;
+      document.getElementById('detail-chord-subtitle').textContent = `${q.namePl} • ${q.descPl} • Notacja PL: ${symPl} | Międzynar.: ${symIntl}`;
+
+      const tonesGrid = document.getElementById('chord-tones-grid');
+      tonesGrid.innerHTML = '';
+
+      q.intervals.forEach((semi, idx) => {
+        const pc = (state.rootPc + semi) % 12;
+        const isRoot = idx === 0;
+        const card = document.createElement('div');
+        card.className = isRoot
+          ? 'rounded-xl p-3 bg-rose-500/15 border border-rose-500/40 flex flex-col justify-between'
+          : 'rounded-xl p-3 well-surface border border-slate-300 dark:border-slate-800 flex flex-col justify-between';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-mono text-base sm:text-lg font-extrabold ${isRoot ? 'text-rose-700 dark:text-rose-300' : 'text-slate-950 dark:text-white'}">${formatPitchClass(pc)}</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${isRoot ? 'bg-rose-500/20 text-rose-800 dark:text-rose-200' : 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'}">+${semi} półt.</span>
+          </div>
+          <div class="text-[11px] ${isRoot ? 'text-rose-800/90 dark:text-rose-200/80' : 'text-slate-600 dark:text-slate-400'} mt-1.5">${q.intervalNames[idx]}</div>
+          <div class="text-[10px] font-mono text-slate-500 mt-0.5">${formatDualPitchClass(pc)}</div>
+        `;
+        tonesGrid.appendChild(card);
+      });
+
+      const enharmonicNotes = q.intervals.map(semi => {
+        const item = PITCH_CLASSES[(state.rootPc + semi) % 12];
+        return state.notationMode === 'PL'
+          ? (item.altPl ? `${item.pl} / ${item.altPl}` : item.pl)
+          : (item.altIntl ? `${item.intl} / ${item.altIntl}` : item.intl);
+      });
+
+      document.getElementById('enharmonic-box').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <strong class="text-slate-900 dark:text-slate-200">Równoważniki enharmoniczne i uwaga o H / B:</strong>
+          <span class="font-mono text-[11px] text-indigo-700 dark:text-indigo-300">Pryma: ${formatDualPitchClass(state.rootPc)}</span>
+        </div>
+        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+          Składniki w zapisie alternatywnym: <span class="font-mono text-slate-900 dark:text-slate-200">${enharmonicNotes.join(' – ')}</span>.
+          Przypomnienie: <strong class="text-slate-900 dark:text-white">H</strong> = dźwięk <span class="font-mono text-indigo-700 dark:text-indigo-300">B</span> (w zapisie angielskim), natomiast <strong class="text-slate-900 dark:text-white">B</strong> = dźwięk <span class="font-mono text-amber-700 dark:text-amber-300">B♭ (Bb)</span>.
+        </p>
+      `;
+
+      const invList = document.getElementById('inversions-list');
+      invList.innerHTML = '';
+      const inversionLabels = [
+        'Pozycja zasadnicza (pryma na dole)',
+        '1. przewrót (tercja / najniższy składnik w basie)',
+        '2. przewrót (kwinta w basie)',
+        '3. przewrót (septyma / górny składnik w basie)'
+      ];
+
+      const numInversions = Math.min(q.intervals.length, 4);
+      for (let inv = 0; inv < numInversions; inv++) {
+        const baseRootMidi = 48 + state.rootPc;
+        let notes = q.intervals.map(semi => baseRootMidi + semi);
+        for (let k = 0; k < inv; k++) notes[k] += 12;
+        notes.sort((a, b) => a - b);
+
+        const bottomPc = ((notes[0] % 12) + 12) % 12;
+        const noteNamesStr = notes.map(m => formatPitchClass(((m % 12) + 12) % 12)).join(' – ');
+        const isCurrent = state.inversion === inv && state.bassOverridePc === null;
+
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.onclick = () => selectInversion(inv, true);
+        row.className = isCurrent
+          ? 'w-full p-3 rounded-xl bg-indigo-600/20 dark:bg-indigo-600/25 border border-indigo-500/60 text-left flex items-center justify-between gap-2 transition cursor-pointer'
+          : 'w-full p-3 rounded-xl well-surface hover:bg-slate-200/70 dark:hover:bg-slate-800/80 border border-slate-300 dark:border-slate-800 text-left flex items-center justify-between gap-2 transition cursor-pointer';
+
+        row.innerHTML = `
+          <div>
+            <div class="text-xs font-bold text-slate-900 dark:text-white">${inversionLabels[inv] || `${inv}. przewrót`}</div>
+            <div class="text-[11px] font-mono text-slate-600 dark:text-slate-400 mt-0.5">
+              Dźwięki: <span class="text-slate-900 dark:text-slate-200">${noteNamesStr}</span> • Bas: <span class="text-amber-700 dark:text-amber-300">${formatPitchClass(bottomPc)}</span>
+            </div>
+          </div>
+          <span class="text-[11px] font-mono px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shrink-0">Graj</span>
+        `;
+        invList.appendChild(row);
+      }
+    }
+
+    function renderKeyboard() {
+      const wrapper = document.getElementById('keyboard-svg-wrapper');
+      const { chordMidis, bassMidi } = computeChordVoicing();
+      const chordMidiSet = new Set(chordMidis);
+      const chordPcSet = new Set(chordMidis.map(m => ((m % 12) + 12) % 12));
+      const rootPc = state.rootPc;
+
+      const startMidi = 36;
+      const endMidi = 96;
+      const isBlackPc = (pc) => [1, 3, 6, 8, 10].includes(pc);
+
+      const whiteKeys = [];
+      const blackKeys = [];
+      let whiteIndex = 0;
+
+      for (let midi = startMidi; midi <= endMidi; midi++) {
+        const pc = ((midi % 12) + 12) % 12;
+        const octave = Math.floor(midi / 12) - 1;
+        if (!isBlackPc(pc)) {
+          whiteKeys.push({ midi, pc, octave, wIdx: whiteIndex });
+          whiteIndex++;
+        } else {
+          blackKeys.push({ midi, pc, octave, leftWhiteIdx: whiteIndex - 1 });
+        }
+      }
+
+      const whiteKeyWidth = 30;
+      const whiteKeyHeight = 148;
+      const blackKeyWidth = 18;
+      const blackKeyHeight = 92;
+      const topBarHeight = 28;
+      const totalWidth = whiteKeys.length * whiteKeyWidth;
+      const totalHeight = whiteKeyHeight + topBarHeight + 10;
+
+      const svgParts = [
+        `<svg viewBox="0 0 ${totalWidth} ${totalHeight}" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800 shadow-inner" role="img" aria-label="Klawiatura 61 klawiszy z podświetleniem akordu">`
+      ];
+
+      const splitX = (whiteKeys.find(w => w.midi === 53)?.wIdx ?? 11) * whiteKeyWidth + whiteKeyWidth;
+      if (state.showSplitF3) {
+        svgParts.push(
+          `<rect x="0" y="0" width="${splitX}" height="${topBarHeight}" fill="rgba(245, 158, 11, 0.14)" />`,
+          `<rect x="${splitX}" y="0" width="${totalWidth - splitX}" height="${topBarHeight}" fill="rgba(99, 102, 241, 0.10)" />`,
+          `<text x="${splitX / 2}" y="18" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">AKOMPANIAMENT (C2–F#3)</text>`,
+          `<text x="${splitX + (totalWidth - splitX) / 2}" y="18" text-anchor="middle" fill="#a5b4fc" font-size="11" font-family="JetBrains Mono, monospace">GŁÓWNA / MELODIA</text>`
+        );
+      } else {
+        svgParts.push(
+          `<text x="${totalWidth / 2}" y="18" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">ZAKRES KLAWIATURY CASIO CT-S500 (C2–C7)</text>`
+        );
+      }
+
+      whiteKeys.forEach(wk => {
+        const x = wk.wIdx * whiteKeyWidth;
+        const y = topBarHeight;
+        const isExactActive = chordMidiSet.has(wk.midi) || (bassMidi !== null && wk.midi === bassMidi);
+        const isSamePc = chordPcSet.has(wk.pc);
+        const isRoot = wk.pc === rootPc;
+        const isBottomBass = wk.midi === chordMidis[0] || (bassMidi !== null && wk.midi === bassMidi);
+
+        let fill = '#f8fafc';
+        let markerColor = null;
+
+        if (isExactActive) {
+          if (isBottomBass && (state.inversion > 0 || state.bassOverridePc !== null)) {
+            fill = '#fef3c7';
+            markerColor = '#f59e0b';
+          } else if (isRoot) {
+            fill = '#ffe4e6';
+            markerColor = '#f43f5e';
+          } else {
+            fill = '#e0e7ff';
+            markerColor = '#6366f1';
+          }
+        } else if (isSamePc) {
+          fill = '#eef2ff';
+        }
+
+        svgParts.push(`
+          <g class="cursor-pointer" onclick="playMidiNote(${wk.midi}, 0, 1.2, 0.16)">
+            <rect x="${x}" y="${y}" width="${whiteKeyWidth - 1}" height="${whiteKeyHeight}" rx="4" fill="${fill}" stroke="#334155" stroke-width="1" />
+            ${markerColor ? `<circle cx="${x + (whiteKeyWidth - 1) / 2}" cy="${y + whiteKeyHeight - 22}" r="9" fill="${markerColor}" /><text x="${x + (whiteKeyWidth - 1) / 2}" y="${y + whiteKeyHeight - 18.5}" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700" font-family="Inter, sans-serif">${formatPitchClass(wk.pc)}</text>` : ''}
+            <text x="${x + (whiteKeyWidth - 1) / 2}" y="${y + whiteKeyHeight - 5}" text-anchor="middle" fill="#475569" font-size="9.5" font-family="JetBrains Mono, monospace">${formatPitchClass(wk.pc)}${wk.pc === 0 ? wk.octave : ''}</text>
+          </g>
+        `);
+      });
+
+      blackKeys.forEach(bk => {
+        const x = (bk.leftWhiteIdx + 1) * whiteKeyWidth - blackKeyWidth / 2 - 0.5;
+        const y = topBarHeight;
+        const isExactActive = chordMidiSet.has(bk.midi) || (bassMidi !== null && bk.midi === bassMidi);
+        const isRoot = bk.pc === rootPc;
+        const isBottomBass = bk.midi === chordMidis[0] || (bassMidi !== null && bk.midi === bassMidi);
+
+        let fill = '#0f172a';
+        let markerColor = null;
+
+        if (isExactActive) {
+          if (isBottomBass && (state.inversion > 0 || state.bassOverridePc !== null)) {
+            fill = '#92400e';
+            markerColor = '#fbbf24';
+          } else if (isRoot) {
+            fill = '#9f1239';
+            markerColor = '#fb7185';
+          } else {
+            fill = '#3730a3';
+            markerColor = '#818cf8';
+          }
+        }
+
+        svgParts.push(`
+          <g class="cursor-pointer" onclick="playMidiNote(${bk.midi}, 0, 1.2, 0.16)">
+            <rect x="${x}" y="${y}" width="${blackKeyWidth}" height="${blackKeyHeight}" rx="3" fill="${fill}" stroke="#020617" stroke-width="1.2" />
+            ${markerColor ? `<circle cx="${x + blackKeyWidth / 2}" cy="${y + blackKeyHeight - 16}" r="7.5" fill="${markerColor}" /><text x="${x + blackKeyWidth / 2}" y="${y + blackKeyHeight - 13}" text-anchor="middle" fill="#0f172a" font-size="8" font-weight="800" font-family="Inter, sans-serif">${formatPitchClass(bk.pc)}</text>` : `<text x="${x + blackKeyWidth / 2}" y="${y + blackKeyHeight - 6}" text-anchor="middle" fill="#94a3b8" font-size="7.5" font-family="JetBrains Mono, monospace">${formatPitchClass(bk.pc)}</text>`}
+          </g>
+        `);
+      });
+
+      if (state.showSplitF3) {
+        svgParts.push(`<line x1="${splitX}" y1="0" x2="${splitX}" y2="${totalHeight}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" />`);
+      }
+
+      svgParts.push(`</svg>`);
+      wrapper.innerHTML = svgParts.join('');
+    }
+
+    function renderAllChordUI() {
+      renderRootButtons();
+      renderQualityButtons();
+      renderBassSelect();
+      renderChordAnalysis();
+      renderKeyboard();
+    }
+
+    function renderCtModesGuide() {
+      const selector = document.getElementById('ct-mode-selector');
+      const detailCard = document.getElementById('ct-mode-detail-card');
+      const tableBody = document.getElementById('ct-modes-table-body');
+      selector.innerHTML = '';
+      tableBody.innerHTML = '';
+
+      CT_S500_CHORD_MODES.forEach((mode, index) => {
+        const isSelected = mode.id === state.activeCtModeId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => { state.activeCtModeId = mode.id; renderCtModesGuide(); };
+        btn.className = isSelected
+          ? 'p-3 rounded-xl bg-indigo-600 text-white border border-indigo-400/70 shadow-lg shadow-indigo-600/25 text-left transition cursor-pointer'
+          : 'p-3 rounded-xl well-surface hover:bg-slate-200/80 dark:hover:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-800 text-left transition cursor-pointer';
+
+        btn.innerHTML = `<div class="text-[10px] font-mono opacity-75">0${index + 1}</div><div class="text-xs font-bold font-mono mt-0.5 leading-snug">${mode.name}</div><div class="text-[10px] ${isSelected ? 'text-indigo-100' : 'text-slate-600 dark:text-slate-400'} mt-1 truncate">${mode.badge}</div>`;
+        selector.appendChild(btn);
+
+        const tr = document.createElement('tr');
+        tr.onclick = () => { state.activeCtModeId = mode.id; renderCtModesGuide(); };
+        tr.className = isSelected ? 'bg-indigo-600/15 cursor-pointer transition' : 'hover:bg-slate-200/50 dark:hover:bg-slate-800/40 cursor-pointer transition';
+        const rangeText = mode.id === 'full-range-chord' ? 'Cała klawiatura (C2–C7)' : 'Sekcja akompaniamentu (C2–Split, dom. F#3)';
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-mono font-bold text-slate-950 dark:text-white whitespace-nowrap">${mode.name}</td>
+          <td class="py-3 px-4 text-xs font-mono text-amber-700 dark:text-amber-300">${rangeText}</td>
+          <td class="py-3 px-4 text-xs text-slate-700 dark:text-slate-300">${mode.summary}</td>
+          <td class="py-3 px-4 text-xs text-indigo-700 dark:text-indigo-300 font-medium">${mode.badge}</td>
+        `;
+        tableBody.appendChild(tr);
+      });
+
+      const activeMode = CT_S500_CHORD_MODES.find(m => m.id === state.activeCtModeId) || CT_S500_CHORD_MODES[1];
+      detailCard.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3.5">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Wybrany tryb akordowy</span>
+            <h4 class="text-xl sm:text-2xl font-extrabold font-mono text-slate-950 dark:text-white mt-0.5">${activeMode.name}</h4>
+          </div>
+          <span class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-800 dark:text-indigo-200 border border-indigo-500/35">${activeMode.badge}</span>
+        </div>
+        <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${activeMode.summary}</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+          <div class="rounded-xl glass-card-subtle p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Jak grać / palcować</div>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-disc list-inside">${activeMode.howToPlay.map(item => `<li>${item}</li>`).join('')}</ul>
+          </div>
+          <div class="rounded-xl glass-card-subtle p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Uwagi z instrukcji CT-S500</div>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-disc list-inside">${activeMode.notes.map(note => `<li>${note}</li>`).join('')}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchMainTab(tabName) {
+      const finderView = document.getElementById('view-finder');
+      const modesView = document.getElementById('view-modes');
+      const finderTab = document.getElementById('tab-finder');
+      const modesTab = document.getElementById('tab-modes');
+      const activeCls = 'tab-active px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer';
+      const idleCls = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/60 transition-all flex items-center gap-1.5 cursor-pointer';
+
+      if (tabName === 'finder') {
+        finderView.classList.remove('hidden');
+        modesView.classList.add('hidden');
+        finderTab.className = activeCls;
+        modesTab.className = idleCls;
+      } else {
+        modesView.classList.remove('hidden');
+        finderView.classList.add('hidden');
+        modesTab.className = activeCls;
+        finderTab.className = idleCls;
+        renderCtModesGuide();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      const inputEl = document.getElementById('chord-symbol-input');
+      inputEl.value = 'H7';
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleSymbolSubmit();
+        }
+      });
+      const splitCheckbox = document.getElementById('show-split-marker');
+      if (splitCheckbox) {
+        splitCheckbox.addEventListener('change', () => {
+          state.showSplitF3 = splitCheckbox.checked;
+          renderKeyboard();
+        });
+      }
+      renderPresetChips();
+      renderAllChordUI();
+      renderCtModesGuide();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f6fb" />
+  <meta name="app-version" content="v3" />
+  <title>Casio CT-S500 — Centrum modułów</title>
+  <style>
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-text: #3730a3;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --muted-badge-bg: #f1f5f9;
+      --muted-badge-text: #475569;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+      --focus-ring: 0 0 0 3px rgba(79, 70, 229, 0.3);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #090d16;
+      --bg-surface: #111827;
+      --bg-surface-alt: #172033;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-text: #c7d2fe;
+      --success-bg: rgba(22, 163, 74, 0.2);
+      --success-text: #86efac;
+      --muted-badge-bg: #1e293b;
+      --muted-badge-text: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+      --focus-ring: 0 0 0 3px rgba(129, 140, 248, 0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding: 0.9rem 0;
+    }
+
+    @media (min-width: 860px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .suite-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 640px) {
+      .suite-title {
+        font-size: 1.35rem;
+      }
+    }
+
+    .suite-subtitle {
+      margin: 0.1rem 0 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.8rem;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .nav-pill.is-current {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface-alt);
+      border-color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.8rem;
+      min-height: 38px;
+      font-size: 0.82rem;
+    }
+
+    .status-strip {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .status-strip {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #16a34a;
+      flex-shrink: 0;
+    }
+
+    .toolbar {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .search-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .search-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 520px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.68rem 2.4rem 0.68rem 2.45rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.78rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.25rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .clear-search-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-surface-alt);
+    }
+
+    .filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .tag-filter-btn {
+      padding: 0.42rem 0.8rem;
+      min-height: 36px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tag-filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .tag-filter-btn.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .results-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .modules-section {
+      margin-top: 1.25rem;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 720px) {
+      .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1060px) {
+      .modules-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .module-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .badge-active {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-soon {
+      background-color: var(--muted-badge-bg);
+      color: var(--muted-badge-text);
+    }
+
+    .card-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .card-title {
+      margin: 0.6rem 0 0.4rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-top: 0.95rem;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-state h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 1rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .quick-ref-section {
+      margin-top: 2rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .section-header-row {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .section-caption {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 560px) {
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 980px) {
+      .quick-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .quick-link-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface-alt);
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .quick-link-card:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .quick-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .quick-detail {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .quick-cta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+
+    .site-footer {
+      margin-top: 2.5rem;
+      padding: 1.35rem 0;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .version-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <path d="M6 12v7M10 12v7M14 12v7M18 12v7" />
+            <path d="M8 5v6M12 5v6M16 5v6" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="suite-title">Casio CT-S500 — Centrum modułów</h1>
+          <p class="suite-subtitle">Łącznik narzędzi i przewodników dla klawiatury sterującej / syntezatora CT-S500</p>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Nawigacja po modułach">
+        <a href="./index.html" class="nav-pill is-current" aria-current="page">Centrum modułów</a>
+        <a href="./casio_ct_s500_centrum_funkcji_i_obs_ugi.html" class="nav-pill">Centrum funkcji i obsługi</a>
+        <a href="./ct_s500_finder_wyszukiwarka_ton_w_i_rytm_w_pwa.html" class="nav-pill">Wyszukiwarka tonów</a>
+        <a href="./ct_s500_akordy.html" class="nav-pill">Akordy</a>
+        <button type="button" id="themeToggleBtn" class="btn btn-secondary btn-sm" aria-pressed="false">
+          <span id="themeToggleText">Tryb ciemny</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="status-strip" aria-label="Status pakietu modułów">
+      <div class="status-item">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span><strong>Pakiet gotowy:</strong> szybki dostęp do funkcji, obsługi, tonów, rytmów i akordów Casio CT-S500.</span>
+      </div>
+      <div class="status-item"><span>Tryb offline i zapis ustawień w przeglądarce aktywne.</span></div>
+    </section>
+
+    <section class="toolbar" aria-label="Filtrowanie modułów">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="moduleSearchInput"
+            class="search-input"
+            placeholder="Szukaj modułu po nazwie, pliku lub tagu (np. DSP, Layer, Rytmy, Akordy)..."
+            aria-label="Szukaj modułu po nazwie lub tagu"
+          />
+          <button type="button" id="clearModuleSearchBtn" class="clear-search-btn" aria-label="Wyczyść wyszukiwanie" hidden>
+            ✕
+          </button>
+        </div>
+
+        <div class="results-meta" id="modulesResultsMeta" aria-live="polite"></div>
+      </div>
+
+      <div class="filter-tags" id="tagFilterBar" role="group" aria-label="Filtruj po tagach"></div>
+    </section>
+
+    <section class="modules-section" aria-label="Dostępne moduły">
+      <div id="modulesGrid" class="modules-grid"></div>
+
+      <div id="emptyModulesState" class="empty-state" hidden>
+        <h2>Brak kafelków spełniających kryteria</h2>
+        <p>Zmień wpisane hasło albo wybierz tag „Wszystkie”.</p>
+        <button type="button" id="resetModuleFiltersBtn" class="btn btn-primary btn-sm">
+          Pokaż wszystkie moduły
+        </button>
+      </div>
+    </section>
+
+    <section class="quick-ref-section" aria-label="Szybkie skróty do Centrum funkcji i obsługi">
+      <div class="section-header-row">
+        <h2 class="section-title">Szybkie ściągi — Casio CT-S500</h2>
+        <p class="section-caption">Bezpośrednie przejścia do wybranych zagadnień w module „Centrum funkcji i obsługi”</p>
+      </div>
+
+      <div class="quick-grid">
+        <a href="./casio_ct_s500_centrum_funkcji_i_obs_ugi.html#tab-tones" class="quick-link-card">
+          <div>
+            <div class="quick-label">Layer / Split</div>
+            <div class="quick-detail">Łączenie U1+U2, podział klawiatury L i punkt Split Point (C2–C7, domyślnie F#3).</div>
+          </div>
+          <span class="quick-cta">Otwórz w Centrum funkcji →</span>
+        </a>
+
+        <a href="./casio_ct_s500_centrum_funkcji_i_obs_ugi.html#tab-tones" class="quick-link-card">
+          <div>
+            <div class="quick-label">Active DSP</div>
+            <div class="quick-detail">100 presetów + 1: Tone, wybór partii ACT PART (maks. 2) oraz podtrzymanie HOLD.</div>
+          </div>
+          <span class="quick-cta">Otwórz w Centrum funkcji →</span>
+        </a>
+
+        <a href="./casio_ct_s500_centrum_funkcji_i_obs_ugi.html#tab-rhythms" class="quick-link-card">
+          <div>
+            <div class="quick-label">Registration</div>
+            <div class="quick-detail">64 ustawienia (16 banków × 4), blokady FREEZE / FRZ ITEM, AUTO EXIT oraz SEQ.</div>
+          </div>
+          <span class="quick-cta">Otwórz w Centrum funkcji →</span>
+        </a>
+
+        <a href="./casio_ct_s500_centrum_funkcji_i_obs_ugi.html#tab-rhythms" class="quick-link-card">
+          <div>
+            <div class="quick-label">My Setup</div>
+            <div class="quick-detail">4 sloty szybkiej konfiguracji z nazwą (do 12 znaków) i startem AT PW-ON.</div>
+          </div>
+          <span class="quick-cta">Otwórz w Centrum funkcji →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Casio CT-S500 — Centrum modułów • Łącznik aplikacji w języku polskim</span>
+      <span>Wersja aplikacji: <span id="appVersionBadge" class="version-pill">—</span></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const THEME_STORAGE_KEY = 'cts500_hub_theme_preference';
+
+      function getAppVersion() {
+        const meta = document.querySelector('meta[name="app-version"]');
+        const val = meta && meta.content ? meta.content.trim() : '';
+        return val || 'dev';
+      }
+
+      const APP_VERSION = getAppVersion();
+
+      const MODULES = [
+        {
+          id: 'centrum-funkcji',
+          title: 'Centrum funkcji i obsługi',
+          href: './casio_ct_s500_centrum_funkcji_i_obs_ugi.html',
+          description:
+            'Interaktywny przewodnik po funkcjach CT-S500 z podziałem na tony, rytmy oraz obsługę z wyjaśnieniami, wyszukiwarką i checklistą.',
+          statusLabel: 'Aktywny',
+          statusTone: 'active',
+          tags: ['Tony', 'Rytmy', 'Obsługa z wyjaśnieniami', 'Ściągawka']
+        },
+        {
+          id: 'wyszukiwarka-tonow',
+          title: 'Wyszukiwarka tonów i rytmów',
+          href: './ct_s500_finder_wyszukiwarka_ton_w_i_rytm_w_pwa.html',
+          description:
+            'Szybkie przeglądanie i filtrowanie 802 brzmień oraz 293 rytmów Casio CT-S500 według numeru, nazwy, kategorii i cech AiX.',
+          statusLabel: 'Aktywny',
+          statusTone: 'active',
+          tags: ['Tony', 'Rytmy', 'Kategorie', 'Szybkie wyszukiwanie']
+        },
+        {
+          id: 'akordy',
+          title: 'Akordy',
+          href: './ct_s500_akordy.html',
+          description:
+            'Interaktywny generator akordów, notacja H/B, przewroty, odsłuch audio oraz przewodnik po 6 trybach akordowych Casio CT-S500.',
+          statusLabel: 'Aktywny',
+          statusTone: 'active',
+          tags: ['Akordy', 'Akompaniament', 'Klawiatura']
+        }
+      ];
+
+      let searchQuery = '';
+      let selectedTag = 'Wszystkie';
+
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeToggleText = document.getElementById('themeToggleText');
+      const moduleSearchInput = document.getElementById('moduleSearchInput');
+      const clearModuleSearchBtn = document.getElementById('clearModuleSearchBtn');
+      const resetModuleFiltersBtn = document.getElementById('resetModuleFiltersBtn');
+      const tagFilterBar = document.getElementById('tagFilterBar');
+      const modulesGrid = document.getElementById('modulesGrid');
+      const emptyModulesState = document.getElementById('emptyModulesState');
+      const modulesResultsMeta = document.getElementById('modulesResultsMeta');
+      const appVersionBadge = document.getElementById('appVersionBadge');
+
+      if (appVersionBadge) {
+        appVersionBadge.textContent = APP_VERSION;
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+        themeToggleText.textContent = isDark ? 'Tryb jasny' : 'Tryb ciemny';
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', isDark ? '#111827' : '#f4f6fb');
+        }
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_STORAGE_KEY);
+        } catch (err) {
+          saved = null;
+        }
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+          return;
+        }
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(prefersDark ? 'dark' : 'light');
+      }
+
+      themeToggleBtn.addEventListener('click', function () {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, next);
+        } catch (err) {}
+      });
+
+      function renderTagFilters() {
+        const tagCounts = new Map();
+        MODULES.forEach((mod) => {
+          (mod.tags || []).forEach((t) => {
+            const clean = String(t).trim();
+            if (clean) {
+              tagCounts.set(clean, (tagCounts.get(clean) || 0) + 1);
+            }
+          });
+        });
+
+        const tags = ['Wszystkie', ...Array.from(tagCounts.keys())];
+        if (!tags.includes(selectedTag)) {
+          selectedTag = 'Wszystkie';
+        }
+
+        tagFilterBar.innerHTML = tags
+          .map((tag) => {
+            const isActive = tag === selectedTag;
+            const countSuffix = tag === 'Wszystkie' ? ` (${MODULES.length})` : ` (${tagCounts.get(tag)})`;
+            return `
+              <button
+                type="button"
+                class="tag-filter-btn ${isActive ? 'is-active' : ''}"
+                data-tag="${escapeHtml(tag)}"
+                aria-pressed="${String(isActive)}"
+              >
+                ${escapeHtml(tag)}${escapeHtml(countSuffix)}
+              </button>
+            `;
+          })
+          .join('');
+
+        tagFilterBar.querySelectorAll('.tag-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            selectedTag = btn.getAttribute('data-tag') || 'Wszystkie';
+            renderTagFilters();
+            renderModules();
+          });
+        });
+      }
+
+      function getFilteredModules() {
+        const query = searchQuery.trim().toLowerCase();
+        return MODULES.filter((mod) => {
+          const tags = (mod.tags || []).map((t) => String(t));
+          const matchesTag = selectedTag === 'Wszystkie' || tags.includes(selectedTag);
+          if (!matchesTag) return false;
+
+          if (!query) return true;
+          const searchableText = [mod.title, mod.description, mod.href, mod.statusLabel, ...tags]
+            .join(' ')
+            .toLowerCase();
+
+          return searchableText.includes(query);
+        });
+      }
+
+      function renderModules() {
+        const filtered = getFilteredModules();
+
+        modulesResultsMeta.textContent =
+          filtered.length === MODULES.length
+            ? `Wyświetlono wszystkie moduły (${MODULES.length})`
+            : `Znaleziono ${filtered.length} z ${MODULES.length} modułów`;
+
+        if (filtered.length === 0) {
+          modulesGrid.innerHTML = '';
+          emptyModulesState.hidden = false;
+          return;
+        }
+
+        emptyModulesState.hidden = true;
+        modulesGrid.innerHTML = filtered
+          .map((mod) => {
+            const badgeClass = mod.statusTone === 'active' ? 'badge-active' : 'badge-soon';
+            const tagsHtml = (mod.tags || [])
+              .map((tag) => `<span class="card-tag">${escapeHtml(tag)}</span>`)
+              .join('');
+
+            return `
+              <article class="module-card" aria-label="${escapeHtml(mod.title)}">
+                <div>
+                  <div class="card-top">
+                    <span class="status-badge ${badgeClass}">${escapeHtml(mod.statusLabel)}</span>
+                    <span class="card-file">${escapeHtml(mod.href)}</span>
+                  </div>
+                  <h2 class="card-title">${escapeHtml(mod.title)}</h2>
+                  <p class="card-desc">${escapeHtml(mod.description)}</p>
+                  <div class="card-tags">${tagsHtml}</div>
+                </div>
+                <div class="card-actions">
+                  <a href="${escapeHtml(mod.href)}" class="btn btn-primary btn-sm">Otwórz moduł →</a>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      moduleSearchInput.addEventListener('input', function () {
+        searchQuery = moduleSearchInput.value;
+        clearModuleSearchBtn.hidden = searchQuery.trim().length === 0;
+        renderModules();
+      });
+
+      clearModuleSearchBtn.addEventListener('click', function () {
+        moduleSearchInput.value = '';
+        searchQuery = '';
+        clearModuleSearchBtn.hidden = true;
+        renderModules();
+        moduleSearchInput.focus();
+      });
+
+      resetModuleFiltersBtn.addEventListener('click', function () {
+        searchQuery = '';
+        moduleSearchInput.value = '';
+        clearModuleSearchBtn.hidden = true;
+        selectedTag = 'Wszystkie';
+        renderTagFilters();
+        renderModules();
+      });
+
+      function initCentralPWA() {
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <rect width="512" height="512" rx="110" fill="#0f172a"/>
+          <rect x="36" y="36" width="440" height="440" rx="86" fill="none" stroke="#6366f1" stroke-width="18"/>
+          <text x="256" y="220" font-family="sans-serif" font-weight="800" font-size="68" fill="#ffffff" text-anchor="middle">CT-S500</text>
+          <text x="256" y="315" font-family="sans-serif" font-weight="700" font-size="44" fill="#c7d2fe" text-anchor="middle">CENTRUM</text>
+        </svg>`;
+        const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+
+        let iconLink = document.querySelector('link[rel="icon"]');
+        if (!iconLink) {
+          iconLink = document.createElement('link');
+          iconLink.rel = 'icon';
+          iconLink.type = 'image/svg+xml';
+          document.head.appendChild(iconLink);
+        }
+        iconLink.href = iconUrl;
+
+        let manifestLink = document.querySelector('link[rel="manifest"]');
+        if (!manifestLink) {
+          manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          document.head.appendChild(manifestLink);
+        }
+
+        const manifest = {
+          name: 'Casio CT-S500 — Centrum modułów',
+          short_name: 'CT-S500 Hub',
+          start_url: './index.html',
+          scope: './',
+          display: 'standalone',
+          background_color: '#090d16',
+          theme_color: '#4f46e5',
+          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+        };
+
+        try {
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          manifestLink.href = URL.createObjectURL(blob);
+        } catch (e) {}
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        }
+      }
+
+      initCentralPWA();
+      initTheme();
+      renderTagFilters();
+      renderModules();
+    })();
+  </script>
+</body>
+</html>
