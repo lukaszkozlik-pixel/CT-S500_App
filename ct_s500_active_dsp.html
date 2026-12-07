@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('cts500_hub_theme_preference');
+        var theme = (savedTheme === 'dark' || savedTheme === 'light')
+          ? savedTheme
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+      try {
+        var savedModel = localStorage.getItem('cts500_hub_instrument_model') || 'ct-s500';
+        document.documentElement.setAttribute('data-instrument-model', savedModel);
+      } catch (e) {}
+    })();
+  </script>
+  <title>Active DSP — Efekty i wyjaśnienia | Casio CT-S500</title>
+  <style>
+    :root {
+      --bg-base: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f8fafc;
+      --border-subtle: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-cyan: #0284c7;
+      --accent-cyan-glow: rgba(2, 132, 199, 0.14);
+      --accent-amber: #d97706;
+      --accent-amber-glow: rgba(217, 119, 6, 0.14);
+      --header-bg: rgba(255, 255, 255, 0.95);
+      --pill-active-bg: #0f172a;
+      --pill-active-text: #ffffff;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-full: 9999px;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    html[data-theme="dark"] {
+      --bg-base: #090e1a;
+      --bg-surface: #0f172a;
+      --bg-card: #162035;
+      --bg-input: #0b1120;
+      --border-subtle: #24324d;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #38bdf8;
+      --accent-cyan-glow: rgba(56, 189, 248, 0.16);
+      --accent-amber: #f59e0b;
+      --accent-amber-glow: rgba(245, 158, 11, 0.18);
+      --header-bg: rgba(15, 23, 42, 0.95);
+      --pill-active-bg: #f8fafc;
+      --pill-active-text: #090e1a;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 11px;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover { border-color: var(--accent-cyan); }
+
+    h1 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .model-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--accent-cyan-glow);
+      color: var(--accent-cyan);
+      border: 1px solid var(--accent-cyan);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 12px 60px 12px;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .notice-unsupported {
+      border-color: var(--accent-amber);
+      background: var(--accent-amber-glow);
+    }
+
+    .controls-top {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      min-height: 40px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent-cyan); }
+
+    .cat-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: var(--pill-active-bg);
+      font-weight: 700;
+    }
+
+    .effects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .effect-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .effect-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .effect-name {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .effect-cat {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .effect-short {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+    }
+
+    .effect-block {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .effect-block strong {
+      color: var(--text-primary);
+    }
+
+    .effect-tip {
+      margin-top: auto;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border-left: 3px solid var(--accent-amber);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 600px) {
+      .effects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="./index.html" class="btn" title="Wróć do Centrum modułów">← Moduły</a>
+        <h1>Active DSP <span id="model-badge" class="model-pill">CT-S500</span></h1>
+      </div>
+      <button id="theme-btn" class="btn" type="button" aria-pressed="false">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">Ciemny</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="model-status-panel" class="panel">
+      <div style="font-size:0.86rem; color:var(--text-secondary);">
+        <strong style="color:var(--text-primary);">Jak działa Active DSP:</strong>
+        Przegląd efektów DSP i wyjaśnienie, jak zmieniają brzmienie. Aktywny model instrumentu jest pobierany z przełącznika w <a href="./index.html" style="color:var(--accent-cyan);font-weight:700;">index.html</a>.
+      </div>
+    </section>
+
+    <section id="dsp-workspace">
+      <div class="panel">
+        <div class="controls-top">
+          <input id="dsp-search" class="search-input" type="search" placeholder="Szukaj efektu (np. Reverb, Chorus, Delay, Phaser)..." autocomplete="off" />
+        </div>
+        <div id="dsp-cats" class="cat-bar"></div>
+      </div>
+
+      <div id="dsp-grid" class="effects-grid"></div>
+    </section>
+  </main>
+
+  <script src="./ct_s500_active_dsp.js"></script>
+  <script>
+    (function () {
+      var THEME_KEY = 'cts500_hub_theme_preference';
+      var MODEL_KEY = 'cts500_hub_instrument_model';
+      var data = window.CTS500_ACTIVE_DSP_DATA || { supportedModels: ['ct-s500'], categories: ['Wszystkie'], effects: [] };
+
+      var state = {
+        model: 'ct-s500',
+        category: 'Wszystkie',
+        query: ''
+      };
+
+      function readTheme() {
+        try {
+          var saved = localStorage.getItem(THEME_KEY);
+          if (saved === 'dark' || saved === 'light') return saved;
+        } catch (e) {}
+        return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+
+      function applyTheme(theme) {
+        var isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        var btn = document.getElementById('theme-btn');
+        var icon = document.getElementById('theme-icon');
+        var label = document.getElementById('theme-label');
+        if (btn) btn.setAttribute('aria-pressed', String(isDark));
+        if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+        if (label) label.textContent = isDark ? 'Jasny' : 'Ciemny';
+      }
+
+      function readModel() {
+        try {
+          return localStorage.getItem(MODEL_KEY) || 'ct-s500';
+        } catch (e) {
+          return 'ct-s500';
+        }
+      }
+
+      function syncModelUI() {
+        state.model = readModel();
+        document.documentElement.setAttribute('data-instrument-model', state.model);
+        var badge = document.getElementById('model-badge');
+        var statusPanel = document.getElementById('model-status-panel');
+        var workspace = document.getElementById('dsp-workspace');
+        var isSupported = Array.isArray(data.supportedModels) && data.supportedModels.indexOf(state.model) !== -1;
+
+        if (badge) {
+          badge.textContent = state.model.toUpperCase();
+        }
+
+        if (!isSupported) {
+          if (statusPanel) {
+            statusPanel.classList.add('notice-unsupported');
+            statusPanel.innerHTML = '<strong>Wybrany model (' + escapeHtml(state.model.toUpperCase()) + ') nie obsługuje tego modułu Active DSP.</strong> Zmień model na <strong>CT-S500</strong> w <a href="./index.html" style="color:var(--accent-cyan);font-weight:700;">index.html</a>.';
+          }
+          if (workspace) workspace.style.display = 'none';
+        } else {
+          if (statusPanel) {
+            statusPanel.classList.remove('notice-unsupported');
+            statusPanel.innerHTML = '<div style="font-size:0.86rem;color:var(--text-secondary);"><strong style="color:var(--text-primary);">Aktywny model: CT-S500</strong> — poniżej znajdziesz listę efektów i wyjaśnienia, jak wpływają na dźwięk.</div>';
+          }
+          if (workspace) workspace.style.display = 'block';
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderCategories() {
+        var bar = document.getElementById('dsp-cats');
+        if (!bar) return;
+        var cats = data.categories || ['Wszystkie'];
+        bar.innerHTML = cats.map(function (cat) {
+          var active = state.category === cat ? 'active' : '';
+          return '<button type="button" class="cat-pill ' + active + '" data-cat="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</button>';
+        }).join('');
+
+        bar.querySelectorAll('.cat-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.category = btn.dataset.cat;
+            renderCategories();
+            renderEffects();
+          });
+        });
+      }
+
+      function renderEffects() {
+        var grid = document.getElementById('dsp-grid');
+        if (!grid) return;
+        var q = state.query.trim().toLowerCase();
+        var list = (data.effects || []).filter(function (fx) {
+          if (state.category !== 'Wszystkie' && fx.category !== state.category) return false;
+          if (!q) return true;
+          return (
+            (fx.name && fx.name.toLowerCase().indexOf(q) !== -1) ||
+            (fx.shortDesc && fx.shortDesc.toLowerCase().indexOf(q) !== -1) ||
+            (fx.howItWorks && fx.howItWorks.toLowerCase().indexOf(q) !== -1) ||
+            (fx.whenToUse && fx.whenToUse.toLowerCase().indexOf(q) !== -1)
+          );
+        });
+
+        if (list.length === 0) {
+          grid.innerHTML = '<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--text-secondary);">Brak efektów pasujących do wyszukiwania.</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map(function (fx) {
+          return (
+            '<article class="effect-card">' +
+              '<div class="effect-head">' +
+                '<h2 class="effect-name">' + escapeHtml(fx.name) + '</h2>' +
+                '<span class="effect-cat">' + escapeHtml(fx.category) + '</span>' +
+              '</div>' +
+              '<p class="effect-short">' + escapeHtml(fx.shortDesc) + '</p>' +
+              '<div class="effect-block"><strong>Jak działa:</strong> ' + escapeHtml(fx.howItWorks) + '</div>' +
+              '<div class="effect-block"><strong>Kiedy używać:</strong> ' + escapeHtml(fx.whenToUse) + '</div>' +
+              '<div class="effect-tip"><strong>CT-S500:</strong> ' + escapeHtml(fx.ctS500Tip) + '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        applyTheme(readTheme());
+        syncModelUI();
+        renderCategories();
+        renderEffects();
+
+        var themeBtn = document.getElementById('theme-btn');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+          });
+        }
+
+        var searchInput = document.getElementById('dsp-search');
+        if (searchInput) {
+          searchInput.addEventListener('input', function (e) {
+            state.query = e.target.value;
+            renderEffects();
+          });
+        }
+
+        window.addEventListener('storage', function (e) {
+          if (e.key === THEME_KEY) applyTheme(readTheme());
+          if (e.key === MODEL_KEY) syncModelUI();
+        });
+
+        window.addEventListener('cts500:modelchange', syncModelUI);
+        window.addEventListener('pageshow', function () {
+          applyTheme(readTheme());
+          syncModelUI();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

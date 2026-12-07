@@ -1,9 +1,9 @@
-const CACHE_NAME = 'cts500-central-v3';
+const CACHE_NAME = 'cts500-central-v4';
 const CORE_ASSETS = [
   './index.html',
-  './casio_ct_s500_centrum_funkcji_i_obs_ugi.html',
-  './ct_s500_finder_wyszukiwarka_ton_w_i_rytm_w_pwa.html',
-  './ct_s500_akordy.html'
+  './ct_s500_tony_rytmy.html',
+  './ct_s500_akordy.html',
+  './cts500_data.js'
 ];
 
 self.addEventListener('install', (event) => {
