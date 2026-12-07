@@ -19,7 +19,7 @@
       } catch (e) {}
     })();
   </script>
-  <meta name="app-version" content="v4" />
+  <meta name="app-version" content="v4.1" />
   <title>Centrum modułów — Casio CT-S500</title>
   <style>
     :root {
@@ -102,6 +102,7 @@
       justify-content: space-between;
       gap: 0.75rem;
       padding: 0.85rem 0;
+      flex-wrap: wrap;
     }
 
     .brand-block {
@@ -134,6 +135,13 @@
       .suite-title {
         font-size: 1.3rem;
       }
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -179,37 +187,35 @@
       gap: 0.75rem;
     }
 
-    .top-controls-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    @media (min-width: 600px) {
-      .top-controls-row {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
     .instrument-picker {
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
 
+    .instrument-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
     .instrument-select {
-      min-height: 42px;
+      min-height: 44px;
       padding: 0.5rem 0.85rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background-color: var(--bg-surface);
+      background-color: var(--bg-surface-alt);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .instrument-select:hover {
+      border-color: var(--accent);
     }
 
     .search-box {
@@ -299,12 +305,31 @@
       border-color: var(--accent);
     }
 
+    .tile-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
     .tile-title {
       margin: 0;
       font-size: 1.3rem;
       font-weight: 800;
       letter-spacing: -0.015em;
       color: var(--text-primary);
+    }
+
+    .tile-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 9999px;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .tile-desc {
@@ -382,23 +407,21 @@
         <h1 class="suite-title">Centrum modułów</h1>
       </div>
 
-      <button type="button" id="themeToggleBtn" class="btn" aria-pressed="false">
-        <span id="themeToggleText">Tryb ciemny</span>
-      </button>
+      <div class="header-controls">
+        <div class="instrument-picker">
+          <label for="hub-model-select" class="instrument-label">Instrument:</label>
+          <select id="hub-model-select" class="instrument-select" title="Wybierz model instrumentu"></select>
+        </div>
+
+        <button type="button" id="themeToggleBtn" class="btn" aria-pressed="false">
+          <span id="themeToggleText">Tryb ciemny</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="controls-bar" aria-label="Wybór instrumentu i wyszukiwanie">
-      <div class="top-controls-row">
-        <div class="instrument-picker">
-          <label for="hub-model-select" class="instrument-label">Instrument:</label>
-          <select id="hub-model-select" class="instrument-select" title="Wybierz model instrumentu">
-            <option value="ct-s500">🎹 CT-S500</option>
-          </select>
-        </div>
-      </div>
-
+    <section class="controls-bar" aria-label="Wyszukiwanie modułów">
       <div class="search-box">
         <span class="search-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -442,6 +465,7 @@
 
       const THEME_STORAGE_KEY = 'cts500_hub_theme_preference';
       const MODEL_STORAGE_KEY = 'cts500_hub_instrument_model';
+      const DEFAULT_INSTRUMENT_ID = 'ct-s500';
 
       function getAppVersion() {
         const meta = document.querySelector('meta[name="app-version"]');
@@ -451,33 +475,67 @@
 
       const APP_VERSION = getAppVersion();
 
+      // Rejestr instrumentów i powiązanych modułów — dodanie kolejnego modelu wymaga jedynie wpisu tutaj
       const INSTRUMENTS = {
         'ct-s500': {
+          id: 'ct-s500',
+          shortLabel: '🎹 CT-S500',
           label: 'Casio CT-S500',
+          engine: 'AiX',
           modules: [
-            {
-              id: 'tony-rytmy',
-              title: 'Tony i rytmy',
-              description: 'Wyszukiwarka 802 tonów i 293 rytmów, ulubione i setlista.',
-              href: './ct_s500_tony_rytmy.html'
-            },
             {
               id: 'akordy',
               title: 'Akordy',
-              description: 'Skład akordów, notacja H/B, przewroty, odsłuch i tryby CT-S500.',
-              href: './ct_s500_akordy.html'
+              badge: 'Wyszukiwarka',
+              description: 'Skład akordów, notacja H/B, przewroty, odsłuch.',
+              keywords: ['akordy', 'chords', 'notacja', 'przewroty'],
+              href: './akordy.html'
+            },
+            {
+              id: 'metronom',
+              title: 'Metronom',
+              badge: '20–255 BPM',
+              description: 'Tempo, metrum/akcent (Off lub 1–16), Tap Tempo, głośność funkcji i podgląd pulsu.',
+              keywords: ['metronom', 'metronome', 'tempo', 'bpm', 'tap tempo', 'akcent', 'beat'],
+              href: './metronome.html'
+            },
+            {
+              id: 'tony-rytmy',
+              title: 'Tony i rytmy',
+              badge: 'CT-S500',
+              description: 'Wyszukiwarka 802 tonów i 293 rytmów, ulubione i setlista.',
+              keywords: ['tony', 'rytmy', 'brzmienia', 'akompaniament', 'setlista', 'ulubione'],
+              href: './ct_s500_tony_rytmy.html'
+            },
+             {
+              id: 'tryby-akordowe',
+              title: 'Tryby akordowe',
+              badge: '6 trybów',
+              description: 'Rodzaje, odsłuch i tryby CT-S500.',
+              keywords: ['akordy', 'chords','tryby akordowe', 'split'],
+              href: './ct_s500_tryby_akordow.html'
+            },
+            {
+              id: 'ct-s500-metronom',
+              title: 'Metronom CT-S500',
+              badge: 'CT-S500',
+              description: 'Tempo, metrum/akcent (Off lub 1–16), Tap Tempo, głośność funkcji i podgląd pulsu.',
+              keywords: ['metronom', 'metronome', 'tempo', 'bpm', 'tap tempo', 'akcent', 'beat'],
+              href: './ct_s500_metronome.html'
             },
             {
               id: 'active-dsp',
               title: 'Active DSP',
+              badge: 'CT-S500',
               description: 'Lista efektów DSP i wyjaśnienia działania.',
+              keywords: ['dsp', 'efekty', 'active dsp', 'reverb', 'chorus', 'delay', 'modulacja'],
               href: './ct_s500_active_dsp.html'
             }
           ]
         }
       };
 
-      let selectedInstrument = 'ct-s500';
+      let selectedInstrument = DEFAULT_INSTRUMENT_ID;
       let searchQuery = '';
 
       const themeToggleBtn = document.getElementById('themeToggleBtn');
@@ -540,35 +598,55 @@
         });
       }
 
+      function renderInstrumentOptions() {
+        if (!modelSelect) return;
+        const models = Object.values(INSTRUMENTS);
+        modelSelect.innerHTML = models
+          .map((inst) => `<option value="${escapeHtml(inst.id)}">${escapeHtml(inst.shortLabel || inst.label)}</option>`)
+          .join('');
+      }
+
       function readSavedModel() {
         try {
           const saved = localStorage.getItem(MODEL_STORAGE_KEY);
           if (saved && INSTRUMENTS[saved]) return saved;
         } catch (err) {}
-        return 'ct-s500';
+        return DEFAULT_INSTRUMENT_ID;
       }
 
       function applyInstrumentModel(modelId) {
-        selectedInstrument = INSTRUMENTS[modelId] ? modelId : 'ct-s500';
+        selectedInstrument = INSTRUMENTS[modelId] ? modelId : DEFAULT_INSTRUMENT_ID;
         const currentInst = INSTRUMENTS[selectedInstrument];
         document.documentElement.setAttribute('data-instrument-model', selectedInstrument);
+        document.title = `Centrum modułów — ${currentInst.label}`;
         if (modelSelect) modelSelect.value = selectedInstrument;
-        if (activeInstrumentFooter) activeInstrumentFooter.textContent = currentInst.label;
+        if (activeInstrumentFooter) {
+          activeInstrumentFooter.textContent = currentInst.engine
+            ? `${currentInst.label} (${currentInst.engine})`
+            : currentInst.label;
+        }
         renderModules();
       }
 
+      function setInstrumentModel(modelId, persist = true) {
+        const nextId = INSTRUMENTS[modelId] ? modelId : DEFAULT_INSTRUMENT_ID;
+        if (persist) {
+          try {
+            localStorage.setItem(MODEL_STORAGE_KEY, nextId);
+          } catch (err) {}
+        }
+        applyInstrumentModel(nextId);
+        window.dispatchEvent(new CustomEvent('cts500:modelchange', { detail: { model: nextId } }));
+      }
+
       function initInstrument() {
+        renderInstrumentOptions();
         applyInstrumentModel(readSavedModel());
       }
 
       if (modelSelect) {
         modelSelect.addEventListener('change', function () {
-          const val = modelSelect.value;
-          try {
-            localStorage.setItem(MODEL_STORAGE_KEY, val);
-          } catch (err) {}
-          applyInstrumentModel(val);
-          window.dispatchEvent(new CustomEvent('cts500:modelchange', { detail: { model: selectedInstrument } }));
+          setInstrumentModel(modelSelect.value, true);
         });
       }
 
@@ -587,12 +665,18 @@
       });
 
       function renderModules() {
-        const currentInst = INSTRUMENTS[selectedInstrument] || INSTRUMENTS['ct-s500'];
+        const currentInst = INSTRUMENTS[selectedInstrument] || INSTRUMENTS[DEFAULT_INSTRUMENT_ID];
         const q = searchQuery.trim().toLowerCase();
 
         const filtered = (currentInst.modules || []).filter((mod) => {
           if (!q) return true;
-          const haystack = [mod.title, mod.description, currentInst.label].join(' ').toLowerCase();
+          const haystack = [
+            mod.title,
+            mod.badge || '',
+            mod.description,
+            ...(mod.keywords || []),
+            currentInst.label
+          ].join(' ').toLowerCase();
           return haystack.includes(q);
         });
 
@@ -605,9 +689,12 @@
         emptyModulesState.hidden = true;
         modulesGrid.innerHTML = filtered
           .map((mod) => `
-            <a href="${escapeHtml(mod.href)}" class="module-tile">
+            <a href="${escapeHtml(mod.href)}" class="module-tile" data-module-id="${escapeHtml(mod.id)}">
               <div>
-                <h2 class="tile-title">${escapeHtml(mod.title)}</h2>
+                <div class="tile-header">
+                  <h2 class="tile-title">${escapeHtml(mod.title)}</h2>
+                  ${mod.badge ? `<span class="tile-badge">${escapeHtml(mod.badge)}</span>` : ''}
+                </div>
                 <p class="tile-desc">${escapeHtml(mod.description)}</p>
               </div>
               <span class="tile-cta">
@@ -650,8 +737,8 @@
         const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
           <rect width="512" height="512" rx="110" fill="#0f172a"/>
           <rect x="36" y="36" width="440" height="440" rx="86" fill="none" stroke="#6366f1" stroke-width="18"/>
-          <text x="256" y="220" font-family="sans-serif" font-weight="800" font-size="68" fill="#ffffff" text-anchor="middle">CT-S500</text>
-          <text x="256" y="315" font-family="sans-serif" font-weight="700" font-size="44" fill="#c7d2fe" text-anchor="middle">CENTRUM</text>
+          <text x="256" y="220" font-family="sans-serif" font-weight="800" font-size="68" fill="#ffffff" text-anchor="middle">Casio</text>
+          <text x="256" y="315" font-family="sans-serif" font-weight="700" font-size="44" fill="#c7d2fe" text-anchor="middle">Guide</text>
         </svg>`;
         const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
 
@@ -672,8 +759,8 @@
         }
 
         const manifest = {
-          name: 'Casio CT-S500 — Centrum modułów',
-          short_name: 'CT-S500 Hub',
+          name: 'Casio keyboard usage',
+          short_name: 'Casio Guide',
           start_url: './index.html',
           scope: './',
           display: 'standalone',
@@ -695,7 +782,6 @@
       initCentralPWA();
       initTheme();
       initInstrument();
-      renderModules();
     })();
   </script>
 </body>

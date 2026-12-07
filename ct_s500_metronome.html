@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casio CT-S500 — Metronom</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--met-bg, #0f131a);
+      color: var(--met-text, #eef2f7);
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+  <div id="metronome-app" data-index-url="index.html"></div>
+  <script src="ct_s500_metronome.js"></script>
+</body>
+</html>

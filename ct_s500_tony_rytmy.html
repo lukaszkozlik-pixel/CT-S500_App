@@ -813,10 +813,6 @@
       </div>
 
       <div class="header-actions">
-        <label for="instrument-model-select" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Model instrumentu</label>
-        <select id="instrument-model-select" class="btn btn-sm" title="Wybierz model instrumentu" style="font-weight:700;">
-          <option value="ct-s500">🎹 CT-S500</option>
-        </select>
         <button id="theme-toggle-btn" class="btn btn-sm" type="button" aria-pressed="false" title="Przełącz motyw jasny / ciemny">
           <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
           <span id="theme-toggle-label">Ciemny</span>
@@ -1074,7 +1070,7 @@
   <!-- ========================================================================
        COMPLETE OFFICIAL CASIOTONE CT-S500 DATABASE & APPLICATION LOGIC
        ======================================================================== -->
-  <script src="./cts500_data.js"></script>
+  <script src="./ct_s500_tony_rytmy.js"></script>
   <script>
     const { TONE_CATS, RAW_TONES_DATA, RHYTHM_CATS, RAW_RHYTHMS_DATA } = window.CTS500_DATA || {
       TONE_CATS: [],
@@ -1217,52 +1213,6 @@
       return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
         ? "dark"
         : "light";
-    }
-
-    const MODEL_STORAGE_KEY = "cts500_hub_instrument_model";
-    const INSTRUMENT_MODELS = {
-      "ct-s500": { label: "CT-S500", badge: "AiX" }
-    };
-
-    function readInstrumentModel() {
-      try {
-        const saved = localStorage.getItem(MODEL_STORAGE_KEY);
-        if (saved && INSTRUMENT_MODELS[saved]) return saved;
-      } catch (e) {}
-      return "ct-s500";
-    }
-
-    function applyInstrumentModel(modelId) {
-      const safeId = INSTRUMENT_MODELS[modelId] ? modelId : "ct-s500";
-      const meta = INSTRUMENT_MODELS[safeId];
-      const select = document.getElementById("instrument-model-select");
-      const titleEl = document.getElementById("header-model-name");
-      const badgeEl = document.querySelector(".brand-badge-model");
-      if (select) select.value = safeId;
-      if (titleEl) titleEl.textContent = meta.label;
-      if (badgeEl) badgeEl.textContent = meta.badge;
-      document.documentElement.setAttribute("data-instrument-model", safeId);
-      window.dispatchEvent(new CustomEvent("cts500:modelchange", { detail: { model: safeId } }));
-    }
-
-    function initInstrumentModel() {
-      const modelId = readInstrumentModel();
-      applyInstrumentModel(modelId);
-      const select = document.getElementById("instrument-model-select");
-      if (select) {
-        select.addEventListener("change", (e) => {
-          const nextModel = e.target.value;
-          try {
-            localStorage.setItem(MODEL_STORAGE_KEY, nextModel);
-          } catch (err) {}
-          applyInstrumentModel(nextModel);
-        });
-      }
-      window.addEventListener("storage", (event) => {
-        if (event.key === MODEL_STORAGE_KEY) {
-          applyInstrumentModel(readInstrumentModel());
-        }
-      });
     }
 
     window.addEventListener("storage", function (event) {
@@ -1857,7 +1807,6 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       initTheme();
-      initInstrumentModel();
       loadState();
       updateOnlineStatus();
       window.addEventListener("online", updateOnlineStatus);

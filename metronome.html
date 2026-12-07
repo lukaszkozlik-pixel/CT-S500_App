@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metronom — Casio CT-S500</title>
+  <style>
+    :root,
+    :root[data-theme="dark"] {
+      --bg: #0f131a;
+      --panel: #171d28;
+      --panel-2: #1f2736;
+      --text: #eef2f7;
+      --muted: #9aa7bd;
+      --accent: #4da3ff;
+      --accent-soft: rgba(77, 163, 255, 0.16);
+      --border: #2a3548;
+      --accent-beat: #f59e0b;
+      --ok: #38c172;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --panel-2: #eef2f7;
+      --text: #141b26;
+      --muted: #526075;
+      --accent: #1967d2;
+      --accent-soft: rgba(25, 103, 210, 0.12);
+      --border: #d5dde8;
+      --accent-beat: #c26d00;
+      --ok: #1b8a4b;
+      --shadow: 0 8px 24px rgba(20, 27, 38, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      padding: 10px 18px;
+      font-size: 0.95rem;
+    }
+    .btn.primary.running {
+      background: #dc2626;
+      border-color: #dc2626;
+    }
+    .btn.primary:hover {
+      opacity: 0.92;
+      color: #ffffff;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .bpm-box {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .note-symbol {
+      font-size: 1.5rem;
+      color: var(--accent-beat);
+      font-weight: 700;
+    }
+    .bpm-value {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .bpm-unit {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .bpm-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 8px;
+    }
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .slider-row {
+      margin-bottom: 18px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .grid-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .field input,
+    .field select {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+    }
+    .beats-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .beats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .beat-cell {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.06s ease, background-color 0.06s ease;
+    }
+    .beat-cell.accent {
+      border-color: var(--accent-beat);
+      color: var(--accent-beat);
+    }
+    .beat-cell.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      transform: scale(1.08);
+    }
+    .beat-cell.accent.active {
+      background: var(--accent-beat);
+      color: #ffffff;
+      border-color: var(--accent-beat);
+    }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .note-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .note-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+    }
+    .note-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .status-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <div class="title-row">
+          <h1>Metronom</h1>
+          <span class="badge">20–255 BPM</span>
+        </div>
+        <p class="subtitle">Metronom z wyborem wartości nuty, akcentem na 1. uderzenie i Tap Tempo.</p>
+      </div>
+      <div class="actions">
+        <a href="./index.html" class="btn">← Moduły</a>
+        <button type="button" id="themeBtn" class="btn">☀️ Jasny motyw</button>
+      </div>
+    </header>
+
+    <main class="panel">
+      <div class="top-bar">
+        <div class="bpm-box">
+          <span id="noteSymbol" class="note-symbol" aria-hidden="true">♩</span>
+          <span id="bpmDisplay" class="bpm-value">100</span>
+          <span class="bpm-unit">BPM</span>
+          <div class="bpm-stepper">
+            <button type="button" id="decBpm" class="step-btn" title="Zmniejsz tempo o 1 BPM">−</button>
+            <button type="button" id="incBpm" class="step-btn" title="Zwiększ tempo o 1 BPM">+</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" id="playBtn" class="btn primary">▶ Start</button>
+          <button type="button" id="tapBtn" class="btn">👆 Tap Tempo</button>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <input type="range" id="bpmSlider" min="20" max="255" value="100" aria-label="Tempo w BPM" />
+      </div>
+
+      <div class="grid-controls">
+        <label class="field">
+          <span>Wpisz BPM (20–255)</span>
+          <input type="number" id="bpmInput" min="20" max="255" value="100" />
+        </label>
+
+        <label class="field">
+          <span>Rodzaj nuty (wartość kliku)</span>
+          <select id="noteValueSelect">
+            <option value="0.5">𝅗𝅥 Półnuta (1/2)</option>
+            <option value="1" selected>♩ Ćwierćnuta (1/4)</option>
+            <option value="2">♪ Ósemka (1/8)</option>
+            <option value="4">𝅘𝅥𝅯 Szesnastka (1/16)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Metrum / akcent (Off lub 1–16)</span>
+          <select id="beatsSelect"></select>
+        </label>
+
+        <label class="field">
+          <span>Głośność dźwięku (<span id="volLabel">70%</span>)</span>
+          <input type="range" id="volSlider" min="0" max="100" value="70" />
+        </label>
+      </div>
+
+      <div class="beats-label">
+        <span id="beatsInfo">Metrum: 4 uderzenia (akcent na 1. mierze)</span>
+        <span id="intervalInfo">Interwał: 600 ms (ćwierćnuta)</span>
+        <span id="beatCounter">Uderzenie: —</span>
+      </div>
+      <div id="beatsStrip" class="beats-strip" aria-live="polite"></div>
+      <p class="status-hint">Wskazówka: ta sama wartość BPM przy ósemce (1/8) daje dwa razy częstszy puls niż przy ćwierćnucie (1/4), a przy półnucie (1/2) — dwa razy rzadszy.</p>
+    </main>
+
+    <section class="notes-grid" aria-label="Wskazówki">
+      <article class="note-card">
+        <h3>Wartość nuty a tempo</h3>
+        <p>Wybór półnuty, ćwierćnuty, ósemki albo szesnastki określa, jakiej wartości rytmicznej odpowiada jedno uderzenie metronomu.</p>
+      </article>
+      <article class="note-card">
+        <h3>Akcent i opcja Off</h3>
+        <p>Przy wybranym metrum 1–16 pierwsze uderzenie w takcie ma wyższy ton akcentu. Przy opcji <strong>Off</strong> wszystkie uderzenia brzmią jednakowo.</p>
+      </article>
+        <article class="note-card">
+            <h3>Tap Tempo</h3>
+            <p>Przycisk Tap Tempo pozwala ustawić tempo w BPM poprzez stuknięcia w przycisk. Wystarczy 2–5 stuknięć w rytmie docelowego tempa.</p>
+        </article>
+        <article class="note-card">
+            <h3>Głośność dźwięku</h3>
+            <p>Suwądło głośności pozwala ustawić poziom dźwięku metronomu. Wartość 0% wycisza klik, a 100% daje maksymalną głośność.</p>    
+        </article>
+        <article class="note-card">
+            <h3>Wskazówka o interwale</h3>
+            <p>Informacja o interwale w milisekundach pokazuje, jak długo trwa jedno uderzenie metronomu w zależności od wybranego tempa i wartości nuty.</p>
+        </article>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const THEME_KEYS = ["cts500_dsp_theme", "cts500_theme"];
+      const NOTE_META = {
+        0.5: { symbol: "𝅗𝅥", label: "półnuta (1/2)" },
+        1:   { symbol: "♩",  label: "ćwierćnuta (1/4)" },
+        2:   { symbol: "♪",  label: "ósemka (1/8)" },
+        4:   { symbol: "𝅘𝅥𝅯",  label: "szesnastka (1/16)" }
+      };
+
+      const playBtn = document.getElementById("playBtn");
+      const tapBtn = document.getElementById("tapBtn");
+      const themeBtn = document.getElementById("themeBtn");
+      const noteSymbol = document.getElementById("noteSymbol");
+      const bpmDisplay = document.getElementById("bpmDisplay");
+      const bpmSlider = document.getElementById("bpmSlider");
+      const bpmInput = document.getElementById("bpmInput");
+      const decBpm = document.getElementById("decBpm");
+      const incBpm = document.getElementById("incBpm");
+      const noteValueSelect = document.getElementById("noteValueSelect");
+      const beatsSelect = document.getElementById("beatsSelect");
+      const volSlider = document.getElementById("volSlider");
+      const volLabel = document.getElementById("volLabel");
+      const beatsStrip = document.getElementById("beatsStrip");
+      const beatsInfo = document.getElementById("beatsInfo");
+      const intervalInfo = document.getElementById("intervalInfo");
+      const beatCounter = document.getElementById("beatCounter");
+
+      let state = {
+        theme: getSavedTheme(),
+        bpm: 100,
+        noteFactor: 1, // 0.5 = półnuta, 1 = ćwierćnuta, 2 = ósemka, 4 = szesnastka
+        beats: 4,      // 0 = Off, 1..16
+        volume: 0.7,
+        isPlaying: false,
+        currentBeat: 0
+      };
+
+      let audioCtx = null;
+      let timerId = null;
+      let tapTimes = [];
+
+      function clampBpm(val) {
+        const n = Number(val);
+        if (Number.isNaN(n)) return 100;
+        return Math.min(255, Math.max(20, Math.round(n)));
+      }
+
+      function clampBeats(val) {
+        const n = Number(val);
+        if (Number.isNaN(n)) return 4;
+        return Math.min(16, Math.max(0, Math.round(n)));
+      }
+
+      function normalizeNoteFactor(val) {
+        const n = Number(val);
+        return Object.prototype.hasOwnProperty.call(NOTE_META, n) ? n : 1;
+      }
+
+      function getIntervalMs() {
+        const effectiveClicksPerMinute = state.bpm * state.noteFactor;
+        const ms = 60000 / effectiveClicksPerMinute;
+        return Math.max(35, Math.min(15000, Math.round(ms)));
+      }
+
+      function updateNoteReadout() {
+        const meta = NOTE_META[state.noteFactor] || NOTE_META[1];
+        noteSymbol.textContent = meta.symbol;
+        intervalInfo.textContent = `Interwał: ${getIntervalMs()} ms (${meta.label})`;
+      }
+
+      function getSavedTheme() {
+        const attr = document.documentElement.getAttribute("data-theme");
+        if (attr === "light" || attr === "dark") return attr;
+        for (const k of THEME_KEYS) {
+          try {
+            const v = localStorage.getItem(k);
+            if (v === "light" || v === "dark") return v;
+          } catch (_) {}
+        }
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        themeBtn.textContent = state.theme === "dark" ? "☀️ Jasny motyw" : "🌙 Ciemny motyw";
+        for (const k of THEME_KEYS) {
+          try {
+            localStorage.setItem(k, state.theme);
+          } catch (_) {}
+        }
+      }
+
+      function initBeatsSelect() {
+        const opts = ['<option value="0">Off (brak akcentu)</option>'];
+        for (let i = 1; i <= 16; i++) {
+          opts.push(`<option value="${i}">${i} ${i === 1 ? "uderzenie" : "uderzeń"}</option>`);
+        }
+        beatsSelect.innerHTML = opts.join("");
+        beatsSelect.value = String(state.beats);
+      }
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playClick(isAccent) {
+        if (!audioCtx || state.volume <= 0) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(isAccent ? 1180 : 780, now);
+
+        const peak = Math.max(0.0001, (isAccent ? 0.55 : 0.35) * state.volume);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peak, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.06);
+      }
+
+      function renderBeatsStrip() {
+        const count = state.beats === 0 ? 4 : state.beats;
+        beatsStrip.innerHTML = "";
+        for (let i = 1; i <= count; i++) {
+          const cell = document.createElement("div");
+          const isAccent = state.beats > 0 && i === 1;
+          const isActive = state.isPlaying && state.currentBeat === i;
+          cell.className = `beat-cell${isAccent ? " accent" : ""}${isActive ? " active" : ""}`;
+          cell.dataset.beat = String(i);
+          cell.textContent = state.beats === 0 ? "•" : String(i);
+          beatsStrip.appendChild(cell);
+        }
+
+        if (state.beats === 0) {
+          beatsInfo.textContent = "Metrum: Off (równy klik bez akcentu)";
+        } else {
+          beatsInfo.textContent = `Metrum: ${state.beats} (akcent na 1. uderzeniu)`;
+        }
+        beatCounter.textContent = state.isPlaying && state.currentBeat > 0
+          ? `Uderzenie: ${state.beats === 0 ? "•" : state.currentBeat}`
+          : "Uderzenie: —";
+      }
+
+      function highlightBeat() {
+        document.querySelectorAll(".beat-cell").forEach((el) => {
+          const b = Number(el.dataset.beat);
+          el.classList.toggle("active", state.isPlaying && b === state.currentBeat);
+        });
+        beatCounter.textContent = state.isPlaying && state.currentBeat > 0
+          ? `Uderzenie: ${state.beats === 0 ? "•" : state.currentBeat}`
+          : "Uderzenie: —";
+      }
+
+      function stepBeat() {
+        const total = state.beats === 0 ? 1 : state.beats;
+        state.currentBeat = (state.currentBeat % total) + 1;
+        const isAccent = state.beats > 0 && state.currentBeat === 1;
+        playClick(isAccent);
+        highlightBeat();
+      }
+
+      function stopMetronome() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        state.isPlaying = false;
+        state.currentBeat = 0;
+        playBtn.textContent = "▶ Start";
+        playBtn.classList.remove("running");
+        highlightBeat();
+      }
+
+      function startMetronome() {
+        stopMetronome();
+        ensureAudio();
+        state.isPlaying = true;
+        playBtn.textContent = "⏹ Stop";
+        playBtn.classList.add("running");
+
+        stepBeat();
+        timerId = setInterval(stepBeat, getIntervalMs());
+      }
+
+      function setBpm(newBpm) {
+        state.bpm = clampBpm(newBpm);
+        bpmDisplay.textContent = String(state.bpm);
+        bpmSlider.value = String(state.bpm);
+        bpmInput.value = String(state.bpm);
+        updateNoteReadout();
+        if (state.isPlaying) {
+          startMetronome();
+        }
+      }
+
+      function handleTap() {
+        const now = performance.now();
+        tapTimes = tapTimes.filter((t) => now - t < 2500);
+        tapTimes.push(now);
+        if (tapTimes.length >= 2) {
+          let sum = 0;
+          for (let i = 1; i < tapTimes.length; i++) {
+            sum += tapTimes[i] - tapTimes[i - 1];
+          }
+          const avgMs = sum / (tapTimes.length - 1);
+          if (avgMs > 0) {
+            const quarterBpm = (60000 / avgMs) / state.noteFactor;
+            setBpm(quarterBpm);
+          }
+        }
+      }
+
+      playBtn.addEventListener("click", () => {
+        if (state.isPlaying) stopMetronome();
+        else startMetronome();
+      });
+
+      tapBtn.addEventListener("click", () => {
+        ensureAudio();
+        handleTap();
+      });
+
+      bpmSlider.addEventListener("input", (e) => setBpm(e.target.value));
+      bpmInput.addEventListener("change", (e) => setBpm(e.target.value));
+      decBpm.addEventListener("click", () => setBpm(state.bpm - 1));
+      incBpm.addEventListener("click", () => setBpm(state.bpm + 1));
+
+      noteValueSelect.addEventListener("change", (e) => {
+        state.noteFactor = normalizeNoteFactor(e.target.value);
+        updateNoteReadout();
+        if (state.isPlaying) {
+          startMetronome();
+        }
+      });
+
+      beatsSelect.addEventListener("change", (e) => {
+        state.beats = clampBeats(e.target.value);
+        state.currentBeat = 0;
+        renderBeatsStrip();
+        if (state.isPlaying) startMetronome();
+      });
+
+      volSlider.addEventListener("input", (e) => {
+        const pct = Math.min(100, Math.max(0, Number(e.target.value) || 0));
+        state.volume = pct / 100;
+        volLabel.textContent = `${pct}%`;
+      });
+
+      themeBtn.addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        applyTheme();
+      });
+
+      applyTheme();
+      initBeatsSelect();
+      updateNoteReadout();
+      renderBeatsStrip();
+    })();
+  </script>
+</body>
+</html>

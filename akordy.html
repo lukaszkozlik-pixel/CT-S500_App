@@ -15,7 +15,7 @@
     } catch (e) {}
   })();
 </script>
-  <title>Wyszukiwarka Akordów &amp; Tryby Akordowe Casio CT-S500</title>
+  <title>Wyszukiwarka Akordów — Uniwersalny Moduł Muzyczny</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -98,12 +98,6 @@
       background-color: var(--bg-well);
     }
 
-    .tab-active {
-      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 20px -4px rgba(99, 102, 241, 0.55);
-    }
-
     .touch-scroll-x {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
@@ -125,8 +119,8 @@
 <body class="min-h-screen antialiased selection:bg-indigo-500/30">
 
   <header class="studio-header border-b backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 sm:gap-3">
-      <div class="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+      <div class="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
         <div class="hidden sm:flex w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
           <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 18V5l12-2v13"></path>
@@ -143,45 +137,20 @@
               <span>Moduły</span>
             </a>
             <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-              Akordy &amp; Tryby CT-S500
+              Wyszukiwarka Akordów
             </h1>
             <span class="hidden sm:inline-block text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">
-              Casio CT-S500 Guide
+              Uniwersalny • Wszystkie instrumenty
             </span>
           </div>
           <p class="hidden sm:block text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-            Interaktywny generator akordów, notacja H/B, przewroty, odsłuch audio oraz pełny przewodnik po 6 trybach akordowych
+            Interaktywny generator akordów, notacja H/B, budowa interwałowa, przewroty, odsłuch audio oraz wizualizacja na klawiaturze
           </p>
         </div>
       </div>
 
-      <div class="flex items-center justify-between sm:justify-end gap-2 w-full md:w-auto">
-        <nav class="flex items-center gap-1 well-surface p-1 rounded-xl border border-slate-300/80 dark:border-slate-800 flex-1 sm:flex-initial" aria-label="Nawigacja główna">
-          <button id="tab-finder" type="button" onclick="switchMainTab('finder')"
-            class="tab-active flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.35-4.35"></path>
-            </svg>
-            <span>Wyszukiwarka</span>
-          </button>
-          <button id="tab-modes" type="button" onclick="switchMainTab('modes')"
-            class="flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/60 transition-all flex items-center gap-1.5 cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-              <path d="M6 12v8"></path>
-              <path d="M10 12v8"></path>
-              <path d="M14 12v8"></path>
-              <path d="M18 12v8"></path>
-            </svg>
-            <span>Tryby</span>
-          </button>
-          <label for="instrument-model-select" class="sr-only">Model instrumentu</label>
-        <select id="instrument-model-select" onchange="handleInstrumentModelChange(this.value)" title="Wybierz model instrumentu"
-          class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 hover:border-indigo-500 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 shrink-0 transition cursor-pointer">
-          <option value="ct-s500">🎹 CT-S500</option>
-        </select>
-        </nav>
+      <div class="flex items-center gap-2 shrink-0">
+       
 
         <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-pressed="true"
           class="px-2.5 sm:px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 hover:border-indigo-500 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 shrink-0 transition cursor-pointer">
@@ -192,13 +161,13 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-8">
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 sm:space-y-6">
     <section class="glass-card rounded-2xl p-3.5 sm:p-5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
         <div class="space-y-1">
           <div class="flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">
             <span class="inline-block w-2 h-2 rounded-full bg-indigo-500 dark:bg-indigo-400 shrink-0"></span>
-            <span>Notacja: H = B naturalne, B = B♭</span>
+            <span>Notacja uniwersalna: H = B naturalne, B = B♭</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             W polskim zapisie <strong class="text-slate-950 dark:text-white font-semibold">H</strong> to <span class="font-mono text-indigo-700 dark:text-indigo-300">B</span> (ang.), a <strong class="text-slate-950 dark:text-white font-semibold">B</strong> to <span class="font-mono text-amber-700 dark:text-amber-300">B♭ (Bb)</span>.
@@ -220,277 +189,175 @@
       </div>
     </section>
 
-    <div id="view-finder" class="space-y-5 sm:space-y-6">
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
-        <div class="lg:col-span-5 glass-card rounded-2xl p-4 sm:p-6 flex flex-col justify-between space-y-4 sm:space-y-5">
-          <div class="space-y-2.5 sm:space-y-3">
-            <label for="chord-symbol-input" class="block text-sm font-semibold text-slate-900 dark:text-white">
-              Wpisz symbol akordu bezpośrednio
-            </label>
-            <div class="relative flex items-center">
-              <input id="chord-symbol-input" type="text" autocomplete="off" spellcheck="false"
-                placeholder="np. H7, B7, Cm, Am7, Fmaj7, Dsus4, C/G..."
-                class="w-full rounded-xl well-surface border border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 px-3.5 sm:px-4 py-3 pr-20 text-sm sm:text-base font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none transition" />
-              <button id="apply-symbol-btn" type="button" onclick="handleSymbolSubmit()"
-                class="absolute right-1.5 px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer">
-                Szukaj
-              </button>
-            </div>
-
-            <div id="parser-feedback" class="min-h-[20px] text-xs flex items-center justify-between gap-2 text-slate-600 dark:text-slate-400">
-              <span id="parser-status-text">Wpisz dowolny akord lub wybierz dźwięk i rodzaj akordu obok.</span>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <div class="text-xs font-medium text-slate-600 dark:text-slate-400">Szybkie przykłady:</div>
-            <div id="preset-chips" class="flex flex-wrap gap-1.5"></div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 glass-card rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Wybierz prymę i rodzaj akordu</h2>
-            <span id="active-chord-badge" class="font-mono text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-              Aktywny: H7
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <div class="text-xs font-medium text-slate-600 dark:text-slate-400">Dźwięk podstawowy:</div>
-            <div id="root-buttons" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-1.5 sm:gap-2"></div>
-          </div>
-
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-xs font-medium text-slate-600 dark:text-slate-400">Rodzaj / budowa akordu:</span>
-              <span class="text-[11px] text-slate-500">Trójdźwięki, 6, 7, maj7, 9, sus, dim, aug</span>
-            </div>
-            <div id="quality-buttons" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
-          </div>
-
-          <div class="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-              <span class="font-medium text-slate-600 dark:text-slate-400">Bas ułamkowy:</span>
-              <select id="bass-override-select" onchange="handleBassOverrideChange()"
-                class="rounded-lg well-surface border border-slate-300 dark:border-slate-700 px-2.5 py-2 text-xs font-mono text-slate-900 dark:text-white focus:border-indigo-500 outline-none cursor-pointer"></select>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="play-chord-btn" type="button" onclick="playCurrentChord(false)"
-                class="flex-1 sm:flex-initial justify-center px-3.5 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-emerald-600/20 transition cursor-pointer">
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M8 5v14l11-7z"></path>
-                </svg>
-                <span>Zagraj akord</span>
-              </button>
-              <button id="play-arp-btn" type="button" onclick="playCurrentChord(true)"
-                class="flex-1 sm:flex-initial justify-center px-3.5 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-indigo-600/20 transition cursor-pointer">
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 18V6l14 6-14 6z"></path>
-                  <path d="M18 6v12"></path>
-                </svg>
-                <span>Arpeggio</span>
-              </button>
-              <button type="button" onclick="stopAllAudio()" title="Zatrzymaj dźwięk" aria-label="Zatrzymaj dźwięk"
-                class="p-2.5 sm:p-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-300 transition cursor-pointer">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                  <rect x="6" y="6" width="12" height="12" rx="1"></rect>
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
-        <div class="lg:col-span-7 glass-card rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-slate-200 dark:border-slate-800/80 pb-4">
-            <div>
-              <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Analiza akordu</div>
-              <h3 id="detail-chord-title" class="text-xl sm:text-3xl font-extrabold text-slate-950 dark:text-white mt-0.5">
-                H7 (B7)
-              </h3>
-              <p id="detail-chord-subtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
-            </div>
-            <button id="copy-chord-btn" type="button" onclick="copyChordSummary()"
-              class="self-start px-3 py-2 sm:py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span id="copy-btn-label">Kopiuj skład</span>
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+      <div class="lg:col-span-5 glass-card rounded-2xl p-4 sm:p-6 flex flex-col justify-between space-y-4 sm:space-y-5">
+        <div class="space-y-2.5 sm:space-y-3">
+          <label for="chord-symbol-input" class="block text-sm font-semibold text-slate-900 dark:text-white">
+            Wpisz symbol akordu bezpośrednio
+          </label>
+          <div class="relative flex items-center">
+            <input id="chord-symbol-input" type="text" autocomplete="off" spellcheck="false"
+              placeholder="np. H7, B7, Cm, Am7, Fmaj7, Dsus4, C/G..."
+              class="w-full rounded-xl well-surface border border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 px-3.5 sm:px-4 py-3 pr-20 text-sm sm:text-base font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none transition" />
+            <button id="apply-symbol-btn" type="button" onclick="handleSymbolSubmit()"
+              class="absolute right-1.5 px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer">
+              Szukaj
             </button>
           </div>
 
-          <div class="space-y-2.5">
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-              Nuty składowe i interwały (od prymy)
-            </div>
-            <div id="chord-tones-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5"></div>
-          </div>
-
-          <div id="enharmonic-box" class="glass-card-subtle rounded-xl p-3.5 text-xs text-slate-700 dark:text-slate-300 space-y-1"></div>
-        </div>
-
-        <div class="lg:col-span-5 glass-card rounded-2xl p-4 sm:p-6 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Przewroty akordu</h3>
-              <span class="text-[11px] text-indigo-600 dark:text-indigo-300 font-mono">Dotknij, aby zagrać</span>
-            </div>
-            <p class="text-xs text-slate-600 dark:text-slate-400">
-              Wybierz przewrót, aby zmienić najniższy dźwięk (bas) i zobaczyć układ na klawiaturze.
-            </p>
-            <div id="inversions-list" class="space-y-2"></div>
-          </div>
-
-          <div class="pt-3 border-t border-slate-200 dark:border-slate-800/80 text-[11px] text-slate-600 dark:text-slate-400">
-            Wskazówka: Dotknięcie dowolnego klawisza na grafice poniżej także odgrywa dźwięk.
+          <div id="parser-feedback" class="min-h-[20px] text-xs flex items-center justify-between gap-2 text-slate-600 dark:text-slate-400">
+            <span id="parser-status-text">Wpisz dowolny akord lub wybierz dźwięk i rodzaj akordu obok.</span>
           </div>
         </div>
-      </section>
 
-      <section class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="space-y-2">
+          <div class="text-xs font-medium text-slate-600 dark:text-slate-400">Szybkie przykłady:</div>
+          <div id="preset-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 glass-card rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Wybierz prymę i rodzaj akordu</h2>
+          <span id="active-chord-badge" class="font-mono text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+            Aktywny: H7
+          </span>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-medium text-slate-600 dark:text-slate-400">Dźwięk podstawowy:</div>
+          <div id="root-buttons" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-1.5 sm:gap-2"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-medium text-slate-600 dark:text-slate-400">Rodzaj / budowa akordu:</span>
+            <span class="text-[11px] text-slate-500">Trójdźwięki, 6, 7, maj7, 9, sus, dim, aug</span>
+          </div>
+          <div id="quality-buttons" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+            <span class="font-medium text-slate-600 dark:text-slate-400">Bas ułamkowy:</span>
+            <select id="bass-override-select" onchange="handleBassOverrideChange()"
+              class="rounded-lg well-surface border border-slate-300 dark:border-slate-700 px-2.5 py-2 text-xs font-mono text-slate-900 dark:text-white focus:border-indigo-500 outline-none cursor-pointer"></select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="play-chord-btn" type="button" onclick="playCurrentChord(false)"
+              class="flex-1 sm:flex-initial justify-center px-3.5 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-emerald-600/20 transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+              <span>Zagraj akord</span>
+            </button>
+            <button id="play-arp-btn" type="button" onclick="playCurrentChord(true)"
+              class="flex-1 sm:flex-initial justify-center px-3.5 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-indigo-600/20 transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 18V6l14 6-14 6z"></path>
+                <path d="M18 6v12"></path>
+              </svg>
+              <span>Arpeggio</span>
+            </button>
+            <button type="button" onclick="stopAllAudio()" title="Zatrzymaj dźwięk" aria-label="Zatrzymaj dźwięk"
+              class="p-2.5 sm:p-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-300 transition cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="6" width="12" height="12" rx="1"></rect>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+      <div class="lg:col-span-7 glass-card rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-slate-200 dark:border-slate-800/80 pb-4">
           <div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-950 dark:text-white flex items-center gap-2 flex-wrap">
-              <span>Grafika na klawiaturze</span>
-              <span class="text-xs font-mono font-normal px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">
-                C2 – C7 (61 klawiszy)
-              </span>
+            <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Analiza akordu</div>
+            <h3 id="detail-chord-title" class="text-xl sm:text-3xl font-extrabold text-slate-950 dark:text-white mt-0.5">
+              H7 (B7)
             </h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-              Domyślny punkt podziału (Split Point) akompaniamentu w Casio CT-S500 to <strong class="text-amber-700 dark:text-amber-300">F#3</strong> (przesuń klawiaturę w bok na małym ekranie, aby zobaczyć cały zakres).
-            </p>
+            <p id="detail-chord-subtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs">
-            <span class="inline-flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
-              <span class="w-3 h-3 rounded-full bg-rose-500 inline-block ring-2 ring-rose-300/50"></span>
-              Pryma
-            </span>
-            <span class="inline-flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
-              <span class="w-3 h-3 rounded-full bg-indigo-500 inline-block ring-2 ring-indigo-300/50"></span>
-              Składnik
-            </span>
-            <span class="inline-flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
-              <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
-              Bas / przewrót
-            </span>
-            <label class="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300 cursor-pointer select-none well-surface px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700">
-              <input id="show-split-marker" type="checkbox" checked onchange="renderKeyboard()"
-                class="rounded border-slate-400 dark:border-slate-600 text-indigo-500 focus:ring-0 cursor-pointer" />
-              <span>Split F#3</span>
-            </label>
-          </div>
+          <button id="copy-chord-btn" type="button" onclick="copyChordSummary()"
+            class="self-start px-3 py-2 sm:py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-btn-label">Kopiuj skład</span>
+          </button>
         </div>
 
-        <div class="w-full touch-scroll-x pb-2">
-          <div id="keyboard-svg-wrapper" class="min-w-[760px] w-full select-none"></div>
-        </div>
-      </section>
-    </div>
-
-    <div id="view-modes" class="hidden space-y-5 sm:space-y-6">
-      <section class="glass-card rounded-2xl p-4 sm:p-7 space-y-5 sm:space-y-6">
-        <div class="border-b border-slate-200 dark:border-slate-800/80 pb-4">
-          <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            Instrukcja obsługi Casio CT-S500
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+            Nuty składowe i interwały (od prymy)
           </div>
-          <h2 class="text-xl sm:text-3xl font-extrabold text-slate-950 dark:text-white mt-1">
-            Tryby akordowe (Chord Modes) w Casio CT-S500
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-2 max-w-4xl leading-relaxed">
-            Akordy w sekcji akompaniamentu (lub na całej klawiaturze) sterują automatycznym akompaniamentem oraz funkcjami takimi jak <strong class="text-slate-950 dark:text-white">Auto Harmonize (AH)</strong>. Poniżej znajdziesz szybki start i opis wszystkich <strong class="text-indigo-700 dark:text-indigo-300">6 trybów palcowania</strong>.
+          <div id="chord-tones-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5"></div>
+        </div>
+
+        <div id="enharmonic-box" class="glass-card-subtle rounded-xl p-3.5 text-xs text-slate-700 dark:text-slate-300 space-y-1"></div>
+      </div>
+
+      <div class="lg:col-span-5 glass-card rounded-2xl p-4 sm:p-6 flex flex-col justify-between space-y-4">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Przewroty akordu</h3>
+            <span class="text-[11px] text-indigo-600 dark:text-indigo-300 font-mono">Dotknij, aby zagrać</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            Wybierz przewrót, aby zmienić najniższy dźwięk (bas) i zobaczyć układ na klawiaturze.
           </p>
+          <div id="inversions-list" class="space-y-2"></div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="glass-card-subtle rounded-xl p-4 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">KROK 1</span>
-              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">RHYTHM → ACCMP</span>
-            </div>
-            <h3 class="text-sm font-bold text-slate-950 dark:text-white">Włączenie akompaniamentu („AC”)</h3>
-            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-              Naciśnij <span class="font-mono font-semibold text-slate-900 dark:text-white">RHYTHM</span>, wybierz <span class="font-mono text-emerald-700 dark:text-emerald-300">ACCMP</span>, aby na ekranie pojawiło się <strong class="text-emerald-700 dark:text-emerald-300">„AC”</strong>.
-            </p>
-          </div>
-
-          <div class="glass-card-subtle rounded-xl p-4 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-800 dark:text-amber-300">SPLIT</span>
-              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Domyślnie F#3</span>
-            </div>
-            <h3 class="text-sm font-bold text-slate-950 dark:text-white">Punkt podziału (Split Point)</h3>
-            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-              Akompaniament działa od <span class="font-mono font-semibold text-slate-900 dark:text-white">C2</span> do punktu podziału — domyślnie <strong class="text-amber-700 dark:text-amber-300">F#3</strong> (zakres <span class="font-mono font-semibold text-slate-900 dark:text-white">C2–C7</span>).
-            </p>
-          </div>
-
-          <div class="glass-card-subtle rounded-xl p-4 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-800 dark:text-cyan-300">START / STOP</span>
-              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">SYN.ST / SYN.SP</span>
-            </div>
-            <h3 class="text-sm font-bold text-slate-950 dark:text-white">Synchro Start i Synchro Stop</h3>
-            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-              <strong class="text-cyan-700 dark:text-cyan-300">SYN.ST</strong> startuje rytm po zagraniu akordu, a <strong class="text-cyan-700 dark:text-cyan-300">SYN.SP</strong> zatrzymuje go po puszczeniu klawiszy.
-            </p>
-          </div>
-
-          <div class="glass-card-subtle rounded-xl p-4 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-800 dark:text-purple-300">MENU</span>
-              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">SETTING → Chord Mode</span>
-            </div>
-            <h3 class="text-sm font-bold text-slate-950 dark:text-white">Zmiana trybu akordowego</h3>
-            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-              Wejdź do <span class="font-mono font-semibold text-slate-900 dark:text-white">MENU → SETTING → Chord Mode</span> (domyślnie <strong class="text-indigo-700 dark:text-indigo-300">Fingered 1</strong>).
-            </p>
-          </div>
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800/80 text-[11px] text-slate-600 dark:text-slate-400">
+          Wskazówka: Dotknięcie dowolnego klawisza na grafice poniżej także odgrywa dźwięk.
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="glass-card rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-5">
+    <section class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
-          <h3 class="text-lg sm:text-xl font-bold text-slate-950 dark:text-white">
-            Szczegółowy opis 6 trybów palcowania (Chord Modes)
+          <h3 class="text-base sm:text-lg font-bold text-slate-950 dark:text-white flex items-center gap-2 flex-wrap">
+            <span>Układ dźwięków na klawiaturze</span>
+            <span class="text-xs font-mono font-normal px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">
+              C2 – C7 (5 oktaw)
+            </span>
           </h3>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-            Wybierz tryb, aby zobaczyć zasady palcowania i uwagi.
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+            Uniwersalny podgląd rozkładu klawiszy (przesuń klawiaturę w bok na małym ekranie, aby zobaczyć cały zakres).
           </p>
         </div>
 
-        <div id="ct-mode-selector" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
-        <div id="ct-mode-detail-card" class="rounded-2xl well-surface border border-indigo-500/30 p-4 sm:p-6 space-y-4"></div>
-      </section>
-
-      <section class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
-        <h3 class="text-base sm:text-lg font-bold text-slate-950 dark:text-white">
-          Tabela porównawcza trybów akordowych CT-S500
-        </h3>
-        <div class="touch-scroll-x rounded-xl border border-slate-200 dark:border-slate-800">
-          <table class="w-full min-w-[600px] text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="well-surface text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
-                <th class="py-3 px-3.5 font-semibold">Tryb</th>
-                <th class="py-3 px-3.5 font-semibold">Zakres</th>
-                <th class="py-3 px-3.5 font-semibold">Zasady rozpoznawania</th>
-                <th class="py-3 px-3.5 font-semibold">Cechy</th>
-              </tr>
-            </thead>
-            <tbody id="ct-modes-table-body" class="divide-y divide-slate-200 dark:divide-slate-800/80 text-slate-700 dark:text-slate-300"></tbody>
-          </table>
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs">
+          <span class="inline-flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
+            <span class="w-3 h-3 rounded-full bg-rose-500 inline-block ring-2 ring-rose-300/50"></span>
+            Pryma
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
+            <span class="w-3 h-3 rounded-full bg-indigo-500 inline-block ring-2 ring-indigo-300/50"></span>
+            Składnik
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
+            <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+            Bas / przewrót
+          </span>
         </div>
-      </section>
-    </div>
+      </div>
+
+      <div class="w-full touch-scroll-x pb-2">
+        <div id="keyboard-svg-wrapper" class="min-w-[760px] w-full select-none"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800/80 mt-10 py-5 text-center text-xs text-slate-500">
     <div class="max-w-7xl mx-auto px-4">
-      Casio CT-S500 Akordy &amp; Tryby • Notacja H/B • Web Audio API
+      Wyszukiwarka Akordów • Moduł uniwersalny dla wszystkich instrumentów • Notacja H/B • Web Audio API
     </div>
   </footer>
 
@@ -531,91 +398,6 @@
       { id: 'add9', symbolPl: 'add9', symbolIntl: 'add9', namePl: 'Durowy z dodaną noną (add9)', descPl: 'Trójdźwięk durowy z noną (bez septymy)', intervals: [0, 4, 7, 14], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '9w (nona wielka)'] }
     ];
 
-    const CT_S500_CHORD_MODES = [
-      {
-        id: 'casio-chord',
-        name: 'CASIO CHORD',
-        badge: 'Uproszczone palcowanie (4 typy)',
-        summary: 'Pozwala grać 4 główne typy akordów na obszarze akompaniamentu z użyciem prymy oraz dodatkowych klawiszy na prawo od niej.',
-        howToPlay: [
-          'Akord durowy (np. C): naciśnij dźwięk podstawowy (np. C).',
-          'Akord molowy (np. Cm): naciśnij dźwięk podstawowy + najbliższy czarny klawisz na prawo od niego.',
-          'Akord septymowy (np. C7): naciśnij dźwięk podstawowy + najbliższy biały klawisz na prawo od niego.',
-          'Akord molowy septymowy (np. Cm7): naciśnij dźwięk podstawowy + najbliższe czarny i biały klawisz na prawo od niego.'
-        ],
-        notes: [
-          'Działa w obrębie sekcji akompaniamentu (od C2 do punktu podziału Split Point, domyślnie F#3).',
-          'Dobry na start dla szybkiego sterowania akompaniamentem.'
-        ]
-      },
-      {
-        id: 'fingered-1',
-        name: 'FINGERED 1',
-        badge: 'Tryb domyślny',
-        summary: 'Standardowy tryb palcowania akordów w sekcji akompaniamentu z obsługą skróconych palcowań 1- i 2-dźwiękowych oraz akordów sekstowych.',
-        howToPlay: [
-          'Graj pełne akordy (np. C, Cm, C7, Cm7, Cmaj7, C6, Cm6, Csus4, Cdim) w sekcji akompaniamentu.',
-          'Rozpoznaje także wybrane skrócone palcowania oraz akordy sekstowe (6 / m6).'
-        ],
-        notes: [
-          'Fabryczny tryb domyślny w Casio CT-S500.',
-          'Obsługuje rozpoznawanie akordów sekstowych (6th input).'
-        ]
-      },
-      {
-        id: 'fingered-2',
-        name: 'FINGERED 2',
-        badge: 'Bez wejścia akordów 6-tych',
-        summary: 'Działa podobnie do Fingered 1, ale nie obsługuje rozpoznawania akordów sekstowych (6th input).',
-        howToPlay: [
-          'Graj akordy w sekcji akompaniamentu jak w Fingered 1.',
-          'Układy z sekstą nie są interpretowane jako osobne akordy 6-te.'
-        ],
-        notes: [
-          'Pomocny przy gęstym prowadzeniu głosów bez przypadkowego wykrywania akordów sekstowych.'
-        ]
-      },
-      {
-        id: 'fingered-on-bass',
-        name: 'FINGERED ON BASS',
-        badge: 'Najniższy dźwięk = bas',
-        summary: 'Rozpoznaje akordy na podstawie najniższego zagranych dźwięków jako dźwięku basowego (wsparcie akordów ułamkowych / slash chords).',
-        howToPlay: [
-          'Najniższy klawisz w sekcji akompaniamentu wyznacza dźwięk basu (np. G na dole przy akordzie C daje C/G).',
-          'Pozwala prowadzić linię basu niezależnie od prymy akordu.'
-        ],
-        notes: [
-          'Przydatny przy przewrotach i liniach basowych z własnym dźwiękiem w basie.'
-        ]
-      },
-      {
-        id: 'fingered-assist',
-        name: 'FINGERED ASSIST',
-        badge: 'Pełne palcowanie + skróty m / 7 / m7',
-        summary: 'Łączy tryb Fingered 1 z prostymi skrótami palcowymi na lewo od dźwięku podstawowego dla akordów m, 7 oraz m7.',
-        howToPlay: [
-          'Pełne palcowanie akordów działa jak w Fingered 1.',
-          'Skróty na lewo od dźwięku podstawowego ułatwiają szybkie granie odmian m, 7 i m7.'
-        ],
-        notes: [
-          'Wygodne połączenie tradycyjnych akordów i uproszczonych skrótów.'
-        ]
-      },
-      {
-        id: 'full-range-chord',
-        name: 'FULL RANGE CHORD',
-        badge: 'Cała klawiatura (C2–C7)',
-        summary: 'Umożliwia rozpoznawanie akordów w pełnym zakresie klawiatury instrumentu (bez ograniczenia do punktu podziału Split Point).',
-        howToPlay: [
-          'Akordy mogą być rozpoznawane w dowolnym miejscu klawiatury, nie tylko poniżej domyślnego F#3.',
-          'Pozwala łączyć grę akordową z melodią na całym instrumencie.'
-        ],
-        notes: [
-          'Nie ogranicza rozpoznawania akordów wyłącznie do dolnej strefy Split.'
-        ]
-      }
-    ];
-
     const PRESET_CHORDS = [
       { label: 'H7', symbol: 'H7' },
       { label: 'B7 (ang.)', symbol: 'B7' },
@@ -636,9 +418,7 @@
       rootPc: 11,
       qualityId: '7',
       inversion: 0,
-      bassOverridePc: null,
-      activeCtModeId: 'fingered-1',
-      showSplitF3: true
+      bassOverridePc: null
     };
 
     function applyTheme(theme) {
@@ -687,43 +467,6 @@
         ? 'dark'
         : 'light';
     }
-    const MODEL_STORAGE_KEY = 'cts500_hub_instrument_model';
-    const INSTRUMENT_MODELS = {
-      'ct-s500': { label: 'CT-S500' }
-    };
-
-    function readInstrumentModel() {
-      try {
-        const saved = localStorage.getItem(MODEL_STORAGE_KEY);
-        if (saved && INSTRUMENT_MODELS[saved]) return saved;
-      } catch (e) {}
-      return 'ct-s500';
-    }
-
-    function applyInstrumentModel(modelId) {
-      const safeId = INSTRUMENT_MODELS[modelId] ? modelId : 'ct-s500';
-      const select = document.getElementById('instrument-model-select');
-      if (select) select.value = safeId;
-      document.documentElement.setAttribute('data-instrument-model', safeId);
-      window.dispatchEvent(new CustomEvent('cts500:modelchange', { detail: { model: safeId } }));
-    }
-
-    function handleInstrumentModelChange(modelId) {
-      try {
-        localStorage.setItem(MODEL_STORAGE_KEY, modelId);
-      } catch (e) {}
-      applyInstrumentModel(modelId);
-    }
-
-    function initInstrumentModel() {
-      applyInstrumentModel(readInstrumentModel());
-      window.addEventListener('storage', (event) => {
-        if (event.key === MODEL_STORAGE_KEY) {
-          applyInstrumentModel(readInstrumentModel());
-        }
-      });
-    }
-
 
     window.addEventListener('storage', function (event) {
       if (event.key === THEME_STORAGE_KEY) {
@@ -1235,22 +978,9 @@
       const totalHeight = whiteKeyHeight + topBarHeight + 10;
 
       const svgParts = [
-        `<svg viewBox="0 0 ${totalWidth} ${totalHeight}" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800 shadow-inner" role="img" aria-label="Klawiatura 61 klawiszy z podświetleniem akordu">`
+        `<svg viewBox="0 0 ${totalWidth} ${totalHeight}" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800 shadow-inner" role="img" aria-label="Klawiatura 61 klawiszy z podświetleniem akordu">`,
+        `<text x="${totalWidth / 2}" y="18" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">ZAKRES KLAWIATURY (C2–C7 • 5 OKTAW)</text>`
       ];
-
-      const splitX = (whiteKeys.find(w => w.midi === 53)?.wIdx ?? 11) * whiteKeyWidth + whiteKeyWidth;
-      if (state.showSplitF3) {
-        svgParts.push(
-          `<rect x="0" y="0" width="${splitX}" height="${topBarHeight}" fill="rgba(245, 158, 11, 0.14)" />`,
-          `<rect x="${splitX}" y="0" width="${totalWidth - splitX}" height="${topBarHeight}" fill="rgba(99, 102, 241, 0.10)" />`,
-          `<text x="${splitX / 2}" y="18" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">AKOMPANIAMENT (C2–F#3)</text>`,
-          `<text x="${splitX + (totalWidth - splitX) / 2}" y="18" text-anchor="middle" fill="#a5b4fc" font-size="11" font-family="JetBrains Mono, monospace">GŁÓWNA / MELODIA</text>`
-        );
-      } else {
-        svgParts.push(
-          `<text x="${totalWidth / 2}" y="18" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">ZAKRES KLAWIATURY CASIO CT-S500 (C2–C7)</text>`
-        );
-      }
 
       whiteKeys.forEach(wk => {
         const x = wk.wIdx * whiteKeyWidth;
@@ -1318,10 +1048,6 @@
         `);
       });
 
-      if (state.showSplitF3) {
-        svgParts.push(`<line x1="${splitX}" y1="0" x2="${splitX}" y2="${totalHeight}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" />`);
-      }
-
       svgParts.push(`</svg>`);
       wrapper.innerHTML = svgParts.join('');
     }
@@ -1334,86 +1060,8 @@
       renderKeyboard();
     }
 
-    function renderCtModesGuide() {
-      const selector = document.getElementById('ct-mode-selector');
-      const detailCard = document.getElementById('ct-mode-detail-card');
-      const tableBody = document.getElementById('ct-modes-table-body');
-      selector.innerHTML = '';
-      tableBody.innerHTML = '';
-
-      CT_S500_CHORD_MODES.forEach((mode, index) => {
-        const isSelected = mode.id === state.activeCtModeId;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.onclick = () => { state.activeCtModeId = mode.id; renderCtModesGuide(); };
-        btn.className = isSelected
-          ? 'p-3 rounded-xl bg-indigo-600 text-white border border-indigo-400/70 shadow-lg shadow-indigo-600/25 text-left transition cursor-pointer'
-          : 'p-3 rounded-xl well-surface hover:bg-slate-200/80 dark:hover:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-800 text-left transition cursor-pointer';
-
-        btn.innerHTML = `<div class="text-[10px] font-mono opacity-75">0${index + 1}</div><div class="text-xs font-bold font-mono mt-0.5 leading-snug">${mode.name}</div><div class="text-[10px] ${isSelected ? 'text-indigo-100' : 'text-slate-600 dark:text-slate-400'} mt-1 truncate">${mode.badge}</div>`;
-        selector.appendChild(btn);
-
-        const tr = document.createElement('tr');
-        tr.onclick = () => { state.activeCtModeId = mode.id; renderCtModesGuide(); };
-        tr.className = isSelected ? 'bg-indigo-600/15 cursor-pointer transition' : 'hover:bg-slate-200/50 dark:hover:bg-slate-800/40 cursor-pointer transition';
-        const rangeText = mode.id === 'full-range-chord' ? 'Cała klawiatura (C2–C7)' : 'Akompaniament (C2–Split)';
-        tr.innerHTML = `
-          <td class="py-3 px-3.5 font-mono font-bold text-slate-950 dark:text-white whitespace-nowrap">${mode.name}</td>
-          <td class="py-3 px-3.5 text-xs font-mono text-amber-700 dark:text-amber-300 whitespace-nowrap">${rangeText}</td>
-          <td class="py-3 px-3.5 text-xs text-slate-700 dark:text-slate-300">${mode.summary}</td>
-          <td class="py-3 px-3.5 text-xs text-indigo-700 dark:text-indigo-300 font-medium">${mode.badge}</td>
-        `;
-        tableBody.appendChild(tr);
-      });
-
-      const activeMode = CT_S500_CHORD_MODES.find(m => m.id === state.activeCtModeId) || CT_S500_CHORD_MODES[1];
-      detailCard.innerHTML = `
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3.5">
-          <div>
-            <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Wybrany tryb akordowy</span>
-            <h4 class="text-xl sm:text-2xl font-extrabold font-mono text-slate-950 dark:text-white mt-0.5">${activeMode.name}</h4>
-          </div>
-          <span class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-800 dark:text-indigo-200 border border-indigo-500/35">${activeMode.badge}</span>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${activeMode.summary}</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 pt-1">
-          <div class="rounded-xl glass-card-subtle p-3.5 sm:p-4 space-y-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Jak grać / palcować</div>
-            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-disc list-inside">${activeMode.howToPlay.map(item => `<li>${item}</li>`).join('')}</ul>
-          </div>
-          <div class="rounded-xl glass-card-subtle p-3.5 sm:p-4 space-y-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Uwagi z instrukcji CT-S500</div>
-            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-disc list-inside">${activeMode.notes.map(note => `<li>${note}</li>`).join('')}</ul>
-          </div>
-        </div>
-      `;
-    }
-
-    function switchMainTab(tabName) {
-      const finderView = document.getElementById('view-finder');
-      const modesView = document.getElementById('view-modes');
-      const finderTab = document.getElementById('tab-finder');
-      const modesTab = document.getElementById('tab-modes');
-      const activeCls = 'tab-active flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer';
-      const idleCls = 'flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/60 transition-all flex items-center gap-1.5 cursor-pointer';
-
-      if (tabName === 'finder') {
-        finderView.classList.remove('hidden');
-        modesView.classList.add('hidden');
-        finderTab.className = activeCls;
-        modesTab.className = idleCls;
-      } else {
-        modesView.classList.remove('hidden');
-        finderView.classList.add('hidden');
-        modesTab.className = activeCls;
-        finderTab.className = idleCls;
-        renderCtModesGuide();
-      }
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
-      initInstrumentModel();
       const inputEl = document.getElementById('chord-symbol-input');
       inputEl.value = 'H7';
       inputEl.addEventListener('keydown', (e) => {
@@ -1422,16 +1070,8 @@
           handleSymbolSubmit();
         }
       });
-      const splitCheckbox = document.getElementById('show-split-marker');
-      if (splitCheckbox) {
-        splitCheckbox.addEventListener('change', () => {
-          state.showSplitF3 = splitCheckbox.checked;
-          renderKeyboard();
-        });
-      }
       renderPresetChips();
       renderAllChordUI();
-      renderCtModesGuide();
     });
   </script>
 </body>
