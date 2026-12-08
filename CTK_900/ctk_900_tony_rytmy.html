@@ -17,8 +17,8 @@
   </script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="100% Offline PWA - Kompletna baza 802 tonów i 243+50 rytmów dla Casiotone CT-S500" />
-  <title>CT-S500 Finder | Kompletna Baza 802 Tonów i 293 Rytmów Offline PWA</title>
+  <meta name="description" content="100% Offline - Baza tonów (339 fabrycznych + 100 User) i rytmów (160 fabrycznych + 16 User) dla Casio CTK-900" />
+  <title>CTK-900 | Baza Tonów i Rytmów</title>
   <link id="pwa-manifest-link" rel="manifest" href="" />
   <link id="pwa-icon-link" rel="icon" type="image/svg+xml" href="" />
 
@@ -803,16 +803,17 @@
         </div>
         <div class="brand-title">
           <div class="brand-top-row">
-            <a href="./index.html" class="btn btn-sm" title="Wróć do Centrum modułów">
-              <span>← Moduły</span>
-            </a>
-            <h1><span id="header-model-name">CT-S500</span> <span class="brand-badge-model">AiX</span></h1>
+           
+            <h1><span id="header-model-name">CTK-900</span> <span class="brand-badge-model">ZPI</span></h1>
           </div>
-          <span class="brand-subtitle">Pełna baza 802 Tonów &amp; 243+50 Rytmów • 100% Offline</span>
+          <span class="brand-subtitle">339+100 Tonów &amp; 160+16 Rytmów</span>
         </div>
       </div>
 
       <div class="header-actions">
+         <a href="../index.html" class="btn btn-sm" title="Wróć do Centrum modułów">
+              <span>← Start</span>
+            </a>
         <button id="theme-toggle-btn" class="btn btn-sm" type="button" aria-pressed="false" title="Przełącz motyw jasny / ciemny">
           <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
           <span id="theme-toggle-label">Ciemny</span>
@@ -828,11 +829,11 @@
     <nav class="nav-tabs" role="tablist">
       <button class="nav-tab active" data-tab="tones" role="tab" aria-selected="true">
         <span>🎹 Tony</span>
-        <span class="tab-count" id="count-tones">802</span>
+        <span class="tab-count" id="count-tones">439</span>
       </button>
       <button class="nav-tab" data-tab="rhythms" role="tab" aria-selected="false">
         <span>🥁 Rytmy</span>
-        <span class="tab-count" id="count-rhythms">293</span>
+        <span class="tab-count" id="count-rhythms">176</span>
       </button>
       <button class="nav-tab" data-tab="setlist" role="tab" aria-selected="false">
         <span>⭐ Setlista</span>
@@ -853,7 +854,7 @@
             type="text"
             id="search-input"
             class="search-input"
-            placeholder="Numer (1, 36, 765) lub nazwa (STAGE PIANO, BOSSA, SAX)..."
+            placeholder="Numer (001, 014, 197) lub nazwa (GRAND PIANO, BOSSA, SAX)..."
             autocomplete="off"
           />
           <button id="clear-search-btn" class="clear-btn" type="button">Wyczyść</button>
@@ -867,12 +868,13 @@
 
       <!-- Technical Feature Chips (Visible for Tones) -->
       <div id="spec-filter-bar" class="spec-filter-bar">
-        <span style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">Cechy AiX:</span>
+        <span style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">Cechy ZPI:</span>
         <button class="spec-chip" type="button" data-spec="all">Wszystkie</button>
-        <button class="spec-chip" type="button" data-spec="adv">Advanced Tone</button>
-        <button class="spec-chip" type="button" data-spec="dsp">DSP Tone</button>
-        <button class="spec-chip" type="button" data-spec="layer">Advanced Layer</button>
-        <button class="spec-chip" type="button" data-spec="mono">Mono Mode</button>
+        <button class="spec-chip" type="button" data-spec="zpi">ZPI Sound</button>
+        <button class="spec-chip" type="button" data-spec="dsp">DSP</button>
+        <button class="spec-chip" type="button" data-spec="layer">Layer</button>
+        <button class="spec-chip" type="button" data-spec="split">Split</button>
+        <button class="spec-chip" type="button" data-spec="gm">GM Tones</button>
       </div>
 
       <!-- Horizontal Category Pills -->
@@ -924,7 +926,7 @@
 
       <!-- Editable Name for User Rhythms 244-293 -->
       <div id="modal-user-rhythm-rename-box" class="form-group" style="display:none;">
-        <label class="form-label" for="modal-user-rhythm-name">Własna nazwa dla slotu User Rhythm (zapisywana w pamięci)</label>
+        <label class="form-label" for="modal-user-rhythm-name">Własna nazwa dla slotu User (zapisywana w pamięci)</label>
         <input type="text" id="modal-user-rhythm-name" class="form-control" placeholder="Np. MOJA BALLADA / DISCO POLO / WALTZ PL" maxlength="28" />
       </div>
 
@@ -935,11 +937,11 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="modal-note-input">Twoje notatki sceniczne / ustawienia CT-S500 (zapisywane offline)</label>
+        <label class="form-label" for="modal-note-input">Twoje notatki sceniczne / ustawienia CTK-900 (zapisywane offline)</label>
         <textarea
           id="modal-note-input"
           class="form-control"
-          placeholder="Np. Knob 1: Cutoff (+15), Knob 2: Reverb, Layer: 281 WARM STRINGS, Split na F3, Intro 2 + Variation 3..."
+          placeholder="Np. Layer: 087 STRINGS 1, Split na F#3, DSP: Chorus, Synth/IDM ustawienia..."
         ></textarea>
       </div>
 
@@ -1070,16 +1072,16 @@
   <!-- ========================================================================
        COMPLETE OFFICIAL CASIOTONE CT-S500 DATABASE & APPLICATION LOGIC
        ======================================================================== -->
-  <script src="./ct_s500_tony_rytmy.js"></script>
+  <script src="./ctk_900_tony_rytmy.js"></script>
   <script>
-    const { TONE_CATS, RAW_TONES_DATA, RHYTHM_CATS, RAW_RHYTHMS_DATA } = window.CTS500_DATA || {
+    const { TONE_CATS, RAW_TONES_DATA, RHYTHM_CATS, RAW_RHYTHMS_DATA } = window.CTK900_DATA || {
       TONE_CATS: [],
       RAW_TONES_DATA: "",
       RHYTHM_CATS: [],
       RAW_RHYTHMS_DATA: ""
     };
 
-    const ALL_TONES = RAW_TONES_DATA.trim().split("\n").filter(Boolean).map(line => {
+    const FACTORY_TONES = RAW_TONES_DATA.trim().split("\n").filter(Boolean).map(line => {
       const [num, name, catIdx, pc, msb, flags = ""] = line.split("|");
       return {
         id: "t-" + num,
@@ -1088,10 +1090,30 @@
         cat: TONE_CATS[Number(catIdx)] || "Other",
         pc: Number(pc),
         msb: Number(msb),
+        zpi: flags.includes("Z"),
         dsp: flags.includes("D"),
-        adv: flags.includes("A"),
         layer: flags.includes("L"),
-        mono: flags.includes("M")
+        split: flags.includes("S"),
+        gm: flags.includes("G"),
+        isUserSlot: false
+      };
+    });
+
+    const USER_TONE_SLOTS = Array.from({ length: 100 }, (_, idx) => {
+      const num = String(340 + idx).padStart(3, "0");
+      return {
+        id: "t-" + num,
+        num,
+        defaultName: `USER TONE ${idx + 1}`,
+        cat: "User Tones",
+        pc: idx,
+        msb: 64,
+        zpi: true,
+        dsp: false,
+        layer: false,
+        split: false,
+        gm: false,
+        isUserSlot: true
       };
     });
 
@@ -1106,8 +1128,8 @@
       };
     });
 
-    const USER_RHYTHM_SLOTS = Array.from({ length: 50 }, (_, idx) => {
-      const num = String(244 + idx).padStart(3, "0");
+    const USER_RHYTHM_SLOTS = Array.from({ length: 16 }, (_, idx) => {
+      const num = String(161 + idx).padStart(3, "0");
       return {
         id: "r-" + num,
         num,
@@ -1117,7 +1139,7 @@
       };
     });
 
-    const STORAGE_KEY = "cts500_finder_full_v2";
+    const STORAGE_KEY = "ctk900_finder_full_v1";
     const THEME_STORAGE_KEY = "cts500_hub_theme_preference";
     const PAGE_SIZE = 120;
 
@@ -1127,28 +1149,28 @@
       selectedCategory: "Wszystkie",
       specFilter: "all",
       onlyFavorites: false,
-      favorites: ["t-001", "t-003", "t-036", "t-039", "t-100", "r-001", "r-099", "r-145"],
+      favorites: ["t-001", "t-014", "t-025", "t-087", "r-001", "r-037", "r-103"],
       notes: {
-        "t-001": "Domyślne brzmienie startowe. Knob 1: Cutoff, Knob 2: Reverb.",
-        "t-036": "Świetne z włączonym przyciskiem DSP (Phaser / Tremolo)."
+        "t-001": "Domyślne brzmienie startowe Stereo Grand Piano (ZPI).",
+        "t-017": "Chorus E.Piano z wbudowanym efektem DSP."
       },
       userRhythmNames: {},
       setlist: [
         {
           id: "song-1",
-          title: "Bank 1-1: Ballada Pop / Piano",
-          tone1: "003 BALLAD PIANO",
-          tone2: "281 WARM STRINGS (Layer)",
-          rhythm: "225 PIANO BALLAD 1",
-          note: "Intro 1 -> Var 1 (zwrotka) -> Var 3 (refren)"
+          title: "Bank 1-1: Ballada Piano & Strings",
+          tone1: "001 STEREO GRAND PIANO",
+          tone2: "087 STRINGS 1 (Layer)",
+          rhythm: "037 PIANO BALLAD 1",
+          note: "Intro -> Normal -> Variation (refren)"
         },
         {
           id: "song-2",
-          title: "Bank 1-2: Bossa Nova & Stage EP",
-          tone1: "036 STAGE E.PIANO",
-          tone2: "212 ACOUSTIC BASS 1 (Split F3)",
-          rhythm: "099 BOSSA NOVA 1",
-          note: "Aktywny DSP Chorus, Sync Start"
+          title: "Bank 1-2: Bossa Nova & Elec. Piano",
+          tone1: "014 ELEC.PIANO 1",
+          tone2: "067 ACOUSTIC BASS 1 (Split F#3)",
+          rhythm: "103 BOSSA NOVA 1",
+          note: "Aktywny DSP Chorus, Synchro Start"
         }
       ]
     };
@@ -1252,6 +1274,14 @@
       }
     }
 
+    function getAllTones() {
+      const userMapped = USER_TONE_SLOTS.map(slot => ({
+        ...slot,
+        name: appState.userRhythmNames[slot.id] || slot.defaultName
+      }));
+      return [...FACTORY_TONES, ...userMapped];
+    }
+
     function getAllRhythms() {
       const userMapped = USER_RHYTHM_SLOTS.map(slot => ({
         ...slot,
@@ -1269,7 +1299,7 @@
     }
 
     function updateCounts() {
-      document.getElementById("count-tones").textContent = ALL_TONES.length;
+      document.getElementById("count-tones").textContent = getAllTones().length;
       document.getElementById("count-rhythms").textContent = getAllRhythms().length;
       document.getElementById("count-setlist").textContent = appState.favorites.length + appState.setlist.length;
     }
@@ -1303,7 +1333,7 @@
       const grid = document.getElementById("items-grid");
       const summary = document.getElementById("results-summary");
       const isTone = appState.activeTab === "tones";
-      const sourceList = isTone ? ALL_TONES : getAllRhythms();
+      const sourceList = isTone ? getAllTones() : getAllRhythms();
 
       const rawQuery = appState.searchQuery.trim().toLowerCase();
       const paddedQuery = /^\d{1,3}$/.test(rawQuery) ? rawQuery.padStart(3, "0") : null;
@@ -1313,10 +1343,11 @@
         if (appState.selectedCategory !== "Wszystkie" && item.cat !== appState.selectedCategory) return false;
 
         if (isTone && appState.specFilter !== "all") {
-          if (appState.specFilter === "adv" && !item.adv) return false;
+          if (appState.specFilter === "zpi" && !item.zpi) return false;
           if (appState.specFilter === "dsp" && !item.dsp) return false;
           if (appState.specFilter === "layer" && !item.layer) return false;
-          if (appState.specFilter === "mono" && !item.mono) return false;
+          if (appState.specFilter === "split" && !item.split) return false;
+          if (appState.specFilter === "gm" && !item.gm) return false;
         }
 
         if (rawQuery) {
@@ -1348,14 +1379,14 @@
       let html = slice.map(item => {
         const isFav = appState.favorites.includes(item.id);
         const note = appState.notes[item.id];
-        const isUserSlot = !isTone && item.isUserSlot;
+        const isUserSlot = Boolean(item.isUserSlot);
 
         let badgesHtml = `<span class="badge badge-cat">${escapeHtml(item.cat)}</span>`;
         if (isTone) {
-          if (item.adv) badgesHtml += `<span class="badge badge-aix">Advanced</span>`;
+          if (item.zpi) badgesHtml += `<span class="badge badge-aix">ZPI</span>`;
           if (item.dsp) badgesHtml += `<span class="badge badge-dsp">DSP</span>`;
           if (item.layer) badgesHtml += `<span class="badge badge-layer">Layer</span>`;
-          if (item.mono) badgesHtml += `<span class="badge badge-mono">Mono</span>`;
+          if (item.split) badgesHtml += `<span class="badge badge-mono">Split</span>`;
         }
         if (note) {
           badgesHtml += `<span class="badge badge-note-ind">📝 Notatka</span>`;
@@ -1409,7 +1440,7 @@
       container.className = "";
 
       const allItemsMap = new Map();
-      ALL_TONES.forEach(t => allItemsMap.set(t.id, { ...t, type: "tone" }));
+      getAllTones().forEach(t => allItemsMap.set(t.id, { ...t, type: "tone" }));
       getAllRhythms().forEach(r => allItemsMap.set(r.id, { ...r, type: "rhythm" }));
 
       const favObjects = appState.favorites.map(id => allItemsMap.get(id)).filter(Boolean);
@@ -1534,7 +1565,7 @@
     }
 
     function openItemDetail(id) {
-      const tone = ALL_TONES.find(t => t.id === id);
+      const tone = getAllTones().find(t => t.id === id);
       const rhythm = getAllRhythms().find(r => r.id === id);
       const item = tone || rhythm;
       if (!item) return;
@@ -1552,10 +1583,11 @@
       const midiBox = document.getElementById("modal-midi-box");
       if (type === "tone") {
         const specs = [];
-        if (item.adv) specs.push("✓ Advanced Tone (AiX)");
-        if (item.dsp) specs.push("✓ DSP Tone");
-        if (item.layer) specs.push("✓ Advanced Layer");
-        if (item.mono) specs.push("✓ Mono Mode");
+        if (item.zpi) specs.push("✓ ZPI Sound Source");
+        if (item.dsp) specs.push("✓ DSP");
+        if (item.layer) specs.push("✓ Layer");
+        if (item.split) specs.push("✓ Split");
+        if (item.gm) specs.push("✓ GM");
         midiBox.style.display = "flex";
         midiBox.innerHTML = `
           <span>Program Change: <strong>${item.pc}</strong></span>
@@ -1568,7 +1600,7 @@
 
       const renameBox = document.getElementById("modal-user-rhythm-rename-box");
       const renameInput = document.getElementById("modal-user-rhythm-name");
-      if (type === "rhythm" && item.isUserSlot) {
+      if (item.isUserSlot) {
         renameBox.style.display = "block";
         renameInput.value = appState.userRhythmNames[item.id] || "";
       } else {
@@ -1881,7 +1913,7 @@
         if (!currentEditingItem) return;
         const { type, item } = currentEditingItem;
 
-        if (type === "rhythm" && item.isUserSlot) {
+        if (item.isUserSlot) {
           const customName = document.getElementById("modal-user-rhythm-name").value.trim().toUpperCase();
           if (customName) {
             appState.userRhythmNames[item.id] = customName;

@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cts500_hub_theme_preference');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="100% Offline PWA - Kompletna baza 802 tonów i 243+50 rytmów dla Casiotone CT-S500" />
+  <title>CT-S500 Finder | Kompletna Baza 802 Tonów i 293 Rytmów Offline PWA</title>
+  <link id="pwa-manifest-link" rel="manifest" href="" />
+  <link id="pwa-icon-link" rel="icon" type="image/svg+xml" href="" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & HARDWARE LCD THEME (LIGHT & DARK, 100% OFFLINE)
+       ========================================================================== */
+    :root {
+      --bg-base: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-input: #f8fafc;
+      --bg-lcd-well: #0f172a;
+      --border-subtle: #cbd5e1;
+      --border-focus: #0284c7;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      /* Casio CT-S500 Backlit LCD & Knobs Accents */
+      --accent-amber: #d97706;
+      --accent-amber-glow: rgba(217, 119, 6, 0.14);
+      --accent-cyan: #0284c7;
+      --accent-cyan-glow: rgba(2, 132, 199, 0.14);
+      --accent-emerald: #059669;
+      --accent-rose: #e11d48;
+      --accent-purple: #7c3aed;
+
+      --lcd-tone-color: #38bdf8;
+      --lcd-rhythm-color: #fbbf24;
+      --header-bg: rgba(255, 255, 255, 0.95);
+      --pill-active-bg: #0f172a;
+      --pill-active-text: #ffffff;
+      --toast-bg: #0f172a;
+      --toast-text: #f8fafc;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --shadow-modal: 0 20px 50px rgba(15, 23, 42, 0.28);
+    }
+
+    html[data-theme="dark"] {
+      --bg-base: #090e1a;
+      --bg-surface: #0f172a;
+      --bg-card: #162035;
+      --bg-card-hover: #1e2b47;
+      --bg-input: #0b1120;
+      --bg-lcd-well: #070b14;
+      --border-subtle: #24324d;
+      --border-focus: #38bdf8;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-amber: #f59e0b;
+      --accent-amber-glow: rgba(245, 158, 11, 0.18);
+      --accent-cyan: #38bdf8;
+      --accent-cyan-glow: rgba(56, 189, 248, 0.16);
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --accent-purple: #a855f7;
+
+      --lcd-tone-color: #38bdf8;
+      --lcd-rhythm-color: #f59e0b;
+      --header-bg: rgba(15, 23, 42, 0.95);
+      --pill-active-bg: #f8fafc;
+      --pill-active-text: #090e1a;
+      --toast-bg: #1e293b;
+      --toast-text: #f8fafc;
+
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* ==========================================================================
+       2. LAYOUT & HEADER
+       ========================================================================== */
+    .app-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 12px 92px 12px;
+    }
+
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      margin: 0 -12px 14px -12px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--accent-amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px var(--accent-amber-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 3px;
+    }
+
+    .brand-top-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.2;
+    }
+
+    .brand-badge-model {
+      background: var(--accent-amber);
+      color: #ffffff;
+      font-size: 0.66rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 5px;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--bg-card-hover); border-color: var(--border-focus); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent-cyan); color: #ffffff; border-color: var(--accent-cyan); font-weight: 700; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-amber { background: var(--accent-amber); color: #ffffff; border-color: var(--accent-amber); font-weight: 700; }
+    .btn-amber:hover { filter: brightness(1.08); }
+    .btn-danger { background: rgba(225, 29, 72, 0.12); color: var(--accent-rose); border-color: rgba(225, 29, 72, 0.35); }
+    .btn-danger:hover { background: rgba(225, 29, 72, 0.22); }
+    .btn-sm { padding: 6px 10px; min-height: 34px; font-size: 0.76rem; }
+
+    /* ==========================================================================
+       3. NAVIGATION TABS
+       ========================================================================== */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-surface);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 6px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-align: center;
+    }
+
+    .nav-tab:hover { color: var(--text-primary); background: var(--bg-card-hover); }
+    .nav-tab.active[data-tab="tones"] { background: var(--accent-cyan-glow); color: var(--accent-cyan); border-color: var(--accent-cyan); }
+    .nav-tab.active[data-tab="rhythms"] { background: var(--accent-amber-glow); color: var(--accent-amber); border-color: var(--accent-amber); }
+    .nav-tab.active[data-tab="setlist"] { background: rgba(124, 58, 237, 0.14); color: var(--accent-purple); border-color: rgba(124, 58, 237, 0.4); }
+
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: var(--radius-full);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       4. SEARCH & FILTER CONTROLS
+       ========================================================================== */
+    .controls-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 11px 56px 11px 38px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      min-height: 44px;
+    }
+
+    .search-input::placeholder { color: var(--text-muted); font-size: 0.85rem; }
+    .search-input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px var(--accent-cyan-glow); }
+
+    .clear-btn {
+      position: absolute;
+      right: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    .clear-btn.visible { display: inline-flex; align-items: center; }
+
+    .fav-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 14px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s;
+      flex-shrink: 0;
+    }
+
+    .fav-toggle-btn.active {
+      background: var(--accent-amber-glow);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .spec-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .spec-chip {
+      padding: 6px 10px;
+      min-height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .spec-chip:hover { border-color: var(--border-focus); color: var(--text-primary); }
+    .spec-chip.active { background: var(--accent-cyan-glow); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+    .category-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .category-bar::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      padding: 7px 12px;
+      min-height: 34px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .cat-pill:hover { color: var(--text-primary); border-color: var(--border-focus); }
+    .cat-pill.active { background: var(--pill-active-bg); color: var(--pill-active-text); border-color: var(--pill-active-bg); font-weight: 700; }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      padding: 0 2px;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
+
+    /* ==========================================================================
+       5. PATCH CARDS GRID (LCD DISPLAY STYLE)
+       ========================================================================== */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 10px;
+    }
+
+    .patch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+      position: relative;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .patch-card:hover { background: var(--bg-card-hover); border-color: var(--border-focus); transform: translateY(-1px); }
+    .patch-card.has-note { border-left: 3px solid var(--accent-emerald); }
+    .patch-card.user-slot { border-style: dashed; border-color: var(--border-subtle); }
+
+    .lcd-number {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 8px 9px;
+      border-radius: 9px;
+      background: var(--bg-lcd-well);
+      border: 1px solid #1e293b;
+      min-width: 64px;
+      text-align: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .lcd-number.tone-num { color: var(--lcd-tone-color); text-shadow: 0 0 10px rgba(56, 189, 248, 0.35); }
+    .lcd-number.rhythm-num { color: var(--lcd-rhythm-color); text-shadow: 0 0 10px rgba(245, 158, 11, 0.35); }
+
+    .patch-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .patch-name {
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.02em;
+    }
+
+    .patch-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-cat { background: var(--bg-base); color: var(--text-secondary); border: 1px solid var(--border-subtle); }
+    .badge-aix { background: var(--accent-cyan-glow); color: var(--accent-cyan); border: 1px solid rgba(2, 132, 199, 0.35); }
+    .badge-dsp { background: rgba(124, 58, 237, 0.14); color: var(--accent-purple); border: 1px solid rgba(124, 58, 237, 0.35); }
+    .badge-layer { background: var(--accent-amber-glow); color: var(--accent-amber); border: 1px solid rgba(217, 119, 6, 0.35); }
+    .badge-mono { background: rgba(225, 29, 72, 0.12); color: var(--accent-rose); border: 1px solid rgba(225, 29, 72, 0.35); }
+    .badge-note-ind { background: rgba(5, 150, 105, 0.14); color: var(--accent-emerald); border: 1px solid rgba(5, 150, 105, 0.35); }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+    .icon-btn.starred { color: var(--accent-amber); border-color: var(--accent-amber); background: var(--accent-amber-glow); }
+
+    .load-more-wrap {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    /* ==========================================================================
+       6. SETLIST / STAGE VIEW
+       ========================================================================== */
+    .setlist-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .setlist-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       7. MODAL / DRAWER
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 560px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-modal);
+      padding: 16px;
+      animation: modalPop 0.18s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 11px;
+      margin-bottom: 13px;
+    }
+
+    .modal-title { margin: 0; font-size: 1.02rem; font-weight: 800; word-break: break-word; }
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-control:focus { border-color: var(--border-focus); }
+    textarea.form-control { min-height: 84px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .midi-spec-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .mode-switch-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mode-choice-btn {
+      padding: 9px 10px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .mode-choice-btn.active {
+      border-color: var(--accent-cyan);
+      background: var(--accent-cyan-glow);
+      color: var(--accent-cyan);
+    }
+
+    .existing-preview-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       8. TOAST & EMPTY STATE
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      border: 1px solid var(--accent-cyan);
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      max-width: calc(100vw - 24px);
+      white-space: normal;
+      text-align: center;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 640px) {
+      header.app-header { padding: 8px 12px; margin-bottom: 10px; }
+      .brand-logo { width: 32px; height: 32px; }
+      .brand-title h1 { font-size: 0.94rem; }
+      .brand-subtitle { display: none; }
+      .nav-tab { font-size: 0.74rem; padding: 8px 4px; flex-direction: column; gap: 3px; min-height: 48px; }
+      .tab-count { font-size: 0.68rem; padding: 1px 6px; }
+      .items-grid { grid-template-columns: 1fr; gap: 8px; }
+      .form-row, .mode-switch-group { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .search-row { flex-direction: column; }
+      .fav-toggle-btn { width: 100%; justify-content: center; }
+      .lcd-number { min-width: 56px; font-size: 1.12rem; padding: 7px 6px; }
+      .patch-card { padding: 10px; gap: 9px; }
+      .patch-name { font-size: 0.88rem; }
+      .icon-btn { width: 32px; height: 32px; }
+      #active-filter-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY HEADER
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <line x1="6" y1="4" x2="6" y2="13" />
+            <line x1="10" y1="4" x2="10" y2="13" />
+            <line x1="14" y1="4" x2="14" y2="13" />
+            <line x1="18" y1="4" x2="18" y2="13" />
+            <line x1="2" y1="13" x2="22" y2="13" />
+          </svg>
+        </div>
+        <div class="brand-title">
+          <div class="brand-top-row">
+           
+            <h1><span id="header-model-name">CT-S500</span> <span class="brand-badge-model">AiX</span></h1>
+          </div>
+          <span class="brand-subtitle">Pełna baza 802 Tonów &amp; 243+50 Rytmów</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+         <a href="../index.html" class="btn btn-sm" title="Wróć do Centrum modułów">
+              <span>← Start</span>
+            </a>
+        <button id="theme-toggle-btn" class="btn btn-sm" type="button" aria-pressed="false" title="Przełącz motyw jasny / ciemny">
+          <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
+          <span id="theme-toggle-label">Ciemny</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTAINER
+       ======================================================================== -->
+  <main class="app-container">
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="tones" role="tab" aria-selected="true">
+        <span>🎹 Tony</span>
+        <span class="tab-count" id="count-tones">802</span>
+      </button>
+      <button class="nav-tab" data-tab="rhythms" role="tab" aria-selected="false">
+        <span>🥁 Rytmy</span>
+        <span class="tab-count" id="count-rhythms">293</span>
+      </button>
+      <button class="nav-tab" data-tab="setlist" role="tab" aria-selected="false">
+        <span>⭐ Setlista</span>
+        <span class="tab-count" id="count-setlist">0</span>
+      </button>
+    </nav>
+
+    <!-- Search & Filters -->
+    <section id="search-section" class="controls-panel">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Numer (1, 36, 765) lub nazwa (STAGE PIANO, BOSSA, SAX)..."
+            autocomplete="off"
+          />
+          <button id="clear-search-btn" class="clear-btn" type="button">Wyczyść</button>
+        </div>
+
+        <button id="fav-filter-btn" class="fav-toggle-btn" type="button" title="Pokaż tylko ulubione">
+          <span>★</span>
+          <span>Ulubione</span>
+        </button>
+      </div>
+
+      <!-- Technical Feature Chips (Visible for Tones) -->
+      <div id="spec-filter-bar" class="spec-filter-bar">
+        <span style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">Cechy AiX:</span>
+        <button class="spec-chip" type="button" data-spec="all">Wszystkie</button>
+        <button class="spec-chip" type="button" data-spec="adv">Advanced Tone</button>
+        <button class="spec-chip" type="button" data-spec="dsp">DSP Tone</button>
+        <button class="spec-chip" type="button" data-spec="layer">Advanced Layer</button>
+        <button class="spec-chip" type="button" data-spec="mono">Mono Mode</button>
+      </div>
+
+      <!-- Horizontal Category Pills -->
+      <div id="category-bar" class="category-bar" role="region" aria-label="Kategorie"></div>
+
+      <div class="results-meta">
+        <span id="results-summary">Wyświetlono 0 pozycji</span>
+        <span id="active-filter-hint">Kliknij kartę, aby dodać notatkę lub dopisać do setlisty</span>
+      </div>
+    </section>
+
+    <!-- Catalog Grid -->
+    <section id="catalog-view">
+      <div id="items-grid" class="items-grid"></div>
+    </section>
+
+    <!-- Setlist View -->
+    <section id="setlist-view" style="display: none;">
+      <div class="setlist-header">
+        <div>
+          <h2 style="margin:0; font-size:1rem;">Setlista Sceniczna &amp; Banki Rejestracji</h2>
+          <span style="font-size:0.76rem; color:var(--text-secondary);">Szybki podgląd numerów patchów, warstw i rytmów podczas gry</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="add-custom-song-btn" class="btn btn-primary btn-sm" type="button">+ Dodaj utwór / kombinację</button>
+        </div>
+      </div>
+      <div id="setlist-container"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MODAL 1: ITEM DETAIL, USER RHYTHM RENAME & PERFORMANCE NOTES
+       ======================================================================== -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <span id="modal-item-num" class="lcd-number tone-num" style="font-size:1.1rem; padding:5px 8px; min-width:54px;">001</span>
+          <div style="min-width:0;">
+            <h3 id="modal-item-name" class="modal-title">STAGE PIANO</h3>
+            <span id="modal-item-meta" style="font-size:0.75rem; color:var(--text-secondary);">PIANO</span>
+          </div>
+        </div>
+        <button class="btn btn-sm" type="button" onclick="closeModal('detail-modal')">✕</button>
+      </div>
+
+      <div id="modal-midi-box" class="midi-spec-box"></div>
+
+      <!-- Editable Name for User Rhythms 244-293 -->
+      <div id="modal-user-rhythm-rename-box" class="form-group" style="display:none;">
+        <label class="form-label" for="modal-user-rhythm-name">Własna nazwa dla slotu User Rhythm (zapisywana w pamięci)</label>
+        <input type="text" id="modal-user-rhythm-name" class="form-control" placeholder="Np. MOJA BALLADA / DISCO POLO / WALTZ PL" maxlength="28" />
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button id="modal-copy-btn" class="btn btn-primary btn-sm" type="button">📋 Kopiuj numer</button>
+        <button id="modal-fav-btn" class="btn btn-sm" type="button">★ Dodaj do ulubionych</button>
+        <button id="modal-setlist-btn" class="btn btn-amber btn-sm" type="button">+ Dodaj do Setlisty</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="modal-note-input">Twoje notatki sceniczne / ustawienia CT-S500</label>
+        <textarea
+          id="modal-note-input"
+          class="form-control"
+          placeholder="Np. Knob 1: Cutoff (+15), Knob 2: Reverb, Layer: 281 WARM STRINGS, Split na F3, Intro 2 + Variation 3..."
+        ></textarea>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px; flex-wrap:wrap;">
+        <button class="btn btn-sm" type="button" onclick="closeModal('detail-modal')">Anuluj</button>
+        <button id="modal-save-note-btn" class="btn btn-primary btn-sm" type="button">💾 Zapisz zmiany</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: BACKUP & RESTORE USER DATA (NOTES, FAVORITES, USER RHYTHMS)
+       ======================================================================== -->
+  <div id="backup-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Kopia Zapasowa Twoich Ustawień (JSON)</h3>
+        <button class="btn btn-sm" type="button" onclick="closeModal('backup-modal')">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:0;">
+        Wszystkie 802 brzmienia i 293 rytmy są już wbudowane w aplikację na stałe. Tutaj możesz wyeksportować lub przywrócić swoje notatki, ulubione, nazwy rytmów użytkownika (244–293) i setlistę.
+      </p>
+      <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+        <button id="export-json-btn" class="btn btn-primary btn-sm" type="button">📤 Pobierz kopię JSON</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="restore-json-text">Przywróć z kopii JSON (wklej zawartość pliku)</label>
+        <textarea id="restore-json-text" class="form-control" placeholder='{"favorites": [...], "notes": {...}}'></textarea>
+        <button id="restore-json-btn" class="btn btn-amber btn-sm" type="button" style="margin-top:8px;">📥 Wczytaj dane z JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: ADD / APPEND / EDIT SONG IN SETLIST
+       ======================================================================== -->
+  <div id="setlist-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="setlist-modal-title" class="modal-title">Nowa pozycja w Setliście / Rejestracji</h3>
+        <button class="btn btn-sm" type="button" onclick="closeModal('setlist-modal')">✕</button>
+      </div>
+
+      <!-- Mode selector when adding a tone/rhythm from detail view -->
+      <div id="setlist-mode-selector" class="form-group" style="display:none;">
+        <label class="form-label">Sposób dodania: <span id="setlist-picked-patch-label" style="color:var(--accent-cyan);"></span></label>
+        <div class="mode-switch-group">
+          <button type="button" id="mode-new-song-btn" class="mode-choice-btn active">➕ Nowy utwór w setliście</button>
+          <button type="button" id="mode-existing-song-btn" class="mode-choice-btn">🧩 Dopisz do istniejącego</button>
+        </div>
+
+        <div id="existing-song-controls" style="display:none;">
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label" for="existing-song-select">Wybierz utwór / bank z setlisty</label>
+            <select id="existing-song-select" class="form-control"></select>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label class="form-label" for="existing-song-slot-select">Wstaw jako slot</label>
+            <select id="existing-song-slot-select" class="form-control">
+              <option value="tone2">🎹 2. Warstwa / Split (Upper 2 / Lower)</option>
+              <option value="tone1">🎹 Ton Główny (Upper 1)</option>
+              <option value="rhythm">🥁 Rytm i Tempo (BPM)</option>
+            </select>
+          </div>
+          <div id="existing-song-preview" class="existing-preview-box"></div>
+        </div>
+      </div>
+
+      <div id="setlist-full-fields">
+        <div class="form-group">
+          <label class="form-label" for="song-title-input">Nazwa utworu / Bank rejestracji</label>
+          <input type="text" id="song-title-input" class="form-control" placeholder="Np. Bank 1-1: Autumn Leaves / Ballada" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="song-tone1-input">Ton Główny (Upper 1)</label>
+            <input type="text" id="song-tone1-input" class="form-control" placeholder="Np. 001 STAGE PIANO" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="song-tone2-input">2. Warstwa / Split (Upper 2 / Lower)</label>
+            <input type="text" id="song-tone2-input" class="form-control" placeholder="Np. 281 WARM STRINGS" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="song-rhythm-input">Rytm i Tempo (BPM)</label>
+            <input type="text" id="song-rhythm-input" class="form-control" placeholder="Np. 084 JAZZ WALTZ (130 BPM)" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="song-note-input">Notatka wykonawcza</label>
+            <input type="text" id="song-note-input" class="form-control" placeholder="Np. Transpozycja -2, Intro 1" />
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px; flex-wrap:wrap;">
+        <button class="btn btn-sm" type="button" onclick="closeModal('setlist-modal')">Anuluj</button>
+        <button id="save-song-btn" class="btn btn-primary btn-sm" type="button">Zapisz w Setliście</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 4: PWA & OFFLINE DIAGNOSTICS
+       ======================================================================== -->
+  <div id="pwa-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title"></h3>
+        <button class="btn btn-sm" type="button" onclick="closeModal('pwa-modal')">✕</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:0;">
+        Aplikacja zawiera kompletną bazę z instrukcji <strong>Casiotone CT-S500</strong> (802 brzmienia + 243 rytmy
+      </p>
+      <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:8px; padding:12px; font-size:0.82rem; display:flex; flex-direction:column; gap:6px;">
+        <div><strong>Połączenie sieciowe:</strong> <span id="diag-online" style="color:var(--accent-emerald);">Aktywne</span></div>
+        <div><strong>Baza wbudowana:</strong> <span style="color:var(--accent-cyan);">802 Tony + 243 Rytmy + 50 User</span></div>
+        <div><strong>Service Worker:</strong> <span id="diag-sw" style="color:var(--accent-amber);">Sprawdzanie...</span></div>
+        <div><strong>Pamięć lokalna (LocalStorage):</strong> <span style="color:var(--accent-emerald);">Dostępna</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       COMPLETE OFFICIAL CASIOTONE CT-S500 DATABASE & APPLICATION LOGIC
+       ======================================================================== -->
+  <script src="./ct_s500_tony_rytmy.js"></script>
+  <script>
+    const { TONE_CATS, RAW_TONES_DATA, RHYTHM_CATS, RAW_RHYTHMS_DATA } = window.CTS500_DATA || {
+      TONE_CATS: [],
+      RAW_TONES_DATA: "",
+      RHYTHM_CATS: [],
+      RAW_RHYTHMS_DATA: ""
+    };
+
+    const ALL_TONES = RAW_TONES_DATA.trim().split("\n").filter(Boolean).map(line => {
+      const [num, name, catIdx, pc, msb, flags = ""] = line.split("|");
+      return {
+        id: "t-" + num,
+        num,
+        name,
+        cat: TONE_CATS[Number(catIdx)] || "Other",
+        pc: Number(pc),
+        msb: Number(msb),
+        dsp: flags.includes("D"),
+        adv: flags.includes("A"),
+        layer: flags.includes("L"),
+        mono: flags.includes("M")
+      };
+    });
+
+    const FACTORY_RHYTHMS = RAW_RHYTHMS_DATA.trim().split("\n").filter(Boolean).map(line => {
+      const [num, name, catIdx] = line.split("|");
+      return {
+        id: "r-" + num,
+        num,
+        name,
+        cat: RHYTHM_CATS[Number(catIdx)] || "Other",
+        isUserSlot: false
+      };
+    });
+
+    const USER_RHYTHM_SLOTS = Array.from({ length: 50 }, (_, idx) => {
+      const num = String(244 + idx).padStart(3, "0");
+      return {
+        id: "r-" + num,
+        num,
+        defaultName: `USER RHYTHM ${idx + 1}`,
+        cat: "User Rhythms",
+        isUserSlot: true
+      };
+    });
+
+    const STORAGE_KEY = "cts500_finder_full_v2";
+    const THEME_STORAGE_KEY = "cts500_hub_theme_preference";
+    const PAGE_SIZE = 120;
+
+    let appState = {
+      activeTab: "tones",
+      searchQuery: "",
+      selectedCategory: "Wszystkie",
+      specFilter: "all",
+      onlyFavorites: false,
+      favorites: ["t-001", "t-003", "t-036", "t-039", "t-100", "r-001", "r-099", "r-145"],
+      notes: {
+        "t-001": "Domyślne brzmienie startowe. Knob 1: Cutoff, Knob 2: Reverb.",
+        "t-036": "Świetne z włączonym przyciskiem DSP (Phaser / Tremolo)."
+      },
+      userRhythmNames: {},
+      setlist: [
+        {
+          id: "song-1",
+          title: "Bank 1-1: Ballada Pop / Piano",
+          tone1: "003 BALLAD PIANO",
+          tone2: "281 WARM STRINGS (Layer)",
+          rhythm: "225 PIANO BALLAD 1",
+          note: "Intro 1 -> Var 1 (zwrotka) -> Var 3 (refren)"
+        },
+        {
+          id: "song-2",
+          title: "Bank 1-2: Bossa Nova & Stage EP",
+          tone1: "036 STAGE E.PIANO",
+          tone2: "212 ACOUSTIC BASS 1 (Split F3)",
+          rhythm: "099 BOSSA NOVA 1",
+          note: "Aktywny DSP Chorus, Sync Start"
+        }
+      ]
+    };
+
+    let visibleLimit = PAGE_SIZE;
+    let currentEditingItem = null;
+
+    let setlistModalContext = {
+      mode: "new",
+      patchLabel: "",
+      patchType: null,
+      editingSongId: null
+    };
+
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute("content", isDark ? "#0f172a" : "#ffffff");
+      }
+
+      const btn = document.getElementById("theme-toggle-btn");
+      const icon = document.getElementById("theme-toggle-icon");
+      const label = document.getElementById("theme-toggle-label");
+
+      if (btn) btn.setAttribute("aria-pressed", String(isDark));
+      if (icon) icon.textContent = isDark ? "☀️" : "🌙";
+      if (label) label.textContent = isDark ? "Jasny" : "Ciemny";
+    }
+
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem(THEME_STORAGE_KEY);
+      } catch (e) {
+        saved = null;
+      }
+      if (saved === "dark" || saved === "light") {
+        applyTheme(saved);
+        return;
+      }
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(prefersDark ? "dark" : "light");
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch (e) {}
+    }
+
+    function readSavedOrSystemTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved === "dark" || saved === "light") return saved;
+      } catch (e) {}
+      return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ? "dark"
+        : "light";
+    }
+
+    window.addEventListener("storage", function (event) {
+      if (event.key === THEME_STORAGE_KEY) {
+        applyTheme(readSavedOrSystemTheme());
+      }
+    });
+
+    window.addEventListener("pageshow", function () {
+      applyTheme(readSavedOrSystemTheme());
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            favorites: Array.isArray(parsed.favorites) ? parsed.favorites : appState.favorites,
+            notes: parsed.notes && typeof parsed.notes === "object" ? parsed.notes : appState.notes,
+            userRhythmNames: parsed.userRhythmNames && typeof parsed.userRhythmNames === "object" ? parsed.userRhythmNames : appState.userRhythmNames,
+            setlist: Array.isArray(parsed.setlist) ? parsed.setlist : appState.setlist
+          };
+        }
+      } catch (e) {
+        console.warn("Błąd odczytu localStorage:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast("⚠️ Brak miejsca w pamięci przeglądarki");
+      }
+    }
+
+    function getAllRhythms() {
+      const userMapped = USER_RHYTHM_SLOTS.map(slot => ({
+        ...slot,
+        name: appState.userRhythmNames[slot.id] || slot.defaultName
+      }));
+      return [...FACTORY_RHYTHMS, ...userMapped];
+    }
+
+    function updateOnlineStatus() {
+      const isOnline = navigator.onLine;
+      const diagOnline = document.getElementById("diag-online");
+      const diagSw = document.getElementById("diag-sw");
+      if (diagOnline) diagOnline.textContent = isOnline ? "Online (baza lokalna gotowa)" : "Offline";
+      if (diagSw) diagSw.textContent = "Zarządzany centralnie przez plik centrum";
+    }
+
+    function updateCounts() {
+      document.getElementById("count-tones").textContent = ALL_TONES.length;
+      document.getElementById("count-rhythms").textContent = getAllRhythms().length;
+      document.getElementById("count-setlist").textContent = appState.favorites.length + appState.setlist.length;
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("category-bar");
+      if (appState.activeTab === "setlist") return;
+
+      const cats = ["Wszystkie", ...(appState.activeTab === "tones" ? TONE_CATS : RHYTHM_CATS)];
+      if (!cats.includes(appState.selectedCategory)) {
+        appState.selectedCategory = "Wszystkie";
+      }
+
+      bar.innerHTML = cats.map(cat => `
+        <button class="cat-pill ${appState.selectedCategory === cat ? "active" : ""}" type="button" data-cat="${escapeHtml(cat)}">
+          ${escapeHtml(cat)}
+        </button>
+      `).join("");
+
+      bar.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          appState.selectedCategory = btn.dataset.cat;
+          visibleLimit = PAGE_SIZE;
+          renderCategories();
+          renderCatalog();
+        });
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("items-grid");
+      const summary = document.getElementById("results-summary");
+      const isTone = appState.activeTab === "tones";
+      const sourceList = isTone ? ALL_TONES : getAllRhythms();
+
+      const rawQuery = appState.searchQuery.trim().toLowerCase();
+      const paddedQuery = /^\d{1,3}$/.test(rawQuery) ? rawQuery.padStart(3, "0") : null;
+
+      const filtered = sourceList.filter(item => {
+        if (appState.onlyFavorites && !appState.favorites.includes(item.id)) return false;
+        if (appState.selectedCategory !== "Wszystkie" && item.cat !== appState.selectedCategory) return false;
+
+        if (isTone && appState.specFilter !== "all") {
+          if (appState.specFilter === "adv" && !item.adv) return false;
+          if (appState.specFilter === "dsp" && !item.dsp) return false;
+          if (appState.specFilter === "layer" && !item.layer) return false;
+          if (appState.specFilter === "mono" && !item.mono) return false;
+        }
+
+        if (rawQuery) {
+          const matchNum = item.num.includes(rawQuery) || (paddedQuery && item.num.includes(paddedQuery));
+          const matchName = item.name.toLowerCase().includes(rawQuery);
+          const matchCat = item.cat.toLowerCase().includes(rawQuery);
+          const matchNote = (appState.notes[item.id] || "").toLowerCase().includes(rawQuery);
+          return matchNum || matchName || matchCat || matchNote;
+        }
+        return true;
+      });
+
+      summary.textContent = `Wyników: ${filtered.length} / ${sourceList.length} ${isTone ? "tonów" : "rytmów"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div style="font-size:2rem;">🎹</div>
+            <h3>Brak wyników dla podanych kryteriów</h3>
+            <p style="font-size:0.85rem; margin-bottom:14px;">Spróbuj wpisać inny numer (np. 1, 36, 765), nazwę lub wyczyść aktywne filtry.</p>
+            <button class="btn btn-primary btn-sm" type="button" onclick="resetFilters()">Resetuj filtry</button>
+          </div>
+        `;
+        return;
+      }
+
+      const slice = filtered.slice(0, visibleLimit);
+
+      let html = slice.map(item => {
+        const isFav = appState.favorites.includes(item.id);
+        const note = appState.notes[item.id];
+        const isUserSlot = !isTone && item.isUserSlot;
+
+        let badgesHtml = `<span class="badge badge-cat">${escapeHtml(item.cat)}</span>`;
+        if (isTone) {
+          if (item.adv) badgesHtml += `<span class="badge badge-aix">Advanced</span>`;
+          if (item.dsp) badgesHtml += `<span class="badge badge-dsp">DSP</span>`;
+          if (item.layer) badgesHtml += `<span class="badge badge-layer">Layer</span>`;
+          if (item.mono) badgesHtml += `<span class="badge badge-mono">Mono</span>`;
+        }
+        if (note) {
+          badgesHtml += `<span class="badge badge-note-ind">📝 Notatka</span>`;
+        }
+
+        return `
+          <article class="patch-card ${note ? "has-note" : ""} ${isUserSlot ? "user-slot" : ""}" data-id="${item.id}">
+            <div class="lcd-number ${isTone ? "tone-num" : "rhythm-num"}">${escapeHtml(item.num)}</div>
+            <div class="patch-info">
+              <div class="patch-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
+              <div class="patch-tags">${badgesHtml}</div>
+            </div>
+            <div class="card-actions" onclick="event.stopPropagation()">
+              <button class="icon-btn ${isFav ? "starred" : ""}" type="button" title="Ulubione" onclick="toggleFavorite('${item.id}')">
+                ${isFav ? "★" : "☆"}
+              </button>
+              <button class="icon-btn" type="button" title="Kopiuj numer" onclick="copyText('${item.num} ${escapeHtml(item.name).replace(/'/g, "\\'")}')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (filtered.length > visibleLimit) {
+        html += `
+          <div class="load-more-wrap">
+            <button class="btn btn-primary" type="button" onclick="loadMoreItems()">
+              Pokaż więcej (wyświetlono ${slice.length} z ${filtered.length})
+            </button>
+          </div>
+        `;
+      }
+
+      grid.innerHTML = html;
+
+      grid.querySelectorAll(".patch-card").forEach(card => {
+        card.addEventListener("click", () => openItemDetail(card.dataset.id));
+      });
+    }
+
+    function loadMoreItems() {
+      visibleLimit += PAGE_SIZE;
+      renderCatalog();
+    }
+
+    function renderSetlistView() {
+      const container = document.getElementById("setlist-container");
+      container.className = "";
+
+      const allItemsMap = new Map();
+      ALL_TONES.forEach(t => allItemsMap.set(t.id, { ...t, type: "tone" }));
+      getAllRhythms().forEach(r => allItemsMap.set(r.id, { ...r, type: "rhythm" }));
+
+      const favObjects = appState.favorites.map(id => allItemsMap.get(id)).filter(Boolean);
+
+      let html = `<h3 style="font-size:0.9rem; color:var(--accent-cyan); margin:0 0 10px 0;">🎼 Utwory i Banki Rejestracji (${appState.setlist.length})</h3>`;
+      if (appState.setlist.length === 0) {
+        html += `<p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:18px;">Brak zapisanych utworów. Kliknij „+ Dodaj utwór / kombinację”, aby zapisać zestaw Ton + Warstwa + Rytm.</p>`;
+      } else {
+        html += appState.setlist.map((song, idx) => `
+          <div class="setlist-item">
+            <div style="flex:1; min-width:200px;">
+              <div style="font-weight:800; font-size:0.98rem; color:var(--text-primary); margin-bottom:6px;">
+                <span style="color:var(--accent-purple); font-family:var(--font-mono);">#${idx + 1}</span> ${escapeHtml(song.title)}
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:5px;">
+                ${song.tone1 ? `<span class="badge badge-aix">🎹 U1: ${escapeHtml(song.tone1)}</span>` : ""}
+                ${song.tone2 ? `<span class="badge badge-dsp">🎹 Warstwa/Split: ${escapeHtml(song.tone2)}</span>` : ""}
+                ${song.rhythm ? `<span class="badge badge-layer">🥁 ${escapeHtml(song.rhythm)}</span>` : ""}
+              </div>
+              ${song.note ? `<div style="font-size:0.78rem; color:var(--accent-emerald);">📝 ${escapeHtml(song.note)}</div>` : ""}
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-sm" type="button" title="Edytuj utwór lub warstwy" onclick="openEditSongModal('${song.id}')">✏️ Edytuj</button>
+              ${idx > 0 ? `<button class="btn btn-sm" type="button" title="Przesuń w górę" onclick="moveSong(${idx}, -1)">↑</button>` : ""}
+              ${idx < appState.setlist.length - 1 ? `<button class="btn btn-sm" type="button" title="Przesuń w dół" onclick="moveSong(${idx}, 1)">↓</button>` : ""}
+              <button class="btn btn-danger btn-sm" type="button" title="Usuń" onclick="deleteSong('${song.id}')">✕</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      html += `<h3 style="font-size:0.9rem; color:var(--accent-amber); margin:18px 0 10px 0;">★ Ulubione – Szybki Wybór (${favObjects.length})</h3>`;
+      if (favObjects.length === 0) {
+        html += `<p style="font-size:0.84rem; color:var(--text-secondary);">Kliknij gwiazdkę (☆) przy dowolnym tonie lub rytmie, aby dodać go tutaj.</p>`;
+      } else {
+        html += `<div class="items-grid">` + favObjects.map(item => {
+          const isTone = item.type === "tone";
+          const note = appState.notes[item.id];
+          return `
+            <article class="patch-card ${note ? "has-note" : ""}" onclick="openItemDetail('${item.id}')">
+              <div class="lcd-number ${isTone ? "tone-num" : "rhythm-num"}">${escapeHtml(item.num)}</div>
+              <div class="patch-info">
+                <div class="patch-name">${escapeHtml(item.name)}</div>
+                <div class="patch-tags">
+                  <span class="badge badge-cat">${isTone ? "TON" : "RYTM"} • ${escapeHtml(item.cat)}</span>
+                </div>
+                ${note ? `<div style="font-size:0.74rem; color:var(--accent-emerald); margin-top:2px;">📝 ${escapeHtml(note)}</div>` : ""}
+              </div>
+              <button class="icon-btn starred" type="button" onclick="event.stopPropagation(); toggleFavorite('${item.id}')" title="Usuń z ulubionych">★</button>
+            </article>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function switchTab(tab) {
+      appState.activeTab = tab;
+      visibleLimit = PAGE_SIZE;
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      const searchSec = document.getElementById("search-section");
+      const catalogView = document.getElementById("catalog-view");
+      const setlistView = document.getElementById("setlist-view");
+      const specBar = document.getElementById("spec-filter-bar");
+
+      if (tab === "setlist") {
+        searchSec.style.display = "none";
+        catalogView.style.display = "none";
+        setlistView.style.display = "block";
+        renderSetlistView();
+      } else {
+        searchSec.style.display = "flex";
+        catalogView.style.display = "block";
+        setlistView.style.display = "none";
+        specBar.style.display = tab === "tones" ? "flex" : "none";
+        renderCategories();
+        renderCatalog();
+      }
+    }
+
+    function toggleFavorite(id) {
+      const idx = appState.favorites.indexOf(id);
+      if (idx === -1) {
+        appState.favorites.push(id);
+        showToast("★ Dodano do ulubionych");
+      } else {
+        appState.favorites.splice(idx, 1);
+        showToast("Usunięto z ulubionych");
+      }
+      saveState();
+      updateCounts();
+      if (appState.activeTab === "setlist") renderSetlistView();
+      else renderCatalog();
+    }
+
+    function resetFilters() {
+      appState.searchQuery = "";
+      appState.selectedCategory = "Wszystkie";
+      appState.specFilter = "all";
+      appState.onlyFavorites = false;
+      visibleLimit = PAGE_SIZE;
+
+      document.getElementById("search-input").value = "";
+      document.getElementById("clear-search-btn").classList.remove("visible");
+      document.getElementById("fav-filter-btn").classList.remove("active");
+      updateSpecChipsUI();
+      renderCategories();
+      renderCatalog();
+    }
+
+    function updateSpecChipsUI() {
+      document.querySelectorAll(".spec-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.spec === appState.specFilter);
+      });
+    }
+
+    function openItemDetail(id) {
+      const tone = ALL_TONES.find(t => t.id === id);
+      const rhythm = getAllRhythms().find(r => r.id === id);
+      const item = tone || rhythm;
+      if (!item) return;
+
+      const type = tone ? "tone" : "rhythm";
+      currentEditingItem = { type, item };
+
+      const numEl = document.getElementById("modal-item-num");
+      numEl.textContent = item.num;
+      numEl.className = `lcd-number ${type === "tone" ? "tone-num" : "rhythm-num"}`;
+
+      document.getElementById("modal-item-name").textContent = item.name;
+      document.getElementById("modal-item-meta").textContent = `${type === "tone" ? "TON" : "RYTM"} • ${item.cat}`;
+
+      const midiBox = document.getElementById("modal-midi-box");
+      if (type === "tone") {
+        const specs = [];
+        if (item.adv) specs.push("✓ Advanced Tone (AiX)");
+        if (item.dsp) specs.push("✓ DSP Tone");
+        if (item.layer) specs.push("✓ Advanced Layer");
+        if (item.mono) specs.push("✓ Mono Mode");
+        midiBox.style.display = "flex";
+        midiBox.innerHTML = `
+          <span>Program Change: <strong>${item.pc}</strong></span>
+          <span>• Bank MSB: <strong>${item.msb}</strong></span>
+          ${specs.length ? `<span>• ${specs.join(" • ")}</span>` : ""}
+        `;
+      } else {
+        midiBox.style.display = "none";
+      }
+
+      const renameBox = document.getElementById("modal-user-rhythm-rename-box");
+      const renameInput = document.getElementById("modal-user-rhythm-name");
+      if (type === "rhythm" && item.isUserSlot) {
+        renameBox.style.display = "block";
+        renameInput.value = appState.userRhythmNames[item.id] || "";
+      } else {
+        renameBox.style.display = "none";
+      }
+
+      document.getElementById("modal-note-input").value = appState.notes[item.id] || "";
+
+      const isFav = appState.favorites.includes(item.id);
+      document.getElementById("modal-fav-btn").textContent = isFav ? "★ W ulubionych" : "☆ Dodaj do ulubionych";
+
+      openModal("detail-modal");
+    }
+
+    function setSetlistModalTabMode(subMode) {
+      const btnNew = document.getElementById("mode-new-song-btn");
+      const btnExisting = document.getElementById("mode-existing-song-btn");
+      const existingControls = document.getElementById("existing-song-controls");
+      const fullFields = document.getElementById("setlist-full-fields");
+      const saveBtn = document.getElementById("save-song-btn");
+
+      if (subMode === "existing" && appState.setlist.length > 0) {
+        setlistModalContext.mode = "append-existing";
+        btnNew.classList.remove("active");
+        btnExisting.classList.add("active");
+        existingControls.style.display = "block";
+        fullFields.style.display = "none";
+        saveBtn.textContent = "🧩 Dopisz do wybranego utworu";
+        populateExistingSongSelect();
+      } else {
+        setlistModalContext.mode = "new-from-patch";
+        btnNew.classList.add("active");
+        btnExisting.classList.remove("active");
+        existingControls.style.display = "none";
+        fullFields.style.display = "block";
+        saveBtn.textContent = "Zapisz w Setliście";
+      }
+    }
+
+    function populateExistingSongSelect() {
+      const select = document.getElementById("existing-song-select");
+      const slotSelect = document.getElementById("existing-song-slot-select");
+
+      select.innerHTML = appState.setlist.map((song, idx) => `
+        <option value="${escapeHtml(song.id)}">#${idx + 1} — ${escapeHtml(song.title)}</option>
+      `).join("");
+
+      if (setlistModalContext.patchType === "rhythm") {
+        slotSelect.value = "rhythm";
+      } else {
+        const firstSong = appState.setlist[0];
+        slotSelect.value = firstSong && firstSong.tone1 ? "tone2" : "tone1";
+      }
+
+      updateExistingSongPreview();
+    }
+
+    function updateExistingSongPreview() {
+      const preview = document.getElementById("existing-song-preview");
+      const songId = document.getElementById("existing-song-select").value;
+      const slot = document.getElementById("existing-song-slot-select").value;
+      const song = appState.setlist.find(s => s.id === songId);
+      if (!song) {
+        preview.innerHTML = "";
+        return;
+      }
+
+      const slotNames = {
+        tone1: "Ton Główny (U1)",
+        tone2: "2. Warstwa / Split (U2/L)",
+        rhythm: "Rytm i Tempo (BPM)"
+      };
+      const currentVal = song[slot] || "(puste)";
+
+      preview.innerHTML = `
+        <div><strong>Obecny skład:</strong> U1: ${escapeHtml(song.tone1 || "—")} • Warstwa/Split: ${escapeHtml(song.tone2 || "—")} • Rytm: ${escapeHtml(song.rhythm || "—")}</div>
+        <div style="margin-top:4px; color:var(--accent-cyan);">
+          Wybrany slot <strong>${slotNames[slot]}</strong> obecnie zawiera: <strong>${escapeHtml(currentVal)}</strong>. Zostanie zastąpiony przez: <strong>${escapeHtml(setlistModalContext.patchLabel)}</strong>.
+        </div>
+      `;
+    }
+
+    function openAddFromPatchModal(type, item) {
+      const patchLabel = `${item.num} ${item.name}`;
+      setlistModalContext = {
+        mode: "new-from-patch",
+        patchLabel,
+        patchType: type,
+        editingSongId: null
+      };
+
+      document.getElementById("setlist-modal-title").textContent = "Dodaj do Setlisty";
+      document.getElementById("setlist-picked-patch-label").textContent = patchLabel;
+
+      const modeSelector = document.getElementById("setlist-mode-selector");
+      const btnExisting = document.getElementById("mode-existing-song-btn");
+
+      if (appState.setlist.length > 0) {
+        modeSelector.style.display = "block";
+        btnExisting.disabled = false;
+        btnExisting.style.opacity = "1";
+        btnExisting.title = "";
+        setSetlistModalTabMode(type === "tone" ? "existing" : "new");
+      } else {
+        modeSelector.style.display = "block";
+        btnExisting.disabled = true;
+        btnExisting.style.opacity = "0.5";
+        btnExisting.title = "Brak istniejących utworów w setliście";
+        setSetlistModalTabMode("new");
+      }
+
+      document.getElementById("song-title-input").value = `Utwór: ${item.name}`;
+      if (type === "tone") {
+        document.getElementById("song-tone1-input").value = patchLabel;
+        document.getElementById("song-rhythm-input").value = "";
+      } else {
+        document.getElementById("song-rhythm-input").value = patchLabel;
+        document.getElementById("song-tone1-input").value = "";
+      }
+      document.getElementById("song-tone2-input").value = "";
+      document.getElementById("song-note-input").value = appState.notes[item.id] || "";
+
+      openModal("setlist-modal");
+    }
+
+    function openCreateCustomSongModal() {
+      setlistModalContext = {
+        mode: "new-custom",
+        patchLabel: "",
+        patchType: null,
+        editingSongId: null
+      };
+
+      document.getElementById("setlist-modal-title").textContent = "Nowa pozycja w Setliście / Rejestracji";
+      document.getElementById("setlist-mode-selector").style.display = "none";
+      document.getElementById("setlist-full-fields").style.display = "block";
+      document.getElementById("save-song-btn").textContent = "Zapisz w Setliście";
+
+      document.getElementById("song-title-input").value = "";
+      document.getElementById("song-tone1-input").value = "";
+      document.getElementById("song-tone2-input").value = "";
+      document.getElementById("song-rhythm-input").value = "";
+      document.getElementById("song-note-input").value = "";
+
+      openModal("setlist-modal");
+    }
+
+    function openEditSongModal(songId) {
+      const song = appState.setlist.find(s => s.id === songId);
+      if (!song) return;
+
+      setlistModalContext = {
+        mode: "edit-song",
+        patchLabel: "",
+        patchType: null,
+        editingSongId: songId
+      };
+
+      document.getElementById("setlist-modal-title").textContent = "Edytuj utwór / kombinację w Setliście";
+      document.getElementById("setlist-mode-selector").style.display = "none";
+      document.getElementById("setlist-full-fields").style.display = "block";
+      document.getElementById("save-song-btn").textContent = "💾 Zapisz zmiany";
+
+      document.getElementById("song-title-input").value = song.title || "";
+      document.getElementById("song-tone1-input").value = song.tone1 || "";
+      document.getElementById("song-tone2-input").value = song.tone2 || "";
+      document.getElementById("song-rhythm-input").value = song.rhythm || "";
+      document.getElementById("song-note-input").value = song.note || "";
+
+      openModal("setlist-modal");
+    }
+
+    function moveSong(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= appState.setlist.length) return;
+      const temp = appState.setlist[index];
+      appState.setlist[index] = appState.setlist[target];
+      appState.setlist[target] = temp;
+      saveState();
+      renderSetlistView();
+    }
+
+    function deleteSong(id) {
+      appState.setlist = appState.setlist.filter(s => s.id !== id);
+      saveState();
+      updateCounts();
+      renderSetlistView();
+      showToast("Usunięto pozycję z setlisty");
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(`📋 Skopiowano: ${text}`))
+          .catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(`📋 Skopiowano: ${text}`);
+      } catch (e) {
+        showToast("Nie udało się skopiować");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      loadState();
+      updateOnlineStatus();
+      window.addEventListener("online", updateOnlineStatus);
+      window.addEventListener("offline", updateOnlineStatus);
+      updateCounts();
+      updateSpecChipsUI();
+      renderCategories();
+      renderCatalog();
+
+      document.getElementById("theme-toggle-btn").addEventListener("click", toggleTheme);
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      const searchInput = document.getElementById("search-input");
+      const clearBtn = document.getElementById("clear-search-btn");
+      searchInput.addEventListener("input", (e) => {
+        appState.searchQuery = e.target.value;
+        visibleLimit = PAGE_SIZE;
+        clearBtn.classList.toggle("visible", appState.searchQuery.length > 0);
+        renderCatalog();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        appState.searchQuery = "";
+        searchInput.value = "";
+        visibleLimit = PAGE_SIZE;
+        clearBtn.classList.remove("visible");
+        searchInput.focus();
+        renderCatalog();
+      });
+
+      const favBtn = document.getElementById("fav-filter-btn");
+      favBtn.addEventListener("click", () => {
+        appState.onlyFavorites = !appState.onlyFavorites;
+        visibleLimit = PAGE_SIZE;
+        favBtn.classList.toggle("active", appState.onlyFavorites);
+        renderCatalog();
+      });
+
+      document.querySelectorAll(".spec-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          appState.specFilter = chip.dataset.spec;
+          visibleLimit = PAGE_SIZE;
+          updateSpecChipsUI();
+          renderCatalog();
+        });
+      });
+
+      document.getElementById("modal-copy-btn").addEventListener("click", () => {
+        if (currentEditingItem) {
+          copyText(`${currentEditingItem.item.num} ${currentEditingItem.item.name}`);
+        }
+      });
+
+      document.getElementById("modal-fav-btn").addEventListener("click", () => {
+        if (!currentEditingItem) return;
+        toggleFavorite(currentEditingItem.item.id);
+        const isFav = appState.favorites.includes(currentEditingItem.item.id);
+        document.getElementById("modal-fav-btn").textContent = isFav ? "★ W ulubionych" : "☆ Dodaj do ulubionych";
+      });
+
+      document.getElementById("modal-setlist-btn").addEventListener("click", () => {
+        if (!currentEditingItem) return;
+        const { type, item } = currentEditingItem;
+        closeModal("detail-modal");
+        openAddFromPatchModal(type, item);
+      });
+
+      document.getElementById("modal-save-note-btn").addEventListener("click", () => {
+        if (!currentEditingItem) return;
+        const { type, item } = currentEditingItem;
+
+        if (type === "rhythm" && item.isUserSlot) {
+          const customName = document.getElementById("modal-user-rhythm-name").value.trim().toUpperCase();
+          if (customName) {
+            appState.userRhythmNames[item.id] = customName;
+          } else {
+            delete appState.userRhythmNames[item.id];
+          }
+        }
+
+        const noteVal = document.getElementById("modal-note-input").value.trim();
+        if (noteVal) {
+          appState.notes[item.id] = noteVal;
+        } else {
+          delete appState.notes[item.id];
+        }
+
+        saveState();
+        closeModal("detail-modal");
+        if (appState.activeTab === "setlist") renderSetlistView();
+        else renderCatalog();
+        showToast("💾 Zapisano zmiany w pamięci offline");
+      });
+
+      const exportBtn = document.getElementById("export-json-btn");
+      if (exportBtn) {
+        exportBtn.addEventListener("click", () => {
+          const data = {
+            favorites: appState.favorites,
+            notes: appState.notes,
+            userRhythmNames: appState.userRhythmNames,
+            setlist: appState.setlist
+          };
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "ct-s500-user-backup.json";
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast("📤 Pobrano kopię zapasową JSON");
+        });
+      }
+
+      const restoreBtn = document.getElementById("restore-json-btn");
+      if (restoreBtn) {
+        restoreBtn.addEventListener("click", () => {
+          const raw = document.getElementById("restore-json-text").value.trim();
+          if (!raw) { showToast("⚠️ Wklej zawartość pliku JSON"); return; }
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed.favorites) appState.favorites = parsed.favorites;
+            if (parsed.notes) appState.notes = parsed.notes;
+            if (parsed.userRhythmNames) appState.userRhythmNames = parsed.userRhythmNames;
+            if (parsed.setlist) appState.setlist = parsed.setlist;
+            saveState();
+            updateCounts();
+            closeModal("backup-modal");
+            if (appState.activeTab === "setlist") renderSetlistView();
+            else renderCatalog();
+            showToast("✅ Przywrócono ustawienia użytkownika");
+          } catch (e) {
+            showToast("⚠️ Nieprawidłowy format JSON");
+          }
+        });
+      }
+
+      document.getElementById("add-custom-song-btn").addEventListener("click", openCreateCustomSongModal);
+
+      document.getElementById("mode-new-song-btn").addEventListener("click", () => {
+        setSetlistModalTabMode("new");
+      });
+
+      document.getElementById("mode-existing-song-btn").addEventListener("click", () => {
+        if (appState.setlist.length === 0) return;
+        setSetlistModalTabMode("existing");
+      });
+
+      document.getElementById("existing-song-select").addEventListener("change", updateExistingSongPreview);
+      document.getElementById("existing-song-slot-select").addEventListener("change", updateExistingSongPreview);
+
+      document.getElementById("save-song-btn").addEventListener("click", () => {
+        if (setlistModalContext.mode === "append-existing") {
+          const songId = document.getElementById("existing-song-select").value;
+          const slot = document.getElementById("existing-song-slot-select").value;
+          const targetSong = appState.setlist.find(s => s.id === songId);
+          if (!targetSong) {
+            showToast("⚠️ Wybierz utwór z listy");
+            return;
+          }
+          targetSong[slot] = setlistModalContext.patchLabel;
+          saveState();
+          updateCounts();
+          closeModal("setlist-modal");
+          if (appState.activeTab === "setlist") renderSetlistView();
+          showToast(`🧩 Dopisano ${setlistModalContext.patchLabel} do „${targetSong.title}”`);
+          return;
+        }
+
+        const title = document.getElementById("song-title-input").value.trim();
+        if (!title) { showToast("⚠️ Podaj nazwę utworu lub banku"); return; }
+
+        if (setlistModalContext.mode === "edit-song" && setlistModalContext.editingSongId) {
+          const idx = appState.setlist.findIndex(s => s.id === setlistModalContext.editingSongId);
+          if (idx !== -1) {
+            appState.setlist[idx] = {
+              ...appState.setlist[idx],
+              title,
+              tone1: document.getElementById("song-tone1-input").value.trim(),
+              tone2: document.getElementById("song-tone2-input").value.trim(),
+              rhythm: document.getElementById("song-rhythm-input").value.trim(),
+              note: document.getElementById("song-note-input").value.trim()
+            };
+            saveState();
+            updateCounts();
+            closeModal("setlist-modal");
+            renderSetlistView();
+            showToast("💾 Zaktualizowano utwór w Setliście");
+          }
+          return;
+        }
+
+        appState.setlist.push({
+          id: `song-${Date.now()}`,
+          title,
+          tone1: document.getElementById("song-tone1-input").value.trim(),
+          tone2: document.getElementById("song-tone2-input").value.trim(),
+          rhythm: document.getElementById("song-rhythm-input").value.trim(),
+          note: document.getElementById("song-note-input").value.trim()
+        });
+        saveState();
+        updateCounts();
+        closeModal("setlist-modal");
+        if (appState.activeTab === "setlist") renderSetlistView();
+        showToast("🎼 Dodano do Setlisty");
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) backdrop.classList.remove("open");
+        });
+      });
+    });
+  </script>
+</body>
+</html>

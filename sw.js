@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cts500-central-v4.1';
+const CACHE_NAME = 'cts500-central-v4.2';
 const CORE_ASSETS = [
   './akordy.html',
   './ct_s500_active_dsp.html',
@@ -8,8 +8,16 @@ const CORE_ASSETS = [
   './ct_s500_tony_rytmy.html',
   './cts500_tony_rytmy.js',
   './ct_s500_tryby_akordow.html',
+  './icon-192.png',
+  './icon-512.png',
   './index.html',
-  './metronome.html'
+  './manifest.webmanifest',
+  './metronome.html',
+  './ctk_900_tony_rytmy.html',
+  './ctk_900_tony_rytmy.js',
+  './cts500_mapa_galek.html',
+  './cts500_arp_harmonize.html',
+  './cts500_wu_bt10.html'
 ];
 
 self.addEventListener('install', (event) => {

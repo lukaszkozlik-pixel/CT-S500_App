@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cts500_hub_theme_preference');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <title>CT-S500 | Instrukcja: Obsługa i używanie WU-BT10</title>
+  <style>
+    :root {
+      --bg-base: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-input: #f8fafc;
+      --border-subtle: #cbd5e1;
+      --border-focus: #0284c7;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-amber: #d97706;
+      --accent-cyan: #0284c7;
+      --accent-emerald: #059669;
+      --header-bg: rgba(255, 255, 255, 0.95);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    html[data-theme="dark"] {
+      --bg-base: #090e1a;
+      --bg-surface: #0f172a;
+      --bg-card: #162035;
+      --bg-card-hover: #1e2b47;
+      --bg-input: #0b1120;
+      --border-subtle: #24324d;
+      --border-focus: #38bdf8;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-amber: #f59e0b;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --header-bg: rgba(15, 23, 42, 0.95);
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-row h1 { margin: 0; font-size: 1.04rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+    .badge-model { background: var(--accent-cyan); color: #fff; font-size: 0.66rem; font-weight: 900; padding: 2px 6px; border-radius: 5px; }
+    .subtitle { font-size: 0.75rem; color: var(--text-secondary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--border-focus); background: var(--bg-card-hover); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 14px 72px 14px; }
+
+    .intro-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-cyan);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .intro-box h2 { margin: 0 0 6px 0; font-size: 1rem; color: var(--accent-cyan); }
+    .intro-box p { margin: 0; font-size: 0.88rem; color: var(--text-secondary); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .card h2 { margin: 0 0 8px 0; font-size: 1rem; color: var(--accent-cyan); }
+    .card ol, .card ul { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 0.86rem; }
+    .card li { margin-bottom: 6px; }
+    .explain { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-subtle); font-size: 0.82rem; color: var(--text-secondary); }
+
+    .checklist-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .checklist-box h2 { margin: 0 0 10px 0; font-size: 1rem; }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .check-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent-cyan); }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <div class="brand-row">
+        
+          <h1>Instrukcja: Obsługa WU-BT10 <span class="badge-model">BLUETOOTH</span></h1>
+        </div>
+        <div class="subtitle">Krok po kroku: Bluetooth Audio i MIDI LE, wyjaśnienia działania, rozwiązywanie problemów</div>
+      </div>
+      <div class="header-actions" style="display:flex; align-items:center; gap:6px;">
+        <a href="../index.html" class="btn">← start</a>
+        <button id="theme-toggle-btn" class="btn" type="button" aria-pressed="false">
+          <span id="theme-toggle-icon">🌙</span>
+          <span id="theme-toggle-label">Ciemny</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-box">
+      <h2>📘 Co daje adapter WU-BT10 w CT-S500?</h2>
+      <p>Adapter <strong>WU-BT10</strong> (wpinany do portu USB typu A) dodaje bezprzewodową łączność <strong>Bluetooth Audio</strong> (odtwarzanie podkładów/muzyki z telefonu lub tabletu przez instrument) oraz <strong>Bluetooth MIDI LE</strong> (komunikacja z aplikacjami muzycznymi i DAW bez kabla MIDI).</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>🔊 1. Instrukcja: Bluetooth Audio (podkłady i muzyka)</h2>
+        <ol>
+          <li>Wsuń adapter <strong>WU-BT10</strong> w port USB-A na panelu CT-S500 i włącz instrument.</li>
+          <li>Uruchom tryb parowania Bluetooth Audio w instrumencie/adapterze.</li>
+          <li>W ustawieniach Bluetooth telefonu lub tabletu wybierz <strong>WU-BT10 Audio</strong>.</li>
+          <li>Włącz odtwarzanie – dźwięk popłynie z głośników CT-S500 (lub gniazd liniowych / słuchawek).</li>
+        </ol>
+        <div class="explain"><strong>Dlaczego warto tak robić:</strong> nie potrzebujesz dodatkowego kabla AUX, a głośność podkładu możesz wygodnie kontrolować z poziomu telefonu lub tabletu.</div>
+      </section>
+
+      <section class="card">
+        <h2>🎹 2. Instrukcja: Bluetooth MIDI (aplikacje i sterowanie)</h2>
+        <ol>
+          <li>Upewnij się, że Bluetooth w telefonie, tablecie lub komputerze jest włączony.</li>
+          <li>Otwórz aplikację muzyczną (np. <em>Casio Music Space</em>, aplikację do nauki gry lub DAW) i w jej ustawieniach MIDI wybierz <strong>WU-BT10 MIDI</strong>.</li>
+          <li>Sprawdź, czy gra na klawiaturze wywołuje reakcję w aplikacji lub czy aplikacja steruje instrumentem.</li>
+        </ol>
+        <div class="explain"><strong>Ważne wyjaśnienie:</strong> w systemach mobilnych połączenie MIDI LE często zestawia się bezpośrednio wewnątrz aplikacji muzycznej, a nie tylko w głównym menu Bluetooth systemu.</div>
+      </section>
+
+      <section class="card">
+        <h2>💡 3. Praktyczne scenariusze użycia</h2>
+        <ul>
+          <li><strong>Gra z podkładem (backing track):</strong> puszczasz podkład z telefonu/tabletu i grasz na żywo w tonacji utworu.</li>
+          <li><strong>Wygodna edycja na większym ekranie:</strong> używasz aplikacji na tablecie do podglądu i zmiany ustawień.</li>
+          <li><strong>Ćwiczenia w ciszy:</strong> podłączasz słuchawki do CT-S500, dzięki czemu słyszysz naraz podkład z Bluetooth i swój instrument.</li>
+        </ul>
+        <div class="explain"><strong>Wskazówka:</strong> przed startem wycisz powiadomienia/alarmy w telefonie, aby dźwięk powiadomienia nie wszedł nagle w nagłośnienie.</div>
+      </section>
+
+      <section class="card">
+        <h2>🛠️ 4. Rozwiązywanie najczęstszych problemów</h2>
+        <ul>
+          <li><strong>Brak dźwięku z Bluetooth Audio:</strong> sprawdź głośność w telefonie/tablecie oraz czy połączono profil Audio, a nie tylko MIDI.</li>
+          <li><strong>Zrywanie lub brak widoczności adaptera:</strong> upewnij się, że WU-BT10 jest dociśnięty w porcie USB-A i spróbuj ponownego parowania.</li>
+          <li><strong>Opóźnienie (latencja):</strong> bezprzewodowe audio ma naturalne opóźnienie – świetnie nadaje się do odtwarzania podkładów, ale do odsłuchu granych dźwięków w czasie rzeczywistym lepszy jest kabel lub lokalny dźwięk instrumentu.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="checklist-box">
+      <h2>✅ Checklista przed graniem z WU-BT10</h2>
+      <div id="checklist-items"></div>
+    </section>
+  </main>
+
+  <script>
+    const THEME_KEY = 'cts500_hub_theme_preference';
+    const CHECK_KEY = 'cts500_wubt10_checklist_v1';
+
+    const CHECKLIST = [
+      'Adapter WU-BT10 jest stabilnie wpięty w port USB-A przed włączeniem zasilania/parowania',
+      'Głośność w telefonie/tablecie ustawiona na ok. 60–75% przed puszczeniem podkładu',
+      'Wyłączone dźwięki powiadomień/SMS w telefonie (aby nie weszły w głośniki podczas gry)',
+      'Sparowano profil Audio (do podkładów) i/lub MIDI (do aplikacji/DAW)',
+      'Sprawdzony balans głośności podkładu Bluetooth względem brzmień CT-S500'
+    ];
+
+    let checkedState = [];
+
+    function loadChecks() {
+      try {
+        const raw = localStorage.getItem(CHECK_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) checkedState = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function saveChecks() {
+      try { localStorage.setItem(CHECK_KEY, JSON.stringify(checkedState)); } catch (e) {}
+    }
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      document.getElementById('theme-toggle-btn').setAttribute('aria-pressed', String(isDark));
+      document.getElementById('theme-toggle-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-toggle-label').textContent = isDark ? 'Jasny' : 'Ciemny';
+    }
+
+    function readTheme() {
+      try {
+        const s = localStorage.getItem(THEME_KEY);
+        if (s === 'dark' || s === 'light') return s;
+      } catch (e) {}
+      return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-items');
+      container.innerHTML = CHECKLIST.map((label, idx) => {
+        const checked = checkedState.includes(idx);
+        return `
+          <label class="check-item">
+            <input type="checkbox" data-idx="${idx}" ${checked ? 'checked' : ''} />
+            <span>${label}</span>
+          </label>
+        `;
+      }).join('');
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const idx = Number(e.target.dataset.idx);
+          if (e.target.checked) {
+            if (!checkedState.includes(idx)) checkedState.push(idx);
+          } else {
+            checkedState = checkedState.filter(i => i !== idx);
+          }
+          saveChecks();
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(readTheme());
+      loadChecks();
+      renderChecklist();
+
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === THEME_KEY) applyTheme(readTheme());
+      });
+    });
+  </script>
+</body>
+</html>

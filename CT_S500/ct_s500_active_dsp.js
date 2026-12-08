@@ -1016,7 +1016,7 @@ const DSP_GUIDE_DATA = {
             <p class="dsp-subtitle">101 pozycji wyboru (1: Tone + 100 presetów), 25 modułów, parametry (Delay, Drive i in.), 127 typów Amp Cab, receptury i obsługa panelu.</p>
           </div>
           <div class="dsp-actions">
-            <a href="${escapeAttr(indexUrl)}" id="dspIndexLink" class="dsp-action-btn dsp-link-btn" title="Wróć do modułów.html">← Moduły</a>
+            <a href="${escapeAttr(indexUrl)}" id="dspIndexLink" class="dsp-action-btn dsp-link-btn" title="Wróć do modułów.html">← Start</a>
         
             <button type="button" id="dspThemeBtn" class="dsp-action-btn" title="Przełącz motyw jasny/ciemny">${themeBtnLabel}</button>
           </div>

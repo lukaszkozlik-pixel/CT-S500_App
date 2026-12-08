@@ -416,7 +416,7 @@
             <p class="met-subtitle">${escapeHtml(METRONOME_DATA.subtitle)}</p>
           </div>
           <div class="met-actions">
-            <a href="${escapeHtml(indexUrl)}" class="met-btn">← Index</a>
+            <a href="${escapeHtml(indexUrl)}" class="met-btn">← Start</a>
             <button type="button" id="metThemeBtn" class="met-btn" aria-pressed="${!isDark}">${themeLabel}</button>
           </div>
         </header>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cts500_hub_theme_preference');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <title>CT-S500 | Instrukcja: Sampling (AUDIO IN / Bluetooth)</title>
+  <style>
+    :root {
+      --bg-base: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-input: #f8fafc;
+      --bg-lcd-well: #0f172a;
+      --border-subtle: #cbd5e1;
+      --border-focus: #0284c7;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-amber: #d97706;
+      --accent-amber-glow: rgba(217, 119, 6, 0.14);
+      --accent-cyan: #0284c7;
+      --accent-cyan-glow: rgba(2, 132, 199, 0.14);
+      --accent-emerald: #059669;
+      --accent-rose: #e11d48;
+      --header-bg: rgba(255, 255, 255, 0.95);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    html[data-theme="dark"] {
+      --bg-base: #090e1a;
+      --bg-surface: #0f172a;
+      --bg-card: #162035;
+      --bg-card-hover: #1e2b47;
+      --bg-input: #0b1120;
+      --bg-lcd-well: #070b14;
+      --border-subtle: #24324d;
+      --border-focus: #38bdf8;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-amber: #f59e0b;
+      --accent-amber-glow: rgba(245, 158, 11, 0.18);
+      --accent-cyan: #38bdf8;
+      --accent-cyan-glow: rgba(56, 189, 248, 0.16);
+      --accent-emerald: #10b981;
+      --accent-rose: #fb7185;
+      --header-bg: rgba(15, 23, 42, 0.95);
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.58;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-row h1 { margin: 0; font-size: 1.04rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+    .badge-model { background: var(--accent-rose); color: #fff; font-size: 0.66rem; font-weight: 900; padding: 2px 6px; border-radius: 5px; }
+    .subtitle { font-size: 0.75rem; color: var(--text-secondary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--border-focus); background: var(--bg-card-hover); }
+    .btn-primary { background: var(--accent-cyan); color: #fff; border-color: var(--accent-cyan); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 14px 72px 14px; }
+
+    .specs-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .spec-tile {
+      background: var(--bg-lcd-well);
+      color: #f8fafc;
+      border: 1px solid #1e293b;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .spec-label { font-family: var(--font-mono); font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; }
+    .spec-val { font-family: var(--font-mono); font-size: 1rem; font-weight: 800; color: #38bdf8; margin-top: 2px; }
+    .spec-sub { font-size: 0.76rem; color: #cbd5e1; margin-top: 2px; }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .mode-btn.active {
+      background: var(--accent-cyan-glow);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .manual-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .manual-section h2 {
+      margin: 0 0 6px 0;
+      font-size: 1.12rem;
+      color: var(--accent-cyan);
+    }
+
+    .lead {
+      margin: 0 0 16px 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 0.85rem;
+      background: var(--bg-lcd-well);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 6px 10px;
+      border-radius: 8px;
+      min-width: 68px;
+      text-align: center;
+    }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin: 0 0 4px 0;
+    }
+
+    .step-body {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .lcd-cmd {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-lcd-well);
+      color: #38bdf8;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin: 2px 0;
+    }
+
+    .note-callout {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--accent-amber-glow);
+      border-left: 3px solid var(--accent-amber);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .info-card h3 { margin: 0 0 8px 0; font-size: 0.96rem; color: var(--accent-cyan); }
+    .info-card p, .info-card ul { margin: 0; font-size: 0.85rem; color: var(--text-secondary); }
+    .info-card ul { padding-left: 18px; }
+    .info-card li { margin-bottom: 5px; }
+
+    .notes-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .notes-box label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; text-transform: uppercase; }
+    .notes-box textarea {
+      width: 100%;
+      min-height: 82px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--bg-lcd-well);
+      color: #f8fafc;
+      border: 1px solid var(--accent-cyan);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: all 0.22s ease;
+      z-index: 100;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <div class="brand-row">
+          
+          <h1>Instrukcja: Sampling (AUDIO IN / Bluetooth) <span class="badge-model">CT-S500</span></h1>
+        </div>
+        <div class="subtitle">Nagrywanie własnych dźwięków na klawiaturę: brzmienie melodyczne (801) i zestaw perkusyjny (802)</div>
+      </div>
+      <div class="header-actions" style="display:flex; align-items:center; gap:6px;">
+        <a href="../index.html" class="btn">← start</a>
+        <button id="theme-toggle-btn" class="btn" type="button" aria-pressed="false">
+          <span id="theme-toggle-icon">🌙</span>
+          <span id="theme-toggle-label">Ciemny</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="specs-bar">
+      <div class="spec-tile">
+        <div class="spec-label">Tone 801 • Sampling Melody</div>
+        <div class="spec-val">maks. ok. 10 sek.</div>
+        <div class="spec-sub">1 brzmienie melodyczne grane chromatycznie na klawiaturze</div>
+      </div>
+      <div class="spec-tile">
+        <div class="spec-label">Tone 802 • Sampling Drum</div>
+        <div class="spec-val">maks. ok. 3 sek. / próbkę</div>
+        <div class="spec-sub">1 zestaw perkusyjny (próbki przypisywane do klawiszy)</div>
+      </div>
+      <div class="spec-tile">
+        <div class="spec-label">Jakość i format zapisu</div>
+        <div class="spec-val">44.1 kHz / 16-bit Stereo</div>
+        <div class="spec-sub">Obsługa pętli (Loop) i regulacji punktu startu/końca</div>
+      </div>
+      <div class="spec-tile">
+        <div class="spec-label">Źródła sygnału</div>
+        <div class="spec-val">AUDIO IN lub Bluetooth</div>
+        <div class="spec-sub">Gniazdo mini-jack stereo 3,5 mm lub adapter WU-BT10</div>
+      </div>
+    </section>
+
+    <div class="mode-switch" role="tablist">
+      <button id="btn-mode-prep" class="mode-btn active" type="button">1️⃣ Przygotowanie źródła (AUDIO IN / BT)</button>
+      <button id="btn-mode-melody" class="mode-btn" type="button">2️⃣ Nagrywanie Melody (Tone 801)</button>
+      <button id="btn-mode-drum" class="mode-btn" type="button">3️⃣ Nagrywanie Drum Set (Tone 802)</button>
+      <button id="btn-mode-edit" class="mode-btn" type="button">4️⃣ Edycja, Loop i ważne ograniczenia</button>
+    </div>
+
+    <section id="content-area" class="manual-section"></section>
+
+    <section class="grid-2">
+      <article class="info-card">
+        <h3>💡 Jak najlepiej nagrywać próbkę z telefonu (praktyczny patent)</h3>
+        <ul>
+          <li>Nagraj krótki dźwięk dyktafonem lub kamerą w smartfonie (np. pojedynczy dźwięk głosu, stuknięcie, riff syntezatora).</li>
+          <li>Połącz telefon z CT-S500 przez <strong>WU-BT10 (Bluetooth Audio)</strong> lub kabel <strong>AUDIO IN</strong>.</li>
+          <li>Ustaw w instrumencie tryb oczekiwania na sygnał – nagrywanie wystartuje automatycznie w momencie wykrycia dźwięku, dzięki czemu nie nagrasz pustej ciszy na początku.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h3>⚠️ O czym trzeba pamiętać (wg instrukcji CT-S500)</h3>
+        <ul>
+          <li><strong>Nadpisywanie próbek:</strong> instrument przechowuje <strong>1 brzmienie Sampling Melody (nr 801)</strong> oraz <strong>1 zestaw Sampling Drum (nr 802)</strong>. Nagranie nowej próbki zastępuje poprzednią w danym slocie.</li>
+          <li><strong>Prawa autorskie:</strong> nagrane próbki są przeznaczone wyłącznie do użytku osobistego.</li>
+          <li><strong>Poziom sygnału:</strong> zbyt głośny sygnał z telefonu spowoduje przesterowanie próbki, a zbyt cichy – szumy przy podgłaśnianiu.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="notes-box">
+      <label for="sampling-notes">Twoje notatki do samplowania (np. numery ulubionych próbek, poziomy głośności)</label>
+      <textarea id="sampling-notes" placeholder="Np. Głośność w telefonie przy samplowaniu po Bluetooth: ok. 70%. Do głosu najlepiej sprawdza się Sampling Melody (801) z włączonym Loop..."></textarea>
+      <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+        <button id="save-notes-btn" class="btn btn-primary" type="button">💾 Zapisz notatkę</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const THEME_KEY = 'cts500_hub_theme_preference';
+    const NOTES_KEY = 'cts500_sampling_notes_v1';
+
+    const SECTIONS = {
+      prep: {
+        title: 'Etap 1: Podłączenie i przygotowanie źródła dźwięku (AUDIO IN lub Bluetooth)',
+        lead: 'CT-S500 nie ma wbudowanego mikrofonu – próbki nagrywa z sygnału wchodzącego przez gniazdo AUDIO IN lub bezprzewodowo przez adapter Bluetooth WU-BT10.',
+        steps: [
+          {
+            num: 'KROK 1',
+            title: 'Wybierz sposób doprowadzenia dźwięku',
+            body: '<strong>Opcja A (Przewodowo – AUDIO IN):</strong> podłącz odtwarzacz, telefon, tablet lub mikser kablem stereo mini-jack 3,5 mm do gniazda <span class="lcd-cmd">AUDIO IN</span> z tyłu instrumentu.<br><strong>Opcja B (Bezprzewodowo – Bluetooth):</strong> wepnij adapter <span class="lcd-cmd">WU-BT10</span> w port USB-A i sparuj urządzenie źródłowe jako <strong>WU-BT10 Audio</strong>.',
+            note: 'Wyjaśnienie: połączenie kablem AUDIO IN daje zerowe opóźnienie i najwyższą stabilność poziomu, natomiast Bluetooth pozwala błyskawicznie zsamplować dowolny dźwięk z telefonu bez szukania kabla.'
+          },
+          {
+            num: 'KROK 2',
+            title: 'Ustaw głośność urządzenia źródłowego',
+            body: 'Odtwórz na próbę dźwięk na telefonie/odtwarzaczu i ustaw jego głośność na około <strong>65–80%</strong>. Dźwięk powinien być wyraźnie słyszalny w głośnikach CT-S500, ale czysty (bez charczenia).',
+            note: 'Wskazówka: przed rozpoczęciem nagrywania wyłącz w telefonie dźwięki powiadomień, aby nie nagrały się w tle próbki.'
+          },
+          {
+            num: 'KROK 3',
+            title: 'Otwórz menu funkcji (MENU)',
+            body: 'Na panelu CT-S500 naciśnij przycisk <span class="lcd-cmd">MENU</span>, a następnie pokrętłem lub przyciskami nawigacji przejdź do pozycji <span class="lcd-cmd">Sampling</span> i zatwierdź przyciskiem <span class="lcd-cmd">ENTER</span>.',
+            note: 'W menu Sampling zobaczysz wybór pomiędzy nagrywaniem brzmienia melodycznego (Melody) a zestawu perkusyjnego (Drum).'
+          }
+        ]
+      },
+      melody: {
+        title: 'Etap 2: Nagrywanie brzmienia melodycznego – Sampling Melody (Tone 801)',
+        lead: 'Tryb Sampling Melody rejestruje pojedynczy dźwięk (do ok. 10 sekund) i rozkłada go na całej klawiaturze – wyższe klawisze grają próbkę szybciej i wyżej, a niższe wolniej i niżej.',
+        steps: [
+          {
+            num: 'KROK 1',
+            title: 'Wybierz tryb Sampling Melody',
+            body: 'W menu <span class="lcd-cmd">Sampling</span> wybierz <span class="lcd-cmd">Melody</span> (lub w trybie wyboru brzmień przejdź na koniec listy tonów do numeru <span class="lcd-cmd">801 SAMPLING MELODY</span> i wejdź w tryb nagrywania).',
+            note: 'Wyjaśnienie: Tone 801 jest stałym miejscem w pamięci instrumentu przeznaczonym na Twoje brzmienie melodyczne z samplera.'
+          },
+          {
+            num: 'KROK 2',
+            title: 'Uzbrój nagrywanie (Standby / Record Ready)',
+            body: 'Naciśnij przycisk nagrywania / zatwierdzenia na ekranie samplingu. Instrument przejdzie w stan gotowości (oczekiwania na sygnał audio) – na wyświetlaczu pojawi się wskaźnik poziomu wejściowego.',
+            note: 'Dzięki funkcji automatycznego wyzwalania nagrywanie nie ruszy dopóki nie pojawi się dźwięk – masz czas, aby spokojnie nacisnąć Play w telefonie.'
+          },
+          {
+            num: 'KROK 3',
+            title: 'Odtwórz dźwięk źródłowy',
+            body: 'Uruchom odtwarzanie w telefonie lub urządzeniu podpiętym do AUDIO IN. CT-S500 automatycznie rozpocznie rejestrację i będzie nagrywać do momentu zatrzymania przez Ciebie lub osiągnięcia limitu <strong>ok. 10 sekund</strong>.',
+            note: 'Wskazówka: jeśli nagrywasz pojedynczą nutę (np. głos „aaah” lub dźwięk syntezatora), najlepiej nagrać dźwięk o stałej wysokości – wtedy wszystkie klawisze będą stroić zgodnie ze skalą.'
+          },
+          {
+            num: 'KROK 4',
+            title: 'Zakończ i przetestuj na klawiaturze',
+            body: 'Naciśnij przycisk zatrzymania (Stop / Enter), aby zakończyć rejestrację. Po chwili przetwarzania wybierz brzmienie <span class="lcd-cmd">801 SAMPLING MELODY</span> i zagraj na klawiaturze.',
+            note: 'Próbka jest zapisywana w pamięci nieulotnej instrumentu – pozostanie dostępna także po wyłączeniu zasilania.'
+          }
+        ]
+      },
+      drum: {
+        title: 'Etap 3: Nagrywanie zestawu perkusyjnego – Sampling Drum (Tone 802)',
+        lead: 'Tryb Sampling Drum pozwala przypisać osobne krótkie próbki (do ok. 3 sekund każda) do poszczególnych klawiszy klawiatury – tworząc własny zestaw perkusyjny lub bank efektów SFX (jingle, okrzyki, perka).',
+        steps: [
+          {
+            num: 'KROK 1',
+            title: 'Wybierz tryb Sampling Drum (Tone 802)',
+            body: 'Wejdź w <span class="lcd-cmd">MENU</span> → <span class="lcd-cmd">Sampling</span> → <span class="lcd-cmd">Drum</span> (powiązane z brzmieniem <span class="lcd-cmd">802 SAMPLING DRUM</span>).',
+            note: 'Wyjaśnienie: w przeciwieństwie do Melody (801), tutaj każdy klawisz odtwarza przypisaną próbkę z jej oryginalną prędkością i wysokością.'
+          },
+          {
+            num: 'KROK 2',
+            title: 'Wskaż klawisz docelowy na klawiaturze',
+            body: 'Naciśnij na klawiaturze konkretny klawisz, pod którym chcesz zapisać próbkę (np. C2 dla stopy, D2 dla werbla lub dowolny wygodny klawisz dla efektu dźwiękowego).',
+            note: 'Na ekranie zobaczysz numer/nazwę wybranego klawisza oraz informację, czy ma już przypisaną próbkę.'
+          },
+          {
+            num: 'KROK 3',
+            title: 'Nagraj próbkę (maks. ok. 3 sekundy)',
+            body: 'Uruchom gotowość do nagrywania, a następnie puść krótki dźwięk ze źródła AUDIO IN lub Bluetooth. Nagrywanie zatrzyma się po zakończeniu dźwięku lub po upływie <strong>ok. 3 sekund</strong>.',
+            note: 'Wskazówka: idealne do nagrywania pojedynczych uderzeń (one-shot), beatboxu, efektów przejść lub krótkich haseł.'
+          },
+          {
+            num: 'KROK 4',
+            title: 'Powtórz dla kolejnych klawiszy i zapisz zestaw',
+            body: 'Wybierz następny klawisz i powtórz krok 2–3 dla kolejnych dźwięków. Po zakończeniu wyjdź z menu samplingu i wybierz brzmienie <span class="lcd-cmd">802 SAMPLING DRUM</span>.',
+            note: 'Możesz połączyć w jednym zestawie 802 zarówno dźwięki perkusyjne, jak i efekty specjalne wyzwalane podczas występu.'
+          }
+        ]
+      },
+      edit: {
+        title: 'Etap 4: Edycja próbki (Loop, obwiednia) oraz ważne uwagi z instrukcji',
+        lead: 'Po nagraniu próbki możesz dopasować sposób jej odtwarzania, zapętlić ją oraz połączyć z procesorem efektów DSP i gałkami na panelu.',
+        steps: [
+          {
+            num: 'LOOP',
+            title: 'Zapętlanie dźwięku (Loop On / Off)',
+            body: 'W ustawieniach samplingu dla brzmienia <span class="lcd-cmd">801 SAMPLING MELODY</span> możesz włączyć funkcję <strong>Loop</strong>. Gdy Loop jest włączony, trzymanie klawisza powoduje ciągłe powtarzanie próbki (przydatne przy padach, głosie lub teksturach). Gdy Loop jest wyłączony – próbka odtwarza się tylko raz (one-shot).',
+            note: 'Wyjaśnienie: dla krótkich dźwięków perkusyjnych lub efektów wyłącz Loop, a dla długich brzmień ciągłych włącz Loop.'
+          },
+          {
+            num: 'GAŁKI / DSP',
+            title: 'Kształtowanie próbki gałkami (Cutoff, Resonance, Release)',
+            body: 'Nagrane brzmienia <span class="lcd-cmd">801</span> i <span class="lcd-cmd">802</span> reagują na 3 gałki na panelu CT-S500 oraz na kółko <strong>Pitch Bend</strong>. Możesz filtrować próbkę (Cutoff/Resonance), wydłużyć jej zanikanie (Release) oraz dodać pogłos (Reverb).',
+            note: 'W praktyce: lekkie wydłużenie Release w gałce 3 sprawia, że ucięta końcówka sampla brzmi znacznie naturalniej.'
+          },
+          {
+            num: 'RESET / USUWANIE',
+            title: 'Czyszczenie próbki lub klawisza',
+            body: 'W menu <span class="lcd-cmd">Sampling</span> dostępne są opcje usunięcia (Clear) pojedynczego klawisza w zestawie perkusyjnym lub wyczyszczenia całego brzmienia samplowanego, jeśli chcesz zwolnić pamięć.',
+            note: 'Uwaga: operacja usunięcia próbki jest nieodwracalna – przed nagraniem nowej upewnij się, że nie potrzebujesz poprzedniej.'
+          }
+        ]
+      }
+    };
+
+    let activeTab = 'prep';
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      document.getElementById('theme-toggle-btn').setAttribute('aria-pressed', String(isDark));
+      document.getElementById('theme-toggle-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-toggle-label').textContent = isDark ? 'Jasny' : 'Ciemny';
+    }
+
+    function readTheme() {
+      try {
+        const s = localStorage.getItem(THEME_KEY);
+        if (s === 'dark' || s === 'light') return s;
+      } catch (e) {}
+      return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function renderSection() {
+      const sec = SECTIONS[activeTab];
+      const container = document.getElementById('content-area');
+      container.innerHTML = `
+        <h2>${sec.title}</h2>
+        <p class="lead">${sec.lead}</p>
+        <div class="steps-list">
+          ${sec.steps.map(st => `
+            <article class="step-card">
+              <div class="step-num">${st.num}</div>
+              <div>
+                <h3 class="step-title">${st.title}</h3>
+                <p class="step-body">${st.body}</p>
+                ${st.note ? `<div class="note-callout">${st.note}</div>` : ''}
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('btn-mode-prep').classList.toggle('active', activeTab === 'prep');
+      document.getElementById('btn-mode-melody').classList.toggle('active', activeTab === 'melody');
+      document.getElementById('btn-mode-drum').classList.toggle('active', activeTab === 'drum');
+      document.getElementById('btn-mode-edit').classList.toggle('active', activeTab === 'edit');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(readTheme());
+      renderSection();
+
+      try {
+        const savedNotes = localStorage.getItem(NOTES_KEY);
+        if (savedNotes) document.getElementById('sampling-notes').value = savedNotes;
+      } catch (e) {}
+
+      document.getElementById('btn-mode-prep').addEventListener('click', () => { activeTab = 'prep'; renderSection(); });
+      document.getElementById('btn-mode-melody').addEventListener('click', () => { activeTab = 'melody'; renderSection(); });
+      document.getElementById('btn-mode-drum').addEventListener('click', () => { activeTab = 'drum'; renderSection(); });
+      document.getElementById('btn-mode-edit').addEventListener('click', () => { activeTab = 'edit'; renderSection(); });
+
+      document.getElementById('save-notes-btn').addEventListener('click', () => {
+        try { localStorage.setItem(NOTES_KEY, document.getElementById('sampling-notes').value.trim()); } catch (e) {}
+        showToast('💾 Zapisano notatkę');
+      });
+
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === THEME_KEY) applyTheme(readTheme());
+      });
+    });
+  </script>
+</body>
+</html>
