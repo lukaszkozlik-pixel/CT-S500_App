@@ -22,7 +22,8 @@
       } catch (e) {}
     })();
   </script>
-  <meta name="app-version" content="v4.2" />
+  <script src="./wake-lock.js"></script>
+  <meta name="app-version" content="v4.3" />
   <title>Casio user book — Casio CT-S500</title>
   <style>
     :root {
@@ -419,6 +420,9 @@
         <button type="button" id="themeToggleBtn" class="btn" aria-pressed="false">
           <span id="themeToggleText">Tryb ciemny</span>
         </button>
+        <button type="button" id="wakeLockBtn" class="btn" aria-pressed="true" title="Zapobiega wygaszaniu ekranu podczas pracy z aplikacją">
+          <span id="wakeLockText">Ekran: włączony</span>
+        </button>
       </div>
     </div>
   </header>
@@ -463,6 +467,47 @@
   </footer>
 
   <script>
+    
+    const wakeLockBtn = document.getElementById('wakeLockBtn');
+      const wakeLockText = document.getElementById('wakeLockText');
+
+      function syncWakeLockUI(detail) {
+        if (!wakeLockBtn || !wakeLockText) return;
+        const wl = window.CTSWakeLock;
+        const supported = detail ? detail.supported : (wl && wl.isSupported());
+        const enabled = detail ? detail.enabled : (wl && wl.isEnabled());
+        const active = detail ? detail.active : (wl && wl.isActive());
+
+        if (!supported) {
+          wakeLockBtn.setAttribute('aria-pressed', 'false');
+          wakeLockText.textContent = 'Ekran: brak API';
+          return;
+        }
+
+        wakeLockBtn.setAttribute('aria-pressed', String(enabled));
+        if (!enabled) {
+          wakeLockText.textContent = 'Ekran: auto';
+        } else if (active) {
+          wakeLockText.textContent = 'Ekran: czuwa';
+        } else {
+          wakeLockText.textContent = 'Ekran: włączony';
+        }
+      }
+
+      if (wakeLockBtn) {
+        wakeLockBtn.addEventListener('click', function () {
+          if (window.CTSWakeLock && window.CTSWakeLock.isSupported()) {
+            window.CTSWakeLock.toggle();
+          }
+        });
+      }
+
+      window.addEventListener('cts500:wakelockchange', function (e) {
+        syncWakeLockUI(e.detail);
+      });
+      syncWakeLockUI();
+      
+      
     (function () {
       'use strict';
 
@@ -523,55 +568,8 @@
               keywords: ['akordy', 'chords', 'tryby akordowe', 'split'],
               href: './CT_S500/ct_s500_tryby_akordow.html'
             },
-            {
-              id: 'ct-s500-metronom',
-              title: 'Metronom CT-S500',
-              badge: 'CT-S500',
-              description: 'Tempo, metrum/akcent (Off lub 1–16), Tap Tempo, głośność funkcji i podgląd pulsu.',
-              keywords: ['metronom', 'metronome', 'tempo', 'bpm', 'tap tempo', 'akcent', 'beat'],
-              href: './CT_S500/ct_s500_metronome.html'
-            },
-            {
-              id: 'active-dsp',
-              title: 'Active DSP',
-              badge: 'CT-S500',
-              description: 'Lista efektów DSP i wyjaśnienia działania.',
-              keywords: ['dsp', 'efekty', 'active dsp', 'reverb', 'chorus', 'delay', 'modulacja'],
-              href: './CT_S500/ct_s500_active_dsp.html'
-            },
-            {
-              id: 'cts500-mapa-galek',
-              title: 'Mapa gałek',
-              badge: 'CT-S500',
-              description: 'Funkcje 3 gałek (Cutoff, Resonance, Release, DSP, balans partii i tempo) oraz notatki.',
-              keywords: ['gałki', 'knobs', 'cutoff', 'resonance', 'release', 'dsp', 'kontrolery'],
-              href: './CT_S500/ct_s500_mapa_galek.html'
-            },
-            {
-              id: 'cts500-arp-harmonize',
-              title: 'Arpeggiator & Auto Harmonize',
-              badge: 'CT-S500',
-              description: 'Katalog 150 typów arpeggiatora oraz zasady Auto Harmonize i akordów.',
-              keywords: ['arpeggiator', 'arp', 'harmonize', 'akordy', '150'],
-              href: './CT_S500/ct_s500_arp_harmonize.html'
-            },
-            {
-              id: 'cts500-wu-bt10',
-              title: 'Obsługa WU-BT10',
-              badge: 'CT-S500',
-              description: 'Parowanie Bluetooth Audio i MIDI LE, praktyczne zastosowania i checklista.',
-              keywords: ['wu-bt10', 'bluetooth', 'midi', 'audio', 'bezprzewodowe'],
-              href: './CT_S500/ct_s500_wu_bt10.html'
-            },
-            {
-              id: 'cts500-sampling',
-              title: 'Sampling (AUDIO IN / BT)',
-              badge: 'CT-S500',
-              description: 'Instrukcja krok po kroku nagrywania brzmień melodycznych (801) i zestawów perkusyjnych (802).',
-              keywords: ['sampling', 'audio in', 'bluetooth', '801', '802', 'loop', 'próbki'],
-              href: './CT_S500/ct_s500_sampling.html'
-            }
-          ]
+           
+                      ]
         },
         // CTK-900
         'ctk-900': {

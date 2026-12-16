@@ -196,10 +196,10 @@
             Wpisz symbol akordu bezpośrednio
           </label>
           <div class="relative flex items-center">
-            <input id="chord-symbol-input" type="text" autocomplete="off" spellcheck="false"
-              placeholder="np. H7, B7, Cm, Am7, Fmaj7, Dsus4, C/G..."
+           <input id="chord-symbol-input" type="text" autocomplete="off" spellcheck="false"
+              placeholder="np. H7, B7, C#0, G7#5, E7b9, Cadd9, C6/9, C/G..."
               class="w-full rounded-xl well-surface border border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 px-3.5 sm:px-4 py-3 pr-20 text-sm sm:text-base font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none transition" />
-            <button id="apply-symbol-btn" type="button" onclick="handleSymbolSubmit()"
+              <button id="apply-symbol-btn" type="button" onclick="handleSymbolSubmit()"
               class="absolute right-1.5 px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer">
               Szukaj
             </button>
@@ -232,7 +232,7 @@
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <span class="text-xs font-medium text-slate-600 dark:text-slate-400">Rodzaj / budowa akordu:</span>
-            <span class="text-[11px] text-slate-500">Trójdźwięki, 6, 7, maj7, 9, sus, dim, aug</span>
+           <span class="text-[11px] text-slate-500">Trójdźwięki, 6, 6/9, 7, maj7, 9, add, sus, dim (0), aug, alteracje</span>
           </div>
           <div id="quality-buttons" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
         </div>
@@ -387,28 +387,40 @@
       { id: 'maj7', symbolPl: 'maj7', symbolIntl: 'maj7', namePl: 'Wielki septymowy (maj7)', descPl: 'Akord durowy z septymą wielką — przestrzenne, marzycielskie brzmienie', intervals: [0, 4, 7, 11], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '7w (septyma wielka)'] },
       { id: 'sus4', symbolPl: 'sus4', symbolIntl: 'sus4', namePl: 'Zawieszony kwartą (sus4)', descPl: 'Zamiast tercji występuje kwarta czysta — otwarte napięcie', intervals: [0, 5, 7], intervalNames: ['1 (pryma)', '4cz (kwarta czysta)', '5cz (kwinta czysta)'] },
       { id: 'sus2', symbolPl: 'sus2', symbolIntl: 'sus2', namePl: 'Zawieszony sekundą (sus2)', descPl: 'Zamiast tercji występuje sekunda wielka — lekka, współczesna barwa', intervals: [0, 2, 7], intervalNames: ['1 (pryma)', '2w (sekunda wielka)', '5cz (kwinta czysta)'] },
-      { id: 'dim', symbolPl: 'dim', symbolIntl: 'dim', namePl: 'Zmniejszony (dim / °)', descPl: 'Dwie tercje małe — silne napięcie harmoniczne', intervals: [0, 3, 6], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5zm (kwinta zmniejszona)'] },
+      { id: 'dim', symbolPl: 'dim', symbolIntl: 'dim', namePl: 'Zmniejszony (dim / ° / 0)', descPl: 'Dwie tercje małe — silne napięcie harmoniczne', intervals: [0, 3, 6], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5zm (kwinta zmniejszona)'] },
       { id: 'm7b5', symbolPl: 'm7b5', symbolIntl: 'm7b5', namePl: 'Półzmniejszony (m7♭5 / ø7)', descPl: 'Akord molowy zmniejszony z septymą małą', intervals: [0, 3, 6, 10], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5zm (kwinta zmniejszona)', '7m (septyma mała)'] },
-      { id: 'dim7', symbolPl: 'dim7', symbolIntl: 'dim7', namePl: 'Zmniejszony septymowy (dim7 / °7)', descPl: 'Symetryczny czterodźwięk złożony z tercji małych', intervals: [0, 3, 6, 9], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5zm (kwinta zmniejszona)', '7zm (septyma zmniejszona)'] },
+      { id: 'dim7', symbolPl: 'dim7', symbolIntl: 'dim7', namePl: 'Zmniejszony septymowy (dim7 / °7 / 07)', descPl: 'Symetryczny czterodźwięk złożony z tercji małych', intervals: [0, 3, 6, 9], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5zm (kwinta zmniejszona)', '7zm (septyma zmniejszona)'] },
       { id: 'aug', symbolPl: 'aug', symbolIntl: 'aug', namePl: 'Zwiększony (aug / +)', descPl: 'Trójdźwięk z kwintą zwiększoną — symetryczne napięcie', intervals: [0, 4, 8], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5zw (kwinta zwiększona)'] },
+      { id: '7#5', symbolPl: '7#5', symbolIntl: '7#5', namePl: 'Dominantowy z kwintą zwiększoną (7#5)', descPl: 'Akord dominantowy o silnym napięciu prowadzącym', intervals: [0, 4, 8, 10], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5zw (kwinta zwiększona)', '7m (septyma mała)'] },
+      { id: '7b5', symbolPl: '7b5', symbolIntl: '7b5', namePl: 'Dominantowy z kwintą zmniejszoną (7♭5)', descPl: 'Akord dominantowy z obniżoną kwintą', intervals: [0, 4, 6, 10], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5zm (kwinta zmniejszona)', '7m (septyma mała)'] },
+      { id: '7b9', symbolPl: '7b9', symbolIntl: '7b9', namePl: 'Dominantowy z noną małą (7♭9)', descPl: 'Akord dominantowy z alterowaną noną małą — częsty w przejściach do moll', intervals: [0, 4, 7, 10, 13], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '7m (septyma mała)', '9m (nona mała)'] },
+      { id: '7#9', symbolPl: '7#9', symbolIntl: '7#9', namePl: 'Dominantowy z noną zwiększoną (7#9)', descPl: 'Charakterystyczne bluesowo-funkowe brzmienie (akord Hendrixa)', intervals: [0, 4, 7, 10, 15], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '7m (septyma mała)', '9zw (nona zwiększona)'] },
       { id: '6', symbolPl: '6', symbolIntl: '6', namePl: 'Sekstowy durowy (6)', descPl: 'Trójdźwięk durowy wzbogacony o sekstę wielką', intervals: [0, 4, 7, 9], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '6w (seksta wielka)'] },
       { id: 'm6', symbolPl: 'm6', symbolIntl: 'm6', namePl: 'Sekstowy molowy (m6)', descPl: 'Trójdźwięk molowy z sekstą wielką', intervals: [0, 3, 7, 9], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5cz (kwinta czysta)', '6w (seksta wielka)'] },
+      { id: '6/9', symbolPl: '6/9', symbolIntl: '6/9', namePl: 'Sekstowy z noną (6/9)', descPl: 'Bogate, otwarte brzmienie durowe bez septymy', intervals: [0, 4, 7, 9, 14], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '6w (seksta wielka)', '9w (nona wielka)'] },
       { id: '9', symbolPl: '9', symbolIntl: '9', namePl: 'Nonowy dominujący (9)', descPl: 'Akord septymowy dominujący z noną wielką', intervals: [0, 4, 7, 10, 14], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '7m (septyma mała)', '9w (nona wielka)'] },
       { id: 'm9', symbolPl: 'm9', symbolIntl: 'm9', namePl: 'Nonowy molowy (m9)', descPl: 'Akord m7 wzbogacony o nonę wielką', intervals: [0, 3, 7, 10, 14], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5cz (kwinta czysta)', '7m (septyma mała)', '9w (nona wielka)'] },
-      { id: 'add9', symbolPl: 'add9', symbolIntl: 'add9', namePl: 'Durowy z dodaną noną (add9)', descPl: 'Trójdźwięk durowy z noną (bez septymy)', intervals: [0, 4, 7, 14], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '9w (nona wielka)'] }
+      { id: 'maj9', symbolPl: 'maj9', symbolIntl: 'maj9', namePl: 'Wielki nonowy (maj9)', descPl: 'Akord maj7 wzbogacony o nonę wielką', intervals: [0, 4, 7, 11, 14], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '7w (septyma wielka)', '9w (nona wielka)'] },
+      { id: 'add9', symbolPl: 'add9', symbolIntl: 'add9', namePl: 'Durowy z dodaną noną (add9)', descPl: 'Trójdźwięk durowy z noną (bez septymy)', intervals: [0, 4, 7, 14], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '9w (nona wielka)'] },
+      { id: 'madd9', symbolPl: 'madd9', symbolIntl: 'madd9', namePl: 'Molowy z dodaną noną (madd9)', descPl: 'Trójdźwięk molowy z noną (bez septymy)', intervals: [0, 3, 7, 14], intervalNames: ['1 (pryma)', '3m (tercja mała)', '5cz (kwinta czysta)', '9w (nona wielka)'] },
+      { id: 'add11', symbolPl: 'add11', symbolIntl: 'add11', namePl: 'Durowy z dodaną undecymą (add11)', descPl: 'Trójdźwięk durowy wzbogacony o kwartę/undecymę', intervals: [0, 4, 7, 17], intervalNames: ['1 (pryma)', '3w (tercja wielka)', '5cz (kwinta czysta)', '11cz (undecyma czysta)'] },
+      { id: '5', symbolPl: '5', symbolIntl: '5', namePl: 'Kwintowy (power chord / 5)', descPl: 'Pryma i kwinta czysta bez tercji — neutralne brzmienie rockowe', intervals: [0, 7], intervalNames: ['1 (pryma)', '5cz (kwinta czysta)'] }
     ];
 
     const PRESET_CHORDS = [
       { label: 'H7', symbol: 'H7' },
       { label: 'B7 (ang.)', symbol: 'B7' },
+      { label: 'C#0', symbol: 'C#0' },
+      { label: 'G7#5', symbol: 'G7#5' },
+      { label: 'E7b9', symbol: 'E7b9' },
+      { label: 'Cadd9', symbol: 'Cadd9' },
+      { label: 'C6/9', symbol: 'C6/9' },
       { label: 'Cm', symbol: 'Cm' },
       { label: 'Am7', symbol: 'Am7' },
       { label: 'Fmaj7', symbol: 'Fmaj7' },
       { label: 'Dsus4', symbol: 'Dsus4' },
       { label: 'Gdim', symbol: 'Gdim' },
       { label: 'Caug', symbol: 'Caug' },
-      { label: 'E6', symbol: 'E6' },
-      { label: 'A9', symbol: 'A9' },
       { label: 'F#m7b5', symbol: 'F#m7b5' },
       { label: 'C/G', symbol: 'C/G' }
     ];
@@ -607,27 +619,50 @@
 
     function parseChordInput(rawInput) {
       if (!rawInput || !rawInput.trim()) return null;
-      let text = rawInput.trim();
+
+      // 1. Normalizacja zapisów basu (np. "G on C" -> "G/C") i znaków alteracji
+      let text = rawInput
+        .trim()
+        .replace(/♯/g, '#')
+        .replace(/♭/g, 'b')
+        .replace(/\s+on\s+/gi, '/');
+
+      // Rozdzielenie basu (ostatni ukośnik, żeby nie pomylić z zapisem typu C6/9)
       let bassPart = null;
-      const slashIdx = text.indexOf('/');
-      if (slashIdx !== -1) {
-        bassPart = text.slice(slashIdx + 1).trim();
-        text = text.slice(0, slashIdx).trim();
+      const slashMatch = text.match(/^(.*)\/([cdefgahbCDEFGAHB](?:is|es|s|[#b])?)$/);
+      if (slashMatch) {
+        text = slashMatch[1].trim();
+        bassPart = slashMatch[2].trim();
       }
 
+      // 2. Parsowanie nazwy dźwięku (prymy lub basu)
       const parseNoteToken = (str) => {
         if (!str) return null;
-        const s = str.replace(/♯/g, '#').replace(/♭/g, 'b').replace(/°/g, 'dim');
+        const s = str.trim();
 
+        // Polskie nazwy trzyliterowe (Cis, Dis, Fis, Gis, Ais, His, Des, Ges, Fes, Ces)
         const threeMatch = s.match(/^(cis|dis|fis|gis|ais|his|des|ges|fes|ces)/i);
         if (threeMatch) {
-          const map3 = { cis: 1, des: 1, dis: 3, fes: 4, fis: 6, ges: 6, gis: 8, ais: 10, his: 0, ces: 11 };
+          const map3 = {
+            cis: 1, des: 1,
+            dis: 3,
+            fes: 4,
+            fis: 6, ges: 6,
+            gis: 8,
+            ais: 10,
+            his: 0, ces: 11
+          };
           return { pc: map3[threeMatch[1].toLowerCase()], rest: s.slice(threeMatch[0].length) };
         }
 
-        const esMatch = s.match(/^(es)(?![a-z])/i);
+        // Polskie Es (pc 3) i As (pc 8) — z ochroną przed "Asus4" / "Esus4"
+        const esMatch = s.match(/^(es)(?!us)/i);
         if (esMatch) return { pc: 3, rest: s.slice(2) };
 
+        const asMatch = s.match(/^(as)(?!us)/i);
+        if (asMatch) return { pc: 8, rest: s.slice(2) };
+
+        // Pojedyncza litera + opcjonalny znak # lub b (z rozróżnieniem H = 11, B = 10)
         const letterAccMatch = s.match(/^([cdefgahb])([#b])?/i);
         if (letterAccMatch) {
           const baseMap = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 10, h: 11 };
@@ -637,40 +672,88 @@
           if (acc === 'b') pc = (pc + 11) % 12;
           return { pc, rest: s.slice(letterAccMatch[0].length) };
         }
+
         return null;
       };
 
       const rootParsed = parseNoteToken(text);
       if (!rootParsed) return null;
 
-      const suffixRaw = rootParsed.rest.trim()
-        .replace(/♯/g, '#')
-        .replace(/♭/g, 'b')
+      // 3. Normalizacja sufiksu akordu (usunięcie nawiasów i spacji, ujednolicenie symboli)
+      const suffixClean = rootParsed.rest
+        .trim()
+        .replace(/[()]/g, '')
+        .replace(/\s+/g, '')
         .replace(/°/g, 'dim')
         .replace(/ø/g, 'm7b5');
-      const normalizedSuffix = suffixRaw.replace(/\s+/g, '');
 
+      const lower = suffixClean.toLowerCase();
       let matchedQualityId = null;
-      if (normalizedSuffix === '' || normalizedSuffix.toLowerCase() === 'dur') matchedQualityId = 'maj';
-      else if (normalizedSuffix === 'm' || ['min', 'mol'].includes(normalizedSuffix.toLowerCase()) || normalizedSuffix === '-') matchedQualityId = 'min';
-      else if (normalizedSuffix === 'maj7' || normalizedSuffix === 'M7' || normalizedSuffix.toLowerCase() === 'ma7') matchedQualityId = 'maj7';
-      else if (['m7b5', 'm7-5'].includes(normalizedSuffix) || normalizedSuffix.toLowerCase() === 'halfdim7') matchedQualityId = 'm7b5';
-      else if (['dim7', 'o7'].includes(normalizedSuffix)) matchedQualityId = 'dim7';
-      else if (['dim', 'o'].includes(normalizedSuffix) || normalizedSuffix.toLowerCase() === 'mb5') matchedQualityId = 'dim';
-      else if (['aug', '+'].includes(normalizedSuffix)) matchedQualityId = 'aug';
-      else if (normalizedSuffix === 'm7' || ['min7', '-7'].includes(normalizedSuffix.toLowerCase())) matchedQualityId = 'm7';
-      else if (normalizedSuffix === 'm6' || ['min6', '-6'].includes(normalizedSuffix.toLowerCase())) matchedQualityId = 'm6';
-      else if (normalizedSuffix === 'm9' || ['min9', '-9'].includes(normalizedSuffix.toLowerCase())) matchedQualityId = 'm9';
-      else if (['sus4', 'sus'].includes(normalizedSuffix.toLowerCase())) matchedQualityId = 'sus4';
-      else if (normalizedSuffix.toLowerCase() === 'sus2') matchedQualityId = 'sus2';
-      else if (normalizedSuffix === '7' || normalizedSuffix.toLowerCase() === 'dom7') matchedQualityId = '7';
-      else if (normalizedSuffix === '6' || ['maj6', 'add6'].includes(normalizedSuffix.toLowerCase())) matchedQualityId = '6';
-      else if (normalizedSuffix === '9' || normalizedSuffix.toLowerCase() === 'dom9') matchedQualityId = '9';
-      else if (normalizedSuffix.toLowerCase() === 'add9' || normalizedSuffix === '2') matchedQualityId = 'add9';
-      else if (normalizedSuffix === 'M') matchedQualityId = 'maj';
+
+      // Bez zmian wielkości liter dla "M" vs "m"
+      if (suffixClean === '' || lower === 'dur' || suffixClean === 'M' || lower === 'maj') {
+        matchedQualityId = 'maj';
+      } else if (suffixClean === 'm' || suffixClean === '-' || lower === 'min' || lower === 'mol' || lower === 'moll') {
+        matchedQualityId = 'min';
+      }
+      // Akordy zmniejszone (w tym "0", "07", "dim", "dim7", "m7b5")
+      else if (['0', 'dim', 'o', 'mb5', 'm-5'].includes(lower)) {
+        matchedQualityId = 'dim';
+      } else if (['07', 'dim7', 'o7'].includes(lower)) {
+        matchedQualityId = 'dim7';
+      } else if (['m7b5', 'm7-5', 'min7b5', '-7b5', 'halfdim7'].includes(lower)) {
+        matchedQualityId = 'm7b5';
+      }
+      // Akordy zwiększone i alterowane dominantowe (7#5, 7b5, 7b9, 7#9)
+      else if (['aug', '+'].includes(lower)) {
+        matchedQualityId = 'aug';
+      } else if (['7#5', '7+5', '7+', '7aug', '+7', 'aug7'].includes(lower)) {
+        matchedQualityId = '7#5';
+      } else if (['7b5', '7-5'].includes(lower)) {
+        matchedQualityId = '7b5';
+      } else if (['7b9', '7-9'].includes(lower)) {
+        matchedQualityId = '7b9';
+      } else if (['7#9', '7+9'].includes(lower)) {
+        matchedQualityId = '7#9';
+      }
+      // Akordy z add... (add9, add2, madd9, add11)
+      else if (['add9', 'add2', '2'].includes(lower)) {
+        matchedQualityId = 'add9';
+      } else if (['madd9', 'minadd9', 'madd2', '-add9'].includes(lower)) {
+        matchedQualityId = 'madd9';
+      } else if (['add11', 'add4'].includes(lower)) {
+        matchedQualityId = 'add11';
+      }
+      // Septymowe, nonowe, sekstowe, zawieszone i power chord
+      else if (suffixClean === 'maj7' || suffixClean === 'M7' || ['ma7', 'j7'].includes(lower)) {
+        matchedQualityId = 'maj7';
+      } else if (suffixClean === 'maj9' || suffixClean === 'M9' || lower === 'ma9') {
+        matchedQualityId = 'maj9';
+      } else if (['m7', 'min7', '-7', 'mi7'].includes(lower)) {
+        matchedQualityId = 'm7';
+      } else if (['m9', 'min9', '-9', 'mi9'].includes(lower)) {
+        matchedQualityId = 'm9';
+      } else if (['m6', 'min6', '-6', 'mi6'].includes(lower)) {
+        matchedQualityId = 'm6';
+      } else if (['6/9', '69', '6add9'].includes(lower)) {
+        matchedQualityId = '6/9';
+      } else if (['6', 'maj6', 'add6'].includes(lower)) {
+        matchedQualityId = '6';
+      } else if (['7', 'dom7'].includes(lower)) {
+        matchedQualityId = '7';
+      } else if (['9', 'dom9'].includes(lower)) {
+        matchedQualityId = '9';
+      } else if (['sus4', 'sus'].includes(lower)) {
+        matchedQualityId = 'sus4';
+      } else if (lower === 'sus2') {
+        matchedQualityId = 'sus2';
+      } else if (lower === '5') {
+        matchedQualityId = '5';
+      }
 
       if (!matchedQualityId) return null;
 
+      // 4. Parsowanie opcjonalnego dźwięku basowego po "/"
       let parsedBassPc = null;
       if (bassPart) {
         const bassParsed = parseNoteToken(bassPart);
@@ -678,7 +761,11 @@
         parsedBassPc = bassParsed.pc;
       }
 
-      return { rootPc: rootParsed.pc, qualityId: matchedQualityId, bassPc: parsedBassPc };
+      return {
+        rootPc: rootParsed.pc,
+        qualityId: matchedQualityId,
+        bassPc: parsedBassPc
+      };
     }
 
     function handleSymbolSubmit(explicitValue = null) {
@@ -690,7 +777,7 @@
       const parsed = parseChordInput(val);
       if (!parsed) {
         statusEl.className = 'text-rose-600 dark:text-rose-400 font-medium';
-        statusEl.textContent = `Nie rozpoznano symbolu "${val}". Spróbuj np. H7, B7, Cm, Am7, Fmaj7, Dsus4, Gdim, Caug, E6, A9, F#m7b5 lub C/G.`;
+        statusEl.textContent = `Nie rozpoznano symbolu "${val}". Spróbuj np. H7, B7, C#0, G7#5, E7b9, Cadd9, C6/9, F#m7b5 lub C/G.`;
         return;
       }
 

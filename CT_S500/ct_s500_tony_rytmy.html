@@ -803,7 +803,6 @@
         </div>
         <div class="brand-title">
           <div class="brand-top-row">
-           
             <h1><span id="header-model-name">CT-S500</span> <span class="brand-badge-model">AiX</span></h1>
           </div>
           <span class="brand-subtitle">Pełna baza 802 Tonów &amp; 243+50 Rytmów</span>
@@ -811,9 +810,9 @@
       </div>
 
       <div class="header-actions">
-         <a href="../index.html" class="btn btn-sm" title="Wróć do Centrum modułów">
-              <span>← Start</span>
-            </a>
+        <a href="../index.html" class="btn btn-sm" title="Wróć do Centrum modułów">
+          <span>← Start</span>
+        </a>
         <button id="theme-toggle-btn" class="btn btn-sm" type="button" aria-pressed="false" title="Przełącz motyw jasny / ciemny">
           <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
           <span id="theme-toggle-label">Ciemny</span>
@@ -895,7 +894,7 @@
       <div class="setlist-header">
         <div>
           <h2 style="margin:0; font-size:1rem;">Setlista Sceniczna &amp; Banki Rejestracji</h2>
-          <span style="font-size:0.76rem; color:var(--text-secondary);">Szybki podgląd numerów patchów, warstw i rytmów podczas gry</span>
+          <span style="font-size:0.76rem; color:var(--text-secondary);">Szybki podgląd numerów patchów, warstw (Layer), podziału (Split) i rytmów podczas gry</span>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button id="add-custom-song-btn" class="btn btn-primary btn-sm" type="button">+ Dodaj utwór / kombinację</button>
@@ -1000,7 +999,8 @@
           <div class="form-group" style="margin-bottom:8px;">
             <label class="form-label" for="existing-song-slot-select">Wstaw jako slot</label>
             <select id="existing-song-slot-select" class="form-control">
-              <option value="tone2">🎹 2. Warstwa / Split (Upper 2 / Lower)</option>
+              <option value="layer">🎹 Warstwa / Layer (Upper 2)</option>
+              <option value="split">🎸 Split / Bas (Lower)</option>
               <option value="tone1">🎹 Ton Główny (Upper 1)</option>
               <option value="rhythm">🥁 Rytm i Tempo (BPM)</option>
             </select>
@@ -1021,20 +1021,25 @@
             <input type="text" id="song-tone1-input" class="form-control" placeholder="Np. 001 STAGE PIANO" />
           </div>
           <div class="form-group">
-            <label class="form-label" for="song-tone2-input">2. Warstwa / Split (Upper 2 / Lower)</label>
-            <input type="text" id="song-tone2-input" class="form-control" placeholder="Np. 281 WARM STRINGS" />
+            <label class="form-label" for="song-layer-input">Warstwa / Layer (Upper 2)</label>
+            <input type="text" id="song-layer-input" class="form-control" placeholder="Np. 281 WARM STRINGS" />
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
+            <label class="form-label" for="song-split-input">Split / Bas (Lower)</label>
+            <input type="text" id="song-split-input" class="form-control" placeholder="Np. 212 ACOUSTIC BASS 1 (Split F3)" />
+          </div>
+          <div class="form-group">
             <label class="form-label" for="song-rhythm-input">Rytm i Tempo (BPM)</label>
             <input type="text" id="song-rhythm-input" class="form-control" placeholder="Np. 084 JAZZ WALTZ (130 BPM)" />
           </div>
-          <div class="form-group">
-            <label class="form-label" for="song-note-input">Notatka wykonawcza</label>
-            <input type="text" id="song-note-input" class="form-control" placeholder="Np. Transpozycja -2, Intro 1" />
-          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="song-note-input">Notatka wykonawcza</label>
+          <input type="text" id="song-note-input" class="form-control" placeholder="Np. Transpozycja -2, Intro 1" />
         </div>
       </div>
 
@@ -1071,7 +1076,8 @@
   <!-- ========================================================================
        COMPLETE OFFICIAL CASIOTONE CT-S500 DATABASE & APPLICATION LOGIC
        ======================================================================== -->
-  <script src="./ct_s500_tony_rytmy.js"></script>
+  <script src="../wake-lock.js"></script>
+  <script src="./ct_s500_tony_rytmy_dane.js"></script>
   <script>
     const { TONE_CATS, RAW_TONES_DATA, RHYTHM_CATS, RAW_RHYTHMS_DATA } = window.CTS500_DATA || {
       TONE_CATS: [],
@@ -1139,7 +1145,8 @@
           id: "song-1",
           title: "Bank 1-1: Ballada Pop / Piano",
           tone1: "003 BALLAD PIANO",
-          tone2: "281 WARM STRINGS (Layer)",
+          layer: "281 WARM STRINGS",
+          split: "",
           rhythm: "225 PIANO BALLAD 1",
           note: "Intro 1 -> Var 1 (zwrotka) -> Var 3 (refren)"
         },
@@ -1147,7 +1154,8 @@
           id: "song-2",
           title: "Bank 1-2: Bossa Nova & Stage EP",
           tone1: "036 STAGE E.PIANO",
-          tone2: "212 ACOUSTIC BASS 1 (Split F3)",
+          layer: "271 STEREO STRINGS",
+          split: "212 ACOUSTIC BASS 1 (Split F3)",
           rhythm: "099 BOSSA NOVA 1",
           note: "Aktywny DSP Chorus, Sync Start"
         }
@@ -1163,6 +1171,19 @@
       patchType: null,
       editingSongId: null
     };
+
+    function normalizeSongEntry(song) {
+      const layerVal = song && song.layer !== undefined ? song.layer : (song && song.tone2 ? song.tone2 : "");
+      const splitVal = song && song.split !== undefined ? song.split : "";
+      return {
+        ...(song || {}),
+        tone1: (song && song.tone1) || "",
+        layer: layerVal,
+        split: splitVal,
+        rhythm: (song && song.rhythm) || "",
+        note: (song && song.note) || ""
+      };
+    }
 
     function applyTheme(theme) {
       const isDark = theme === "dark";
@@ -1237,7 +1258,9 @@
             favorites: Array.isArray(parsed.favorites) ? parsed.favorites : appState.favorites,
             notes: parsed.notes && typeof parsed.notes === "object" ? parsed.notes : appState.notes,
             userRhythmNames: parsed.userRhythmNames && typeof parsed.userRhythmNames === "object" ? parsed.userRhythmNames : appState.userRhythmNames,
-            setlist: Array.isArray(parsed.setlist) ? parsed.setlist : appState.setlist
+            setlist: Array.isArray(parsed.setlist)
+              ? parsed.setlist.map(normalizeSongEntry)
+              : appState.setlist.map(normalizeSongEntry)
           };
         }
       } catch (e) {
@@ -1417,9 +1440,11 @@
 
       let html = `<h3 style="font-size:0.9rem; color:var(--accent-cyan); margin:0 0 10px 0;">🎼 Utwory i Banki Rejestracji (${appState.setlist.length})</h3>`;
       if (appState.setlist.length === 0) {
-        html += `<p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:18px;">Brak zapisanych utworów. Kliknij „+ Dodaj utwór / kombinację”, aby zapisać zestaw Ton + Warstwa + Rytm.</p>`;
+        html += `<p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:18px;">Brak zapisanych utworów. Kliknij „+ Dodaj utwór / kombinację”, aby zapisać zestaw Ton + Layer + Split + Rytm.</p>`;
       } else {
-        html += appState.setlist.map((song, idx) => `
+        html += appState.setlist.map((rawSong, idx) => {
+          const song = normalizeSongEntry(rawSong);
+          return `
           <div class="setlist-item">
             <div style="flex:1; min-width:200px;">
               <div style="font-weight:800; font-size:0.98rem; color:var(--text-primary); margin-bottom:6px;">
@@ -1427,7 +1452,8 @@
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:5px;">
                 ${song.tone1 ? `<span class="badge badge-aix">🎹 U1: ${escapeHtml(song.tone1)}</span>` : ""}
-                ${song.tone2 ? `<span class="badge badge-dsp">🎹 Warstwa/Split: ${escapeHtml(song.tone2)}</span>` : ""}
+                ${song.layer ? `<span class="badge badge-dsp">🎹 Layer: ${escapeHtml(song.layer)}</span>` : ""}
+                ${song.split ? `<span class="badge badge-mono">🎸 Split: ${escapeHtml(song.split)}</span>` : ""}
                 ${song.rhythm ? `<span class="badge badge-layer">🥁 ${escapeHtml(song.rhythm)}</span>` : ""}
               </div>
               ${song.note ? `<div style="font-size:0.78rem; color:var(--accent-emerald);">📝 ${escapeHtml(song.note)}</div>` : ""}
@@ -1439,7 +1465,8 @@
               <button class="btn btn-danger btn-sm" type="button" title="Usuń" onclick="deleteSong('${song.id}')">✕</button>
             </div>
           </div>
-        `).join("");
+        `;
+        }).join("");
       }
 
       html += `<h3 style="font-size:0.9rem; color:var(--accent-amber); margin:18px 0 10px 0;">★ Ulubione – Szybki Wybór (${favObjects.length})</h3>`;
@@ -1620,8 +1647,10 @@
       if (setlistModalContext.patchType === "rhythm") {
         slotSelect.value = "rhythm";
       } else {
-        const firstSong = appState.setlist[0];
-        slotSelect.value = firstSong && firstSong.tone1 ? "tone2" : "tone1";
+        const firstSong = normalizeSongEntry(appState.setlist[0] || {});
+        if (!firstSong.tone1) slotSelect.value = "tone1";
+        else if (!firstSong.layer) slotSelect.value = "layer";
+        else slotSelect.value = "split";
       }
 
       updateExistingSongPreview();
@@ -1631,21 +1660,23 @@
       const preview = document.getElementById("existing-song-preview");
       const songId = document.getElementById("existing-song-select").value;
       const slot = document.getElementById("existing-song-slot-select").value;
-      const song = appState.setlist.find(s => s.id === songId);
-      if (!song) {
+      const rawSong = appState.setlist.find(s => s.id === songId);
+      if (!rawSong) {
         preview.innerHTML = "";
         return;
       }
+      const song = normalizeSongEntry(rawSong);
 
       const slotNames = {
         tone1: "Ton Główny (U1)",
-        tone2: "2. Warstwa / Split (U2/L)",
+        layer: "Warstwa / Layer (U2)",
+        split: "Split / Bas (Lower)",
         rhythm: "Rytm i Tempo (BPM)"
       };
       const currentVal = song[slot] || "(puste)";
 
       preview.innerHTML = `
-        <div><strong>Obecny skład:</strong> U1: ${escapeHtml(song.tone1 || "—")} • Warstwa/Split: ${escapeHtml(song.tone2 || "—")} • Rytm: ${escapeHtml(song.rhythm || "—")}</div>
+        <div><strong>Obecny skład:</strong> U1: ${escapeHtml(song.tone1 || "—")} • Layer: ${escapeHtml(song.layer || "—")} • Split: ${escapeHtml(song.split || "—")} • Rytm: ${escapeHtml(song.rhythm || "—")}</div>
         <div style="margin-top:4px; color:var(--accent-cyan);">
           Wybrany slot <strong>${slotNames[slot]}</strong> obecnie zawiera: <strong>${escapeHtml(currentVal)}</strong>. Zostanie zastąpiony przez: <strong>${escapeHtml(setlistModalContext.patchLabel)}</strong>.
         </div>
@@ -1689,7 +1720,8 @@
         document.getElementById("song-rhythm-input").value = patchLabel;
         document.getElementById("song-tone1-input").value = "";
       }
-      document.getElementById("song-tone2-input").value = "";
+      document.getElementById("song-layer-input").value = "";
+      document.getElementById("song-split-input").value = "";
       document.getElementById("song-note-input").value = appState.notes[item.id] || "";
 
       openModal("setlist-modal");
@@ -1710,7 +1742,8 @@
 
       document.getElementById("song-title-input").value = "";
       document.getElementById("song-tone1-input").value = "";
-      document.getElementById("song-tone2-input").value = "";
+      document.getElementById("song-layer-input").value = "";
+      document.getElementById("song-split-input").value = "";
       document.getElementById("song-rhythm-input").value = "";
       document.getElementById("song-note-input").value = "";
 
@@ -1718,8 +1751,9 @@
     }
 
     function openEditSongModal(songId) {
-      const song = appState.setlist.find(s => s.id === songId);
-      if (!song) return;
+      const rawSong = appState.setlist.find(s => s.id === songId);
+      if (!rawSong) return;
+      const song = normalizeSongEntry(rawSong);
 
       setlistModalContext = {
         mode: "edit-song",
@@ -1735,7 +1769,8 @@
 
       document.getElementById("song-title-input").value = song.title || "";
       document.getElementById("song-tone1-input").value = song.tone1 || "";
-      document.getElementById("song-tone2-input").value = song.tone2 || "";
+      document.getElementById("song-layer-input").value = song.layer || "";
+      document.getElementById("song-split-input").value = song.split || "";
       document.getElementById("song-rhythm-input").value = song.rhythm || "";
       document.getElementById("song-note-input").value = song.note || "";
 
@@ -1935,7 +1970,7 @@
             if (parsed.favorites) appState.favorites = parsed.favorites;
             if (parsed.notes) appState.notes = parsed.notes;
             if (parsed.userRhythmNames) appState.userRhythmNames = parsed.userRhythmNames;
-            if (parsed.setlist) appState.setlist = parsed.setlist;
+            if (parsed.setlist) appState.setlist = parsed.setlist.map(normalizeSongEntry);
             saveState();
             updateCounts();
             closeModal("backup-modal");
@@ -1971,12 +2006,15 @@
             showToast("⚠️ Wybierz utwór z listy");
             return;
           }
-          targetSong[slot] = setlistModalContext.patchLabel;
+          const normalized = normalizeSongEntry(targetSong);
+          normalized[slot] = setlistModalContext.patchLabel;
+          const idx = appState.setlist.findIndex(s => s.id === songId);
+          if (idx !== -1) appState.setlist[idx] = normalized;
           saveState();
           updateCounts();
           closeModal("setlist-modal");
           if (appState.activeTab === "setlist") renderSetlistView();
-          showToast(`🧩 Dopisano ${setlistModalContext.patchLabel} do „${targetSong.title}”`);
+          showToast(`🧩 Dopisano ${setlistModalContext.patchLabel} do „${normalized.title}”`);
           return;
         }
 
@@ -1986,11 +2024,13 @@
         if (setlistModalContext.mode === "edit-song" && setlistModalContext.editingSongId) {
           const idx = appState.setlist.findIndex(s => s.id === setlistModalContext.editingSongId);
           if (idx !== -1) {
+            const existing = normalizeSongEntry(appState.setlist[idx]);
             appState.setlist[idx] = {
-              ...appState.setlist[idx],
+              ...existing,
               title,
               tone1: document.getElementById("song-tone1-input").value.trim(),
-              tone2: document.getElementById("song-tone2-input").value.trim(),
+              layer: document.getElementById("song-layer-input").value.trim(),
+              split: document.getElementById("song-split-input").value.trim(),
               rhythm: document.getElementById("song-rhythm-input").value.trim(),
               note: document.getElementById("song-note-input").value.trim()
             };
@@ -2007,7 +2047,8 @@
           id: `song-${Date.now()}`,
           title,
           tone1: document.getElementById("song-tone1-input").value.trim(),
-          tone2: document.getElementById("song-tone2-input").value.trim(),
+          layer: document.getElementById("song-layer-input").value.trim(),
+          split: document.getElementById("song-split-input").value.trim(),
           rhythm: document.getElementById("song-rhythm-input").value.trim(),
           note: document.getElementById("song-note-input").value.trim()
         });
