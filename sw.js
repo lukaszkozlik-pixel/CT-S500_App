@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cts500-central-v4.3';
+const CACHE_NAME = 'cts500-central-v4.4';
 const CORE_ASSETS = [
   './akordy.html',
   './ct_s500_tony_rytmy.html',
@@ -11,7 +11,8 @@ const CORE_ASSETS = [
   './metronome.html',
   './ctk_900_tony_rytmy.html',
   './ctk_900_tony_rytmy_dane.js',
-  './wake-lock.js'
+  './wake-lock.js',
+  './rytmomat.html'
 ];
 
 self.addEventListener('install', (event) => {
