@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cts500-central-v4.5';
+const CACHE_NAME = 'cts500-central-v4.6';
 const CORE_ASSETS = [
   './akordy.html',
   './ct_s500_tony_rytmy.html',
