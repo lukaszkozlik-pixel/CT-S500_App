@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nauka nut na gryfie — Casio user book</title>
+<link rel="stylesheet" href="./gitara.css">
+<script src="./wake-lock.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="header">
+  <div>
+    <div class="title-row"><h1>Nauka nut na gryfie</h1><span class="badge">Ćwiczenia</span></div>
+    <p class="subtitle">Rozpoznawaj dźwięki na gryfie i czytaj je z pięciolinii.</p>
+  </div>
+  <div class="actions">
+    <a href="./index.html" class="btn">← Start</a>
+    <button type="button" id="themeBtn"></button>
+  </div>
+</header>
+<main>
+<section class="panel">
+  <div class="row" id="modes"></div>
+  <div class="row">Struny: <span class="row" id="strings" style="margin:0"></span></div>
+  <div class="row">
+    <select id="max" aria-label="Zakres progów"><option value="5">Progi 0–5</option><option value="12">Progi 0–12</option></select>
+    <button id="sharps" aria-pressed="false">Z krzyżykami</button>
+    <button id="hear">🔊 Posłuchaj</button>
+  </div>
+</section>
+<section class="panel">
+  <h2 id="task" aria-live="polite"></h2>
+  <svg id="staff" viewBox="0 0 200 160" width="240" role="img" aria-label="Nuta na pięciolinii" style="fill:currentColor;stroke:currentColor"></svg>
+  <div class="neck"><table id="neck"></table></div>
+  <div class="row" id="answers" style="margin-top:12px"></div>
+  <h2 id="result" aria-live="polite"></h2>
+  <p id="score"></p>
+</section>
+</main>
+</div>
+<script src="./gitara-common.js"></script>
+<script>
+const MODES=['Nazwij nutę','Znajdź na gryfie','Z pięciolinii'];
+const NAMES=['6 (E)','5 (A)','4 (D)','3 (G)','2 (H)','1 (E)'];
+let mode=0,q,ok=0,all=0,streak=0,locked=false,timer;
+const on=el=>el.getAttribute('aria-pressed')==='true';
+function button(box,text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=()=>fn(b);$(box).append(b);return b;}
+const modeBtns=MODES.map((t,i)=>button('modes',t,()=>{mode=i;next()}));
+const stringBtns=NAMES.map((t,i)=>{const b=button('strings',t,b=>{b.setAttribute('aria-pressed',!on(b));if(!stringBtns.some(on))b.setAttribute('aria-pressed',true);next()});b.setAttribute('aria-pressed',true);return b;});
+N.forEach((n,i)=>button('answers',n,()=>answer(i===q.m%12)).dataset.pc=i);
+
+function pool(){
+  const list=[];
+  OPEN.forEach((o,s)=>{if(on(stringBtns[s]))for(let f=0;f<=+$('max').value;f++)if(on($('sharps'))||!N[(o+f)%12].includes('#'))list.push({s,f,m:o+f});});
+  return list;
+}
+function next(){
+  clearTimeout(timer);locked=false;
+  const list=pool().filter(p=>!q||p.m!==q.m);
+  q=list[Math.floor(Math.random()*list.length)];
+  modeBtns.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  $('task').textContent=['Jaka to nuta?',`Znajdź ${N[q.m%12]} na strunie ${NAMES[q.s]}`,'Zagraj tę nutę na gryfie'][mode];
+  $('answers').style.display=mode===0?'':'none';
+  $('answers').querySelectorAll('button').forEach(b=>b.hidden=!on($('sharps'))&&(N[b.dataset.pc].includes('#')));
+  $('staff').style.display=mode===2?'':'none';
+  if(mode===2)staff(q.m+12); // gitarę zapisuje się oktawę wyżej
+  $('result').textContent='';
+  neck(false);
+}
+function neck(reveal){
+  const max=+$('max').value;let h='';
+  for(let s=5;s>=0;s--){
+    h+='<tr>';
+    for(let f=0;f<=max;f++){
+      const target=s===q.s&&f===q.f,show=target&&(mode===0||reveal);
+      let c='';
+      if(show)c=`<button class="r">${mode===0&&!reveal?'?':N[q.m%12]}</button>`;
+      else if(mode&&on(stringBtns[s]))c=`<button data-s="${s}" data-f="${f}" aria-label="struna ${6-s}, próg ${f}" style="opacity:.18"></button>`;
+      h+=`<td>${c}</td>`;
+    }
+    h+='</tr>';
+  }
+  $('neck').innerHTML=h+'<tr>'+[...Array(max+1).keys()].map(f=>`<th>${f}</th>`).join('')+'</tr>';
+}
+function staff(m){
+  const pc=m%12,step=(Math.floor(m/12)-1)*7+[0,0,1,1,2,3,3,4,4,5,6,6][pc],y=s=>100-(s-30)*6;
+  const line=(x1,x2,v)=>`<line x1="${x1}" x2="${x2}" y1="${v}" y2="${v}"/>`;
+  let h=[30,32,34,36,38].map(s=>line(5,195,y(s))).join('');
+  for(let s=28;s>=step;s-=2)h+=line(108,142,y(s));
+  for(let s=40;s<=step;s+=2)h+=line(108,142,y(s));
+  h+=`<text x="10" y="102" font-size="68" stroke="none">𝄞</text><ellipse cx="125" cy="${y(step)}" rx="8" ry="6"/>`;
+  const sign=N[pc].includes('#')?'♯':'';
+  h+=`<text x="96" y="${y(step)+7}" font-size="22" stroke="none">${sign}</text>`;
+  $('staff').innerHTML=h;
+}
+function answer(good){
+  if(locked)return;locked=true;
+  all++;if(good){ok++;streak++}else streak=0;
+  $('result').textContent=good?'Dobrze!':`Nie. To ${N[q.m%12]}: struna ${6-q.s}, próg ${q.f}.`;
+  $('result').style.color=good?'var(--ok)':'var(--root)';
+  $('score').textContent=`Wynik: ${ok} z ${all}. Seria: ${streak}.`;
+  neck(true);pluck(q.m);
+  timer=setTimeout(next,good?900:2500);
+}
+$('neck').onclick=e=>{
+  const d=e.target.dataset;if(d.s===undefined||locked)return;
+  const s=+d.s,m=OPEN[s]+ +d.f;
+  answer(mode===1?s===q.s&&m%12===q.m%12:m===q.m);
+};
+$('max').onchange=next;
+$('sharps').onclick=()=>{$('sharps').setAttribute('aria-pressed',!on($('sharps')));next()};
+$('hear').onclick=()=>pluck(q.m);
+next();
+</script>
+</body>
+</html>

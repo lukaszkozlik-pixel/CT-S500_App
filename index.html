@@ -23,7 +23,7 @@
     })();
   </script>
   <script src="./wake-lock.js"></script>
-  <meta name="app-version" content="v4.6" />
+  <meta name="app-version" content="v4.8" />
   <title>Casio user book — Casio CT-S500</title>
   <style>
     :root {
@@ -526,6 +526,7 @@
       // Rejestr instrumentów i powiązanych modułów — dodanie kolejnego modelu wymaga jedynie wpisu tutaj
  // Moduły wspólne — wyświetlane zawsze niezależnie od wybranego instrumentu
       const GLOBAL_MODULES = [
+
         {
           id: 'akordy',
           title: 'Akordy',
@@ -577,10 +578,11 @@
               description: 'Rodzaje, odsłuch i tryby CT-S500.',
               keywords: ['akordy', 'chords', 'tryby akordowe', 'split'],
               href: './CT_S500/ct_s500_tryby_akordow.html'
-            },
+            }
+           ]
            
-                      ]
         },
+        
         // CTK-900
         'ctk-900': {
           id: 'ctk-900',
@@ -597,8 +599,37 @@
               href: './CTK_900/ctk_900_tony_rytmy.html'
             }
           ]
+        },
+        
+         //gitara
+        'Gitara': {
+          id: 'Gitara',
+          shortLabel: '🎸 Gitara',
+          label: 'Elektryczna',
+          engine: '---',
+          modules: [
+                      {
+              id: 'nuty',
+              title: 'Nauka nut na gryfie',
+              badge: 'Ćwiczenia',
+              description: 'Rozpoznawanie dźwięków na gryfie i nut z pięciolinii.',
+              keywords: ['nuty', 'gitara', 'gryf', 'nauka', 'pięciolinia', 'quiz'],
+              href: './nuty.html'
+            },
+            {
+              id: 'gitara',
+              title: 'Gitara elektryczna',
+              badge: 'Gryf i stroik',
+              description: 'Chwyty, power chordy, skale i stroik.',
+              keywords: ['gitara', 'guitar', 'chwyty', 'power chord', 'skale', 'solówki', 'stroik', 'tuner'],
+              href: './gitara.html'
+            },
+          ]
         }
       };
+      
+     
+      
 
       let selectedInstrument = DEFAULT_INSTRUMENT_ID;
       let searchQuery = '';
