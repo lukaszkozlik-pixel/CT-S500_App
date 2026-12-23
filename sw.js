@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cts500-central-v4.8';
+const CACHE_NAME = 'cts500-central-v4.9';
 const CORE_ASSETS = [
   './akordy.html',
   './CT_S500/ct_s500_tony_rytmy.html',
@@ -13,10 +13,15 @@ const CORE_ASSETS = [
   './CTK_900/ctk_900_tony_rytmy_dane.js',
   './wake-lock.js',
   './rytmomat.html',
-  './gitara.html',
-  './nuty.html',
-  './gitara.css',
-  './gitara-common.js'
+  './gitara/gitara.html',
+  './gitara/nuty.html',
+  './gitara/gitara.css',
+  './gitara/gitara-common.js',
+  './gitara/riffy-engine.js',
+  './gitara/riffy-player.js',
+  './gitara/riffy.css',
+  './gitara/riffy.html',
+  './gitara/rify.js',
 ];
 
 self.addEventListener('install', (event) => {

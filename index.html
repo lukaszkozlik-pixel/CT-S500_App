@@ -23,7 +23,7 @@
     })();
   </script>
   <script src="./wake-lock.js"></script>
-  <meta name="app-version" content="v4.8" />
+  <meta name="app-version" content="v4.9" />
   <title>Casio user book — Casio CT-S500</title>
   <style>
     :root {
@@ -606,7 +606,7 @@
           id: 'Gitara',
           shortLabel: '🎸 Gitara',
           label: 'Elektryczna',
-          engine: '---',
+          engine: '',
           modules: [
                       {
               id: 'nuty',
@@ -614,15 +614,23 @@
               badge: 'Ćwiczenia',
               description: 'Rozpoznawanie dźwięków na gryfie i nut z pięciolinii.',
               keywords: ['nuty', 'gitara', 'gryf', 'nauka', 'pięciolinia', 'quiz'],
-              href: './nuty.html'
+              href: './gitara/nuty.html'
             },
             {
               id: 'gitara',
-              title: 'Gitara elektryczna',
+              title: 'Chwyty i stroik',
               badge: 'Gryf i stroik',
               description: 'Chwyty, power chordy, skale i stroik.',
               keywords: ['gitara', 'guitar', 'chwyty', 'power chord', 'skale', 'solówki', 'stroik', 'tuner'],
-              href: './gitara.html'
+              href: './gitara/gitara.html'
+            },
+            {
+              id: 'solowki',
+              title: 'Riffy / Solówki',
+              badge: 'melodie',
+              description: 'Chwyty, power chordy, riffy, solówki.',
+              keywords: ['gitara', 'guitar', 'solówki', 'solówki'],
+              href: './gitara/riffy.html'
             },
           ]
         }
