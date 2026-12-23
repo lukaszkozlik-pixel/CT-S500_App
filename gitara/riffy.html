@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generator riffów i solówek</title>
+<link rel="stylesheet" href="./riffy.css">
+</head>
+<body>
+<div class="wrap">
+<header class="header"><div><div class="title-row"><h1>Generator riffów i solówek</h1><span class="badge">Gitara elektryczna</span></div><p class="subtitle">Twórz gitarowe partie, dopasowuj je do harmonii i odtwarzaj z akompaniamentem.</p></div><div class="actions"><a class="btn" href="../index.html">← Start</a><button id="themeBtn" type="button">Motyw</button></div></header>
+<main>
+<section class="panel"><h2>Ustawienia kompozycji</h2>
+<div class="fields">
+<label>Partia<select id="partType"><option value="riff">Riff</option><option value="solo">Solówka</option></select></label>
+<label>Tryb generowania<select id="generationMode"><option value="free">Swobodny</option><option value="chords">Na podstawie akordów</option></select></label>
+<label>Styl<select id="style"><option value="rock">Rock</option><option value="blues">Blues</option><option value="hardrock">Hard rock</option><option value="metal">Heavy metal</option><option value="thrash">Thrash metal</option><option value="punk">Punk</option><option value="alternative">Alternatywny</option></select></label>
+<label>Klimat<select id="mood"><option value="dynamic">Dynamiczny</option><option value="melodic">Melodyjny</option><option value="aggressive">Agresywny</option><option value="dark">Mroczny</option><option value="calm">Spokojny</option></select></label>
+<label>Trudność<select id="difficulty"><option value="easy">Łatwa</option><option value="medium" selected>Średnia</option><option value="hard">Trudna</option></select></label>
+<label>Tonacja<select id="key"></select></label>
+<label>Skala<select id="scale"><option value="minor_pentatonic">Pentatonika molowa</option><option value="blues">Bluesowa</option><option value="major_pentatonic">Pentatonika durowa</option><option value="major">Durowa</option><option value="minor">Molowa naturalna</option><option value="dorian">Dorycka</option><option value="mixolydian">Miksolidyjska</option></select></label>
+<label>Tempo (BPM)<input id="bpm" type="number" min="50" max="220" value="120"></label>
+<label>Metrum<select id="meter"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="6/8">6/8</option></select></label>
+<label>Długość<select id="bars"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
+<label>Zakres progów
+<select id="fretRange"><option value="0-7">0–7</option><option value="3-12" selected>3–12</option><option value="5-17">5–17</option><option value="0-17">0–17</option><option value="custom">Ręcznie</option></select>
+</label>
+<div id="customFretRange" class="fret-range-custom hidden">
+<label>Od progu <input id="fretMin" type="number" min="0" max="22" step="1" value="3"></label>
+<label>Do progu <input id="fretMax" type="number" min="0" max="22" step="1" value="12"></label>
+</div>
+</div>
+<div id="progressionWrap" class="progression hidden"><label for="progression">Progresja akordów (oddziel | lub przecinkami)</label><input id="progression" value="Em | C | G | D"><p class="hint">Obsługiwane m.in. akordy durowe, molowe, 7, m7, maj7, sus2, sus4 i power chordy (5).</p></div>
+<div class="actions generator-actions"><button class="primary" id="generate">Generuj</button><button id="variant">Wariant</button><button id="regenerateBar">Generuj ponownie takt</button><label class="inline-label">Takt<select id="barToRegenerate"><option value="0">1</option></select></label></div>
+<div class="save-solo"><label for="soloName">Nazwa solówki<input id="soloName" maxlength="80" placeholder="np. Solówka do Em"></label><button id="saveSolo">Zapisz solówkę</button><label for="savedSolo">Zapisane solówki<select id="savedSolo"><option value="">— wybierz zapis —</option></select></label><button id="loadSolo">Wczytaj</button><button id="deleteSolo" class="danger">Usuń zapis</button></div>
+<p id="status" class="status" aria-live="polite">Ustaw parametry i wygeneruj partię.</p>
+</section>
+<section class="panel"><div class="section-heading"><h2>Odtwarzanie</h2><span class="badge" id="playState">Gotowy</span></div>
+<div class="transport"><button id="play" class="primary">▶ Odtwórz</button><button id="stop">■ Stop</button><button id="loop" aria-pressed="false">↻ Pętla</button><label>Start od taktu<select id="startBar"><option value="0">1</option></select></label><label>Tempo<select id="speed"><option value="0.5">50%</option><option value="0.75">75%</option><option value="1" selected>100%</option></select></label></div>
+<div class="mix"><label class="check"><input type="checkbox" id="accompaniment" checked> Odtwarzaj gitarę akompaniującą</label><label>Akompaniament <input id="accompVolume" type="range" min="0" max="100" value="55"></label><label>Riff / solówka <input id="leadVolume" type="range" min="0" max="100" value="85"></label></div>
+</section>
+<section class="panel"><h2>Tabulatura</h2><div id="tab" class="tab-wrap"><p class="empty">Najpierw wygeneruj kompozycję.</p></div></section>
+<section class="panel"><h2>Gryf</h2><p class="hint">Cienka struna E1 jest u góry, najgrubsza E6 na dole. Aktualnie odtwarzane dźwięki zostaną podświetlone. W tabulaturze: 5h6 – hammer-on, 6p5 – pull-off, 5/7 – slide, 7b9 – bend do progu 9, 7~ – vibrato, ∥ – pauza oddechowa. Zakres progów ogranicza zarówno generowanie, jak i widok gryfu.</p><div class="neck-wrap"><table id="neck" class="neck" aria-label="Gryf gitary"></table></div></section>
+</main><footer>Generator gitarowy · wersja robocza 1</footer>
+</div>
+<script src="./gitara-common.js"></script><script src="./riffy-engine.js"></script><script src="./riffy-player.js"></script><script src="./riffy.js"></script>
+</body></html>

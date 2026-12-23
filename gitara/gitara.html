@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gitara elektryczna — Casio user book</title>
+<link rel="stylesheet" href="./gitara.css">
+<script src="./wake-lock.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="header">
+  <div>
+    <div class="title-row"><h1>Gitara elektryczna</h1><span class="badge">Gryf i stroik</span></div>
+    <p class="subtitle">Chwyty, power chordy, skale i strojenie gitary.</p>
+  </div>
+  <div class="actions">
+    <a href="../index.html" class="btn">← Start</a>
+    <button type="button" id="themeBtn"></button>
+  </div>
+</header>
+<main>
+<section class="panel" aria-label="Gryf">
+  <div class="row">
+    <button id="mChord" aria-pressed="true">Chwyty</button>
+    <button id="mScale" aria-pressed="false">Skale i solówki</button>
+    <select id="root" aria-label="Pryma"></select>
+    <select id="type" aria-label="Rodzaj"></select>
+    <select id="pos" aria-label="Pozycja"></select>
+    <button id="play">Zagraj</button>
+  </div>
+  <div class="neck"><table id="neck"></table></div>
+  <p id="info" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+  <h2>Stroik (E A D G H E)</h2>
+  <div class="row" id="refs"></div>
+  <button id="tuner" aria-pressed="false">Włącz mikrofon</button>
+  <div id="note" style="font-size:3rem;font-weight:800">—</div>
+  <meter style="width:100%;height:20px" id="needle" min="-50" max="50" low="-5" high="5" optimum="0" value="0"></meter>
+  <p id="cents">Zagraj jedną strunę.</p>
+</section>
+</main>
+</div>
+<script src="./gitara-common.js"></script>
+<script>
+
+const X=null;
+const CHORDS={ // [nazwa, kształt od E, kształt od A]
+ '':['dur',[0,2,2,1,0,0],[X,0,2,2,2,0]],
+ m:['moll',[0,2,2,0,0,0],[X,0,2,2,1,0]],
+ '5':['power chord',[0,2,2,X,X,X],[X,0,2,2,X,X]],
+ '7':['septymowy',[0,2,0,1,0,0],[X,0,2,0,2,0]],
+ m7:['moll septymowy',[0,2,0,0,0,0],[X,0,2,0,1,0]],
+ maj7:['maj7',[0,2,1,1,0,0],[X,0,2,1,2,0]]};
+const OPENSH={C:'x32010',C7:'x32310',Cmaj7:'x32000',G:'320003',G7:'320001',Gmaj7:'320002',D:'xx0232',Dm:'xx0231',D7:'xx0212',Dm7:'xx0211',Dmaj7:'xx0222'};
+const SCALES=[['Pentatonika molowa',[0,3,5,7,10]],['Bluesowa',[0,3,5,6,7,10]],['Pentatonika durowa',[0,2,4,7,9]],['Durowa',[0,2,4,5,7,9,11]],['Molowa naturalna',[0,2,3,5,7,8,10]],['Dorycka',[0,2,3,5,7,9,10]],['Miksolidyjska',[0,2,4,5,7,9,10]]];
+let mode='chord',shown=[];
+
+const opt=(el,list)=>el.innerHTML=list.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+opt($('root'),N.map((n,i)=>[i,n])); $('root').value=4;
+
+function setMode(m){
+  mode=m;
+  $('mChord').setAttribute('aria-pressed',m==='chord');
+  $('mScale').setAttribute('aria-pressed',m==='scale');
+  opt($('type'),m==='chord'?Object.entries(CHORDS).map(([k,v])=>[k,v[0]]):SCALES.map((s,i)=>[i,s[0]]));
+  fillPos();
+}
+function fillPos(){
+  const r=+$('root').value,k=$('type').value;
+  if(mode==='chord'){
+    const list=[['e','Pryma na strunie 6'],['a','Pryma na strunie 5']];
+    if(OPENSH[N[r]+k])list.unshift(['o','Otwarty']);
+    opt($('pos'),list);
+  }else opt($('pos'),[['all','Cały gryf'],...[0,2,4,7,9].map(o=>{const f=(r+8+o)%12;return[f,`Progi ${f}–${f+4}`]})]);
+  draw();
+}
+function draw(){
+  const r=+$('root').value,k=$('type').value,p=$('pos').value;
+  let frets; // dla każdej struny: lista progów
+  if(mode==='chord'){
+    let shape;
+    if(p==='o')shape=[...OPENSH[N[r]+k]].map(c=>c==='x'?X:+c);
+    else{const base=(r-OPEN[p==='e'?0:1]%12+12)%12;shape=CHORDS[k][p==='e'?1:2].map(v=>v===X?X:v+base);}
+    frets=shape.map(f=>f===X?[]:[f]);
+    $('info').textContent=`${N[r]}${k}: ${shape.map(f=>f===X?'x':f).join(' ')} (progi od struny 6 do 1, x = nie graj)`;
+  }else{
+    const set=SCALES[k][1].map(i=>(r+i)%12),lo=p==='all'?0:+p,hi=p==='all'?15:+p+4;
+    frets=OPEN.map(o=>[...Array(16).keys(),16].filter(f=>f>=lo&&f<=hi&&set.includes((o+f)%12)));
+    $('info').textContent=`${N[r]} — ${SCALES[k][0]}: ${set.map(i=>N[i]).join(' ')}. Pryma ma inny kolor.`;
+  }
+  shown=frets.flatMap((l,s)=>l.map(f=>OPEN[s]+f));
+  const last=Math.max(15,...frets.flat());
+  let h='';
+  for(let s=5;s>=0;s--){
+    h+='<tr>';
+    for(let f=0;f<=last;f++){
+      const m=OPEN[s]+f;
+      h+='<td>'+(frets[s].includes(f)?`<button class="${m%12===r?'r':''}" data-m="${m}">${N[m%12]}</button>`:(mode==='chord'&&!f&&!frets[s].length?'✕':''))+'</td>';
+    }
+    h+='</tr>';
+  }
+  $('neck').innerHTML=h+'<tr>'+[...Array(last+1).keys()].map(f=>`<th>${f}</th>`).join('')+'</tr>';
+}
+
+// --- stroik ---
+let stream,src,an,timer;
+async function mic(){
+  audio();
+  if(!stream){
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    src=ac.createMediaStreamSource(stream);
+  }
+}
+function release(){stream.getTracks().forEach(t=>t.stop());src.disconnect();stream=null;}
+const micError=()=>$('cents').textContent='Brak dostępu do mikrofonu. Zezwól na niego w przeglądarce (wymaga https).';
+function pitch(buf,sr){
+  let rms=0;for(const v of buf)rms+=v*v;
+  if(Math.sqrt(rms/buf.length)<.01)return 0;
+  const min=Math.floor(sr/500),max=Math.ceil(sr/65),r=[];let top=0;
+  for(let l=min-1;l<=max+1;l++){
+    let ab=0,sq=0;
+    for(let i=0;i<buf.length-max-1;i++){ab+=buf[i]*buf[i+l];sq+=buf[i]**2+buf[i+l]**2;}
+    r[l]=2*ab/sq;if(r[l]>top)top=r[l];
+  }
+  if(top<.8)return 0;
+  for(let l=min;l<=max;l++)if(r[l]>=.9*top&&r[l]>=r[l-1]&&r[l]>=r[l+1]){
+    const shift=(r[l-1]-r[l+1])/(2*(r[l-1]-2*r[l]+r[l+1])||1);
+    return sr/(l+shift);
+  }
+  return 0;
+}
+$('tuner').onclick=async e=>{
+  if(timer){clearInterval(timer);timer=null;src.disconnect(an);release();}
+  else{
+    try{await mic()}catch(x){return micError()}
+    an=ac.createAnalyser();an.fftSize=4096;src.connect(an);
+    const buf=new Float32Array(an.fftSize);
+    timer=setInterval(()=>{
+      an.getFloatTimeDomainData(buf);const f=pitch(buf,ac.sampleRate);if(!f)return;
+      const x=69+12*Math.log2(f/440),m=Math.round(x),c=Math.round((x-m)*100);
+      $('note').textContent=N[m%12];$('needle').value=c;
+      $('cents').textContent=`${f.toFixed(1)} Hz · ${Math.abs(c)<=5?'nastrojone':c<0?`za nisko o ${-c} centów`:`za wysoko o ${c} centów`}`;
+    },120);
+  }
+  e.target.setAttribute('aria-pressed',!!timer);e.target.textContent=timer?'Wyłącz mikrofon':'Włącz mikrofon';
+};
+OPEN.forEach((m,i)=>{const b=document.createElement('button');b.textContent=`${6-i}: ${N[m%12]}`;b.onclick=()=>pluck(m);$('refs').append(b)});
+
+$('mChord').onclick=()=>setMode('chord');$('mScale').onclick=()=>setMode('scale');
+$('root').onchange=$('type').onchange=fillPos;$('pos').onchange=draw;
+$('neck').onclick=e=>{if(e.target.dataset.m)pluck(+e.target.dataset.m)};
+$('play').onclick=()=>{
+  const notes=mode==='chord'?shown:[...new Set(shown)].sort((a,b)=>a-b);
+  notes.forEach((m,i)=>pluck(m,i*(mode==='chord'?.035:.22)));
+};
+setMode('chord');
+</script>
+</body>
+</html>
