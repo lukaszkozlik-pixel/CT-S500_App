@@ -50,3 +50,16 @@
 .tab-note.vibrato{border-color:var(--ok);font-weight:900}
 .tab-note.palm-mute{opacity:.9}
 .tab-note.has-technique.active{color:#fff;background:var(--ok);border-color:var(--ok)}
+/* zwijane sekcje i duża tabulatura */
+.fold{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:32px;font:inherit;font-weight:700}
+.fold::before{content:"▾";color:var(--accent)}
+.fold:focus-visible{outline:2px solid var(--accent)}
+.panel.collapsed{padding-top:10px;padding-bottom:10px}
+.panel.collapsed>:not(h2):not(.section-heading):not(.transport){display:none!important}
+.panel.collapsed>h2,.panel.collapsed>.section-heading{margin:0}
+.panel.collapsed>h2 .fold::before,.panel.collapsed .section-heading .fold::before{content:"▸"}
+.panel.collapsed>.transport{margin-top:8px}
+.tab-wrap{max-height:max(390px,80vh)}
+.tab-bar-title .lock{min-height:32px;padding:2px 8px}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.fold{background:none}
