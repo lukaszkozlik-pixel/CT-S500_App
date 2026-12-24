@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cts500-central-v4.9';
+const CACHE_NAME = 'cts500-central-v5.2';
 const CORE_ASSETS = [
   './akordy.html',
   './CT_S500/ct_s500_tony_rytmy.html',
@@ -21,7 +21,9 @@ const CORE_ASSETS = [
   './gitara/riffy-player.js',
   './gitara/riffy.css',
   './gitara/riffy.html',
-  './gitara/rify.js',
+  './gitara/riffy.js',
+  './gitara/drums.js',
+  './gitara/band.js',
 ];
 
 self.addEventListener('install', (event) => {
